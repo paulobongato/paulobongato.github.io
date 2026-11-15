@@ -79,6 +79,12 @@ h2{font:400 26px/1.1 var(--chart);margin:0 0 12px}
 .eyes i{width:24px;height:12px;border-radius:50%;background:#ff1a1a;box-shadow:0 0 20px 7px rgba(255,0,0,.7);animation:blink 3.4s infinite}
 @keyframes blink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @media (prefers-reduced-motion:reduce){#flash,#caught h1,.eyes i{animation:none}}
+#keyIn{display:block;font:500 28px var(--sign);letter-spacing:.3em;background:#0d1416;color:var(--paper);border:1px solid var(--dim);border-radius:4px;padding:8px 12px;width:170px;margin:0 0 16px}
+#end{background:linear-gradient(#f0b877,#f8ead0)}
+#end h1{color:#4a2c12}
+#end p{color:#4a3520;white-space:pre-line}
+#end .go{background:#4a2c12;color:#f8ead0}
+#end .go.alt{background:transparent;color:#4a2c12;border-color:#4a2c12}
 </style>
 </head>
 <body>
@@ -106,6 +112,7 @@ h2{font:400 26px/1.1 var(--chart);margin:0 0 12px}
 <div class="screen" id="title"><div class="card">
   <h1>Ten Floors Down</h1>
   <p>3:07 in the morning. Claire, 7, was admitted with a fever, and her big brother Seth, 9, stayed the night in the chair beside her bed. Now the ward is dark, the nurses are gone, and the lifts are dead.</p>
+  <p>Mom, Lia, went down to the pharmacy for Claire’s medicine and hasn’t come back. Dad, Paulo, is outside the main doors on the ground floor, and they won’t open.</p>
   <p>Seth is strong enough to push what’s in the way. Claire is small enough to crawl where he can’t. There is one flashlight between them.</p>
   <dl>
     <dt>Move</dt><dd>W A S D, or drag the left side of the screen</dd>
@@ -125,6 +132,17 @@ h2{font:400 26px/1.1 var(--chart);margin:0 0 12px}
   <p>Seth and Claire are holding still. Going back to the main menu ends this attempt at the floor.</p>
   <label class="opt">Brightness<input type="range" id="bri2" min="0" max="100" step="5"><span id="briT2"></span></label>
   <div class="row"><button class="go" id="resume">Keep playing</button><button class="go alt" id="restart">Restart floor</button><button class="go alt" id="toMenu">Main menu</button></div>
+</div></div>
+<div class="screen" id="keypad" hidden><div class="card">
+  <h2>Stairwell door keypad</h2>
+  <p id="keyT">Four numbers.</p>
+  <input type="text" id="keyIn" inputmode="numeric" maxlength="4" autocomplete="off">
+  <div class="row"><button class="go" id="keyOk">Enter</button><button class="go alt" id="keyX">Step away</button></div>
+</div></div>
+<div class="screen" id="end" hidden><div class="card">
+  <h1>Morning</h1>
+  <p id="endP"></p>
+  <div class="row"><button class="go" id="endAgain">Play again from floor 10</button><button class="go alt" id="endMenu">Main menu</button></div>
 </div></div>
 <div class="screen" id="win" hidden><div class="card">
   <h1 id="winH"></h1>
@@ -360,10 +378,98 @@ const FLOORS=[{
     if(!s.has('k')) return 'Keep the beam on the shadow. The stairwell key is in the scan room, through a vent in the long corridor.';
     return s.pushed ? 'Push the gurney to the end wall, then unlock the stairwell. Someone must keep the light on the shadow.' : 'A gurney blocks the way to the stairwell. Pass the flashlight to Claire so Seth can push it.';
   }
+},{
+  num:3, name:'Records office', code:'FILE3', yaw:0, hideStyle:'table', hideName:'desk', codeDoor:'E',
+  intro:'A records office, and it is very quiet. The door to the next stairs has a keypad.',
+  outro:'Two floors left. Below them an alarm is ringing, and something heavy has started down the stairs behind them.',
+  map:[
+    '#####################',
+    '#.C.#a....#r.......p#',
+    '#.S.#.....#....h....#',
+    '#...#.....#.........#',
+    '##.####V#######.#####',
+    '#...................#',
+    '####:#######.#####E##',
+    '#...G...#h......#XXX#',
+    '#.......#.......#XXX#',
+    '#b.....h#......h#XXX#',
+    '#####################'],
+  keys:{}, doors:{E:'stairwell door'},
+  lights:[[6,5,0xd8ecff,.6],[15,5,0xd8ecff,.6],[15,2,0xfff0d0,.8],[12,8,0xd8ecff,.5],[4,8,0xd8ecff,.4],[18,5,0xff4030,.5]],
+  signs:[{x:18,y:6,text:'STAIRS ▼',color:'#39d98a',h:2.66,n:1},{x:10,y:4,text:'3',color:'#4c5652',h:1.9,big:1}],
+  stalker:{path:[[2,2],[2,5],[19,5],[1,5]],wake:1e9,wakeOn:['a','b']},
+  notes:{
+    r:{title:'A newspaper clipping, 1987', text:'MERCY HILL DIMS THE LIGHTS\n\nTo save on power, the hospital will switch off corridor lighting on all upper floors between midnight and five. “The patients are asleep,” an administrator said. “Nobody needs the lights.”\n\nSomeone has written underneath in pencil:\n\nThat was the first night the children saw the tall man.'},
+    a:{title:'Incident file, night staff', text:'Thirty-one reports in thirty years, and every one says the same thing.\n\nIt comes when the lights go out. It is not looking for people. It goes to whatever is shining: a lamp, a torch, a phone screen. It wants the light, and it does not like to be seen.\n\nNobody has ever been hurt after sunrise. By morning it is simply gone.\n\nMaintenance note: stairwell keypad, the second and third numbers are {2} and {3}.'},
+    b:{title:'Night watchman’s logbook', text:'Last entry.\n\nI have stopped trying to chase it off. I leave a lamp burning at the far end of each floor, and it stands by the lamp all night and bothers no one.\n\nTonight the power failed and every lamp went out at once. God help anyone still upstairs with a light in their hand.\n\nKeypad, last number: {4}. Don’t forget it this time.'},
+    p:{phone:true, title:'Dad on the phone', text:'“It’s Dad. Three floors, that’s all. I can almost see you.\n\nThe door to the next stairs has a keypad. The guard only remembers how the code starts: the first number is {1}. He says the rest is written down in the records, some in the archive and some in the file room.\n\nThe archive door has been stuck for years, but you know what to do about that by now. And Seth, you may have to move something heavy.\n\nMom called me from a phone on the second floor. She’s safe, and she’s nearly down. Go and find those numbers.”'}},
+  objective(s){
+    if(s.open('E')) return 'Get both siblings into the stairwell.';
+    const n=['p','a','b'].filter(id=>s.read(id)).length;
+    if(n===3) return 'You have all four numbers. Enter them on the keypad by the stairwell door.';
+    return n ? 'The keypad code is in pieces: Dad’s phone call, the archive behind the vent, and the file room behind the gurney.' : 'The stairwell door has a keypad. A phone is ringing in the reading room.';
+  }
+},{
+  num:2, name:'Emergency room', code:'RUN2', yaw:-Math.PI/2, alarm:true, fire:['A','B','J'],
+  intro:'It is coming down the stairs behind you. Run for the far stairwell, and shut the fire doors behind you.',
+  outro:'The last door holds. One floor left. Through the stairwell window, the sky is turning grey.',
+  map:[
+    '#####################',
+    '#XXXJ.......#.......#',
+    '#XXX#...b...G...b...#',
+    '###################B#',
+    '#...b.....#...b.....#',
+    '#.........G.........#',
+    '#A###################',
+    '#...............#...#',
+    '#...b.....b.......S.#',
+    '#################.C.#',
+    '#####################'],
+  keys:{}, doors:{A:'fire door',B:'fire door',J:'fire door'},
+  lights:[[8,7,0xff4030,.9],[10,4,0xff4030,.9],[14,1,0xff4030,.9],[2,5,0xd8ecff,.5],[18,2,0xd8ecff,.5]],
+  signs:[{x:7,y:0,text:'STAIRS ◄',color:'#39d98a',h:2.2},{x:10,y:6,text:'2',color:'#4c5652',h:1.9,big:1}],
+  stalker:{path:[[18,9]],hunter:true,speed:3.2,wake:10},
+  notes:{},
+  objective(){return 'Run for the far stairwell. Shut each fire door behind you with E, and have Seth shove the gurneys out of the way.';}
+},{
+  num:1, name:'Lobby', code:'DAWN1', yaw:0, latch:true, fire:['A','B'],
+  intro:'The lobby. Dad is at the front doors, and they are locked. Somewhere above, it is still coming.',
+  ending:'The doors swing open and morning comes in with them.\n\nDad is through first, then Mom, running from the lift, and for a while nobody says anything at all.\n\nBehind them the hospital is only a hospital again. Ten floors of quiet corridors, and not one shadow that doesn’t belong there.\n\nSeth carried the light. Claire found the way. They went home together.',
+  map:[
+    '#####################',
+    '#.C.#P....#.L.#....Q#',
+    '#.S.#.....#...#.....#',
+    '##.####A####.####B###',
+    '#...................#',
+    '#........ooo........#',
+    '#...................#',
+    '#...................#',
+    '#########gDg#########',
+    '########XXXdX########',
+    '#####################'],
+  keys:{}, doors:{A:'fire door',B:'fire door',D:'front door'},
+  plates:{P:'D',Q:'D'},
+  lights:[[5,5,0xd8ecff,.8],[15,5,0xd8ecff,.8],[10,7,0xfff0d0,.7],[7,2,0xd8ecff,.5],[17,2,0xd8ecff,.5]],
+  signs:[{x:10,y:8,text:'EXIT',color:'#39d98a',h:2.66,n:1},{x:9,y:3,text:'1',color:'#4c5652',h:1.9,big:1}],
+  stalker:{path:[[2,1]],hunter:true,speed:2.4,wake:20},
+  notes:{
+    d:{npc:true, talk:'Talk to Dad', rot:Math.PI, look:{h:1.78,top:0x3f6b52,legs:0x2c2f3a,shoe:0x2a2420,trim:0x2c4a3a,hair:0x17100c,adult:true},
+      title:'Dad, through the glass', text:'“Seth! Claire! You made it, you actually made it!\n\nI can’t get these doors open from out here. The guard says they unlock from inside: two floor switches, one in the pharmacy and one in the gift shop, and they have to be pressed at the same moment.\n\nOne of you on each switch. Shut the fire doors behind you if that thing comes. It’s nearly morning, and it can’t stay once the sun is up.\n\nGo. I’m right here. I’m not moving.”'},
+    L:{npc:true, dawn:true, rot:0, look:{h:1.62,top:0x7a4fa0,legs:0x2c2f3a,shoe:0x3a2a22,trim:0xd9c7ff,hair:0x17100c,girl:true,adult:true},
+      title:'Mom', text:'“There you are. Oh, my brave, brave two.\n\nThe lift got me down just as the sun came up. I could hear you both the whole way.\n\nCome on. Dad’s outside. Let’s go home.”'}},
+  objective(s){
+    if(s.dawn) return 'It’s morning. Walk out through the front doors to Dad.';
+    return s.read('d') ? 'Press both floor switches at the same moment: one in the pharmacy, one in the gift shop. Shut the fire doors if the shadow comes.' : 'Dad is at the front doors. Talk to him through the glass.';
+  }
 }];
 
 /* ---------- renderer, scene, lights ---------- */
-const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});}
+catch(e){ // some machines refuse the first request; try a lighter one, then explain instead of showing a blank page
+  try{renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:false,powerPreference:'low-power'});}
+  catch(e2){document.querySelector('#title .card').innerHTML='<h1>Ten Floors Down</h1><p>This browser could not start 3D graphics (WebGL), so the game cannot run here.</p><p>In Chrome, open Settings, search for “graphics acceleration”, switch it on and relaunch. If it is already on, try another browser such as Safari or Firefox.</p>';throw e2;}
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.shadowMap.enabled=true;
 const scene=new THREE.Scene();
@@ -440,7 +546,7 @@ function makeKid(o){
   const limb=(x,y,len,r,m,end)=>{const pv=new THREE.Group();pv.position.set(x,y,0);put(cyl(r,r*.82,len),m,0,-len/2,0,pv);end(pv,len);g.add(pv);return pv;};
   const foot=(pv,len)=>put(new THREE.BoxGeometry(.13,.09,.25),shoe,0,-len-.035,.045,pv);
   const hand=(pv,len)=>put(sph(.058),skin,0,-len-.03,0,pv);
-  parts.legs=[-1,1].map(s=>limb(s*.11,.6,.5,o.girl?.11:.075,o.girl?lam(o.legs):skin,foot));
+  parts.legs=[-1,1].map(s=>limb(s*.11,.6,.5,o.girl?.11:o.adult?.09:.075,o.girl||o.adult?lam(o.legs):skin,foot));
   parts.arms=[-1,1].map(s=>{const a=limb(s*(o.girl?.26:.27),1.22,.42,o.girl?.07:.062,top,hand);a.rotation.z=s*.13;return a;});
   const sc=o.h/1.8;g.scale.setScalar(sc);g.rotation.order='YXZ';scene.add(g);
   return {mesh:g,parts,scale:sc};
@@ -460,7 +566,7 @@ const torch=new THREE.Group();
 /* ---------- game state ---------- */
 let mode='title', cur=0, F, grid, W, H, level=null;
 let active='seth', holder='seth', following=true, yaw=0, camT=1, pushT=0, stepT=0, trail=[], pushed=false, objT=0, ambT=6, beatT=0, breathT=0, breathIn=false, now=0, jumpT=0;
-let doors=[], items=[], gurneys=[], lamps=[], vents={}, hides=[], st=null, panic=0, whimT=0, plates=[], lightOn=true, dials=[], lures=[], lightOut=false, flickT=12, flickTold=false;
+let doors=[], items=[], gurneys=[], lamps=[], vents={}, hides=[], st=null, panic=0, whimT=0, plates=[], lightOn=true, dials=[], lures=[], lightOut=false, flickT=12, flickTold=false, dawn=false, lockCode='', codeDoor=null, afterNote='', alarmT=0;
 const focus=new THREE.Vector3();
 const A=()=>S[active], O=()=>S[active==='seth'?'claire':'seth'];
 const tx=v=>Math.floor(v/T), cell=(cx,cy)=>(grid[cy]||[])[cx];
@@ -478,7 +584,7 @@ function buildFloor(i){
   if(level)scene.remove(level);
   level=new THREE.Group();scene.add(level);
   cur=i;F=FLOORS[i];grid=F.map.map(r=>r.split(''));H=grid.length;W=grid[0].length;
-  doors=[];items=[];gurneys=[];lamps=[];vents={};hides=[];plates=[];dials=[];lures=[];lightOn=true;lightOut=false;flickT=12;panic=0;whimT=0;trail=[];pushed=false;pushT=0;
+  doors=[];items=[];gurneys=[];lamps=[];vents={};hides=[];plates=[];dials=[];lures=[];lightOn=true;lightOut=false;flickT=12;dawn=false;panic=0;whimT=0;trail=[];pushed=false;pushT=0;
   active='seth';holder='seth';following=true;yaw=F.yaw===undefined?Math.PI/2:F.yaw;camT=1;
   for(const k in S){Object.assign(S[k],{items:[],crouch:0,rot:yaw,hidden:false});S[k].mesh.visible=true;}
   const add=o=>(level.add(o),o), walls=[];
@@ -499,7 +605,7 @@ function buildFloor(i){
     }
     else if(F.notes&&F.notes[ch]){
       const n=F.notes[ch];let p;
-      if(n.npc){p=makeKid(n.look).mesh;add(p);p.position.set(wx,0,wz);p.rotation.y=n.rot||0;} // someone to talk to
+      if(n.npc){p=makeKid(n.look).mesh;add(p);p.position.set(wx,0,wz);p.rotation.y=n.rot||0;if(n.dawn)p.visible=false;} // someone to talk to
       else if(n.phone){ // a phone on a stand, with a blinking light
         p=add(new THREE.Group());p.position.set(wx,0,wz);
         const stand=box(.5,.9,.5,M.frame);stand.position.y=.45;const set=box(.36,.12,.28,M.dark);set.position.y=.96;
@@ -512,14 +618,15 @@ function buildFloor(i){
       items.push({id:ch,note:n,x:wx,z:wz,mesh:p,ring:0});grid[y][x]='.';
     }
     else if(F.doors[ch]){
-      const horiz=cell(x-1,y)==='#'&&cell(x+1,y)==='#';
+      const horiz=!(cell(x,y-1)==='#'&&cell(x,y+1)==='#');
       const lin=add(box(T,WH-2.3,T,M.vent));lin.position.set(wx,2.3+(WH-2.3)/2,wz);
       const pv=add(new THREE.Group()), slab=box(1.9,2.3,.12,M.door);slab.position.set(.95,1.15,0);pv.add(slab);
       const key=Object.values(F.keys).find(k=>k.opens===ch);
       const tag=new THREE.Mesh(new THREE.BoxGeometry(.5,.12,.16),new THREE.MeshBasicMaterial({color:key?key.color:0x888888}));tag.position.set(1.5,1.2,0);pv.add(tag);
       const base=horiz?0:-Math.PI/2;
       pv.position.set(horiz?x*T+.05:wx,0,horiz?wz:y*T+.05);pv.rotation.y=base;
-      doors.push({ch,x:wx,z:wz,cx:x,cy:y,pv,base,open:false,a:0,name:F.doors[ch],key,plate:Object.values(F.plates||{}).includes(ch),combo:F.combo===ch});
+      doors.push({ch,x:wx,z:wz,cx:x,cy:y,pv,base,open:false,a:0,name:F.doors[ch],key,plate:Object.values(F.plates||{}).includes(ch),combo:F.combo===ch,code:F.codeDoor===ch});
+      if(F.fire&&F.fire.includes(ch)){const d=doors[doors.length-1];d.fire=true;d.open=true;d.a=1;pv.rotation.y=base-Math.PI/2*.94*(base?-1:1);grid[y][x]=':';} // fire doors start open and can be shut
     }
     else if(ch==='V'){
       const az=cell(x-1,y)==='#'&&cell(x+1,y)==='#';vents[x+','+y]=az; // az: the duct runs north to south
@@ -556,7 +663,7 @@ function buildFloor(i){
       gurneys.push({cx:x,cy:y,mesh:g});
     }
     else if(ch==='g'){ // a glass wall: solid, but you can see through it
-      const thinX=!(cell(x-1,y)==='#'&&cell(x+1,y)==='#');
+      const thinX=cell(x,y-1)==='#'&&cell(x,y+1)==='#';
       const pane=add(new THREE.Mesh(new THREE.BoxGeometry(thinX?.08:T,WH,thinX?T:.08),new THREE.MeshPhongMaterial({color:0x9fd6e6,transparent:true,opacity:.22,shininess:90})));pane.position.set(wx,WH/2,wz);
       for(const yy of[.06,WH-.06]){const bar=add(box(thinX?.16:T,.12,thinX?T:.16,M.metal));bar.position.set(wx,yy,wz);}
     }
@@ -583,6 +690,10 @@ function buildFloor(i){
       const d=add(new THREE.Mesh(new THREE.PlaneGeometry(T*.92,T*.92),new THREE.MeshBasicMaterial({color:0x39d98a,transparent:true,opacity:.08})));
       d.rotation.x=-Math.PI/2;d.position.set(wx,.02,wz);
     }
+  }
+  if(F.codeDoor){ // a fresh four-number door code every time, split between the notes
+    lockCode=String(1000+Math.random()*9000|0);
+    for(const it of items)if(it.note)it.note=Object.assign({},it.note,{text:it.note.text.replace(/\{(\d)\}/g,(m,i)=>lockCode[i-1])});
   }
   if(dials.length){ // a fresh colour combination every time, written onto the chart
     for(const d of dials){d.want=Math.random()*COLS.length|0;d.val=Math.random()*COLS.length|0;}
@@ -661,13 +772,13 @@ function beamOn(x,z){ // is the flashlight beam resting on this spot?
   const dx=x-h.x,dz=z-h.z,d=Math.hypot(dx,dz);
   return d<14&&(d<.5||(dx*Math.sin(h.rot)+dz*Math.cos(h.rot))/d>.86)&&sight(h.x,h.z,x,z);
 }
-function nextStep(gx,gy){ // shortest route through the corridors, searched from the goal back to the shadow
+function nextStep(gx,gy,ok){ok=ok||walk; // shortest route through the corridors, searched from the goal back to the shadow
   const sx=tx(st.x),sy=tx(st.z),N=[[1,0],[-1,0],[0,1],[0,-1]];if(sx===gx&&sy===gy)return null;
   const dist={},q=[[gx,gy]];dist[gx+','+gy]=0;
   for(let i=0;i<q.length;i++){const [x,y]=q[i],d=dist[x+','+y];
-    for(const [ox,oy] of N){const k=(x+ox)+','+(y+oy);if(dist[k]===undefined&&walk(cell(x+ox,y+oy))){dist[k]=d+1;q.push([x+ox,y+oy]);}}}
+    for(const [ox,oy] of N){const k=(x+ox)+','+(y+oy);if(dist[k]===undefined&&ok(cell(x+ox,y+oy))){dist[k]=d+1;q.push([x+ox,y+oy]);}}}
   let best=null,bd=dist[sx+','+sy];if(bd===undefined)bd=1e9;
-  for(const [ox,oy] of N){const d=dist[(sx+ox)+','+(sy+oy)];if(d!==undefined&&d<bd&&walk(cell(sx+ox,sy+oy))){bd=d;best=[sx+ox,sy+oy];}}
+  for(const [ox,oy] of N){const d=dist[(sx+ox)+','+(sy+oy)];if(d!==undefined&&d<bd&&ok(cell(sx+ox,sy+oy))){bd=d;best=[sx+ox,sy+oy];}}
   return best;
 }
 // the moment it reaches them: it lunges at the screen before everything goes black
@@ -677,6 +788,25 @@ function caught(kid){
 }
 function stalk(dt,time){
   const kids=[S.seth,S.claire];
+  stMesh.visible=st.wake<100&&!(F.stalker.hunter&&st.wake>0);
+  if(F.stalker.hunter){ // it knows exactly where they are and never stops coming
+    if(st.wake>0){if((st.wake-=dt)<=0){st.state='chase';tone(880,240,.9,.16,'sawtooth',{vib:13,echo:1});toast('It’s here. RUN!',3500);}return;}
+    let tgt=null,bd=1e9;for(const s of kids){if(tileOf(s)==='X')continue;const d=Math.hypot(s.x-st.x,s.z-st.z);if(d<bd){bd=d;tgt=s;}}
+    if(tgt){
+      const shut=ch=>doors.some(d=>d.fire&&!d.open&&d.ch===ch), n=nextStep(tx(tgt.x),tx(tgt.z),ch=>walk(ch)||shut(ch)), same=tx(tgt.x)===tx(st.x)&&tx(tgt.z)===tx(st.z);
+      const door=n&&doors.find(d=>d.fire&&!d.open&&d.cx===n[0]&&d.cy===n[1]);
+      if(door){ // a shut fire door holds it for a few seconds while it batters its way through
+        if((st.step-=dt)<=0){st.step=.55;noise(.3,110,.6*Math.max(.2,1-bd/20),{echo:1});}
+        if((st.bang=(st.bang||0)+dt)>5){st.bang=0;door.open=true;door.broken=true;grid[door.cy][door.cx]=':';noise(.8,300,.6,{echo:1});tone(200,50,.6,.3,'sawtooth');toast('It smashes through the fire door!',3000);}
+      }else if(n||same){
+        st.bang=0;const px=n?n[0]*T+T/2:tgt.x, pz=n?n[1]*T+T/2:tgt.z, dx=px-st.x, dz=pz-st.z, d=Math.hypot(dx,dz);
+        if(d>.05){const m=Math.min(d,F.stalker.speed*dt);st.x+=dx/d*m;st.z+=dz/d*m;st.rot=lerpA(st.rot,Math.atan2(dx,dz),10*dt);
+          if((st.step-=dt)<=0){st.step=.33;noise(.22,95,.5*Math.max(0,1-bd/16),{echo:1});}}
+      }
+      if(Math.hypot(tgt.x-st.x,tgt.z-st.z)<.95)return caught(tgt);
+    }
+    return poseShadow(time,true,0);
+  }
   if(F.stalker.statue){ // on a floor with no power it is frozen in the beam and comes for you the moment the beam leaves it
     if(st.wake>0)st.wake-=dt;
     else if(!beamOn(st.x,st.z)){
@@ -784,7 +914,7 @@ function hud(){
   }
 }
 const has=id=>Object.values(S).some(s=>s.items.some(i=>i.id===id));
-function objective(){$('objT').textContent=F.objective({has,open:ch=>doors.some(d=>d.ch===ch&&d.open),pushed,read:id=>items.some(i=>i.id===id&&i.read),ringing:lures.some(l=>now<l.until&&l.at<1e8)});}
+function objective(){$('objT').textContent=F.objective({has,open:ch=>doors.some(d=>d.ch===ch&&d.open),pushed,read:id=>items.some(i=>i.id===id&&i.read),ringing:lures.some(l=>now<l.until&&l.at<1e8),dawn});}
 
 /* ---------- actions ---------- */
 function swap(){active=active==='seth'?'claire':'seth';trail=[];tone(420,560,.12,.08);hud();}
@@ -801,8 +931,8 @@ function nearest(){
   for(const h of hides){const q=Math.hypot(a.x-h.x,a.z-h.z);if(q<2.4&&q<bd){bd=q;best={hide:h};}}
   for(const d of dials){const q=Math.hypot(a.x-d.x,a.z-d.z);if(q<2.3&&q<bd){bd=q;best={dial:d};}}
   for(const l of lures){const q=Math.hypot(a.x-l.x,a.z-l.z);if(q<2.3&&q<bd){bd=q;best={lure:l};}}
-  for(const d of doors)if(!d.open){const q=Math.hypot(a.x-d.x,a.z-d.z);if(q<2.4&&q<bd){bd=q;best={door:d};}}
-  for(const it of items)if(it.note&&!it.gone){const q=Math.hypot(a.x-it.x,a.z-it.z);if(q<(it.note.npc?4.2:1.4)&&q<bd){bd=q;best={note:it.note,it};}}
+  for(const d of doors)if((!d.open||d.fire)&&!d.broken){const q=Math.hypot(a.x-d.x,a.z-d.z);if(q<(d.fire?3.3:2.4)&&q<bd){bd=q;best={door:d};}}
+  for(const it of items)if(it.note&&!it.gone&&it.mesh.visible){const q=Math.hypot(a.x-it.x,a.z-it.z);if(q<(it.note.npc?4.2:1.4)&&q<bd){bd=q;best={note:it.note,it};}}
   return best;
 }
 function use(){
@@ -829,15 +959,29 @@ function use(){
   }
   if(n.note){
     if(n.note.gives&&!n.it.read){A().items.push({id:n.note.gives,...F.keys[n.note.gives]});hud();} // she passes something through
+    if(st&&F.stalker.wakeOn&&st.wake>100&&F.stalker.wakeOn.includes(n.it.id)){st.wake=6;afterNote='The lights dip. Something has come onto this floor.';} // reading this is what brings it
     mode='note';n.it.read=true;$('noteX').textContent=n.note.npc?'Say goodbye':n.note.phone?'Hang up':'Put it down';$('noteT').textContent=n.note.title;$('noteB').textContent=n.note.text;$('note').hidden=false;noise(.15,2500,.06);return;}
   const d=n.door, a=A(), i=a.items.findIndex(k=>k.opens===d.ch);
+  if(d.fire){ // anyone can swing a fire door shut, as long as the doorway is clear
+    if(!d.open){d.open=true;grid[d.cy][d.cx]=':';noise(.3,400,.2);return;}
+    const o=O();if(following&&Math.hypot(a.x-o.x,a.z-o.z)>2.6)return toast(`Wait for ${o.name}!`); // never shut the other one out by accident
+    if([S.seth,S.claire,st].some(s=>s&&Math.abs(s.x-d.x)<T/2+.45&&Math.abs(s.z-d.z)<T/2+.45))return toast('Someone is still in the doorway.');
+    d.open=false;grid[d.cy][d.cx]=d.ch;noise(.4,150,.5,{echo:1});tone(120,60,.3,.2,'square');return toast('The fire door slams shut. That will slow it down.');
+  }
+  if(d.code)return openKeypad(d);
   if(d.combo){noise(.12,300,.2);return toast(`The ${d.name} has no keyhole. It opens when the analysers are set right.`,3500);}
   if(d.plate){noise(.12,300,.2);return toast(`The ${d.name} has no lock. A floor plate somewhere holds it open.`,3500);}
   if(i<0){noise(.12,300,.25);return toast(`The ${d.name} is locked. ${a.name} doesn’t have the ${d.key?d.key.name:'key'}.`);}
   a.items.splice(i,1);d.open=true;grid[d.cy][d.cx]=':'; // ':' is floor a gurney can't roll onto, so doorways never jam
   tone(240,90,1.1,.12,'sawtooth',{vib:9,echo:1});noise(.5,400,.25,{echo:1});toast(`${a.name} unlocks the ${d.name}.`);hud();objective();
 }
-function closeNote(){$('note').hidden=true;mode='play';}
+function closeNote(){$('note').hidden=true;mode='play';if(afterNote){toast(afterNote,5000);tone(120,60,1.2,.2,'sawtooth',{echo:1});afterNote='';}}
+function openKeypad(d){mode='keypad';codeDoor=d;for(const k in K)K[k]=false;$('keyIn').value='';$('keyT').textContent='Four numbers.';$('keypad').hidden=false;try{$('keyIn').focus();}catch(_){}}
+function closeKeypad(){$('keypad').hidden=true;mode='play';}
+function tryKeypad(){
+  if(String($('keyIn').value||'').trim()===lockCode){const d=codeDoor;d.open=true;grid[d.cy][d.cx]=':';closeKeypad();tone(240,90,1.1,.12,'sawtooth',{vib:9,echo:1});tone(880,1320,.25,.1);toast(`The keypad turns green. The ${d.name} unlocks.`);objective();}
+  else{$('keyT').textContent='The keypad buzzes red. That isn’t the code.';noise(.2,200,.3);$('keyIn').value='';}
+}
 
 /* ---------- movement ---------- */
 function tryMove(s,dx,dz){
@@ -868,7 +1012,7 @@ function update(dt,time){
   const ax=a.x, az=a.z, sp=a.speed*(tileOf(a)==='V'?.55:1);
   const hit=l>.05&&!a.hidden?tryMove(a,vx*sp*dt,vz*sp*dt):null;
   if(a.push&&hit&&hit.ch==='G'&&tx(a.x)+hit.dx===hit.cx&&tx(a.z)+hit.dz===hit.cy){pushT+=dt;if(pushT>.3){pushT=0;pushGurney(hit);}}else pushT=0;
-  a.moving=Math.hypot(a.x-ax,a.z-az)/dt; a.rot=lerpA(a.rot,yaw,12*dt);
+  a.moving=Math.hypot(a.x-ax,a.z-az)/dt; a.rot=lerpA(a.rot,pushT>0&&hit?Math.atan2(hit.dx,hit.dz):yaw,12*dt); // he turns to face what he is pushing
 
   // the other sibling follows the active one's footsteps
   const ox=o.x, oz=o.z;
@@ -897,7 +1041,9 @@ function update(dt,time){
     s.parts.legs[0].rotation.x=sw+lg;s.parts.legs[1].rotation.x=-sw+lg;s.parts.arms[0].rotation.x=-sw*.8-th;s.parts.arms[1].rotation.x=sw*.8-th;
     s.parts.head.rotation.x=-th*.75;
     if(s===S[holder])s.parts.arms[0].rotation.x=-1.33-th+sw*.08; // the holder keeps one arm out with the light
-    s.mesh.position.set(s.x-Math.sin(s.rot)*back,s.crouch*sc*(.47-.6*Math.cos(th)),s.z-Math.cos(s.rot)*back);s.mesh.rotation.y=s.rot;s.mesh.rotation.x=th;
+    s.pushA=(s.pushA||0)+((s===a&&pushT>0?1:0)-(s.pushA||0))*Math.min(1,12*dt); // pushing: both arms out in front, leaning into it
+    if(s.pushA>.01)for(const arm of s.parts.arms)arm.rotation.x+=(-1.4-arm.rotation.x)*s.pushA;
+    s.mesh.position.set(s.x-Math.sin(s.rot)*back,s.crouch*sc*(.47-.6*Math.cos(th)),s.z-Math.cos(s.rot)*back);s.mesh.rotation.y=s.rot;s.mesh.rotation.x=th+.2*s.pushA;
   }
   if(st){stalk(dt,time);if(mode==='jump')return;}
   if(a.moving>1){stepT-=dt;if(stepT<=0){stepT=.4;if(tileOf(a)==='V')noise(.1,1700,.16,{type:'bandpass',q:6,echo:1});else noise(.07,active==='seth'?450:800,.11,{echo:1});}}
@@ -924,11 +1070,19 @@ function update(dt,time){
     }else if(armed&&time>l.beep){l.beep=time+1;tone(800,800,.05,.04,'square');}
   }
   for(const p of plates){
-    const d=doors.find(d=>d.ch===p.door), kids=[S.seth,S.claire], on=kids.some(s=>!s.hidden&&tx(s.x)===p.cx&&tx(s.z)===p.cy);
+    const d=doors.find(d=>d.ch===p.door), kids=[S.seth,S.claire], own=kids.some(s=>!s.hidden&&tx(s.x)===p.cx&&tx(s.z)===p.cy);
+    if(own!==p.on){p.on=own;p.mesh.material.color.setHex(own?0x39d98a:0x8a5a14);if(own)tone(500,700,.1,.08,'square');}
+    if(d.latched)continue;
+    const on=plates.every(q=>q.door!==p.door||q.on); // a door with two plates needs both pressed at once
     const inWay=[...kids,st].some(s=>s&&Math.abs(s.x-d.x)<T/2+.45&&Math.abs(s.z-d.z)<T/2+.45); // never shut on anyone
-    if(on&&!d.open){d.open=true;grid[d.cy][d.cx]=':';tone(140,220,.5,.1,'triangle',{echo:1});if(!p.told){p.told=true;toast(`The ${d.name} slides open. It stays open only while someone stands on the plate.`,5000);}objective();}
+    if(on&&!d.open){
+      d.open=true;grid[d.cy][d.cx]=':';tone(140,220,.5,.1,'triangle',{echo:1});
+      if(F.latch){d.latched=true;sunrise();}
+      else if(!p.told){p.told=true;toast(`The ${d.name} slides open. It stays open only while someone stands on the plate.`,5000);}
+      objective();
+    }
     else if(!on&&d.open&&!inWay){d.open=false;grid[d.cy][d.cx]=d.ch;tone(220,120,.5,.1,'triangle',{echo:1});objective();}
-    if(on!==p.on){p.on=on;p.mesh.material.color.setHex(on?0x39d98a:0x8a5a14);}
+    else if(own&&!on&&F.latch&&!p.told){p.told=true;toast('This switch is down. The other one has to be pressed at the same moment.',4500);}
   }
   for(const d of doors){const t=d.open?1:0;if(d.a!==t){d.a=t>d.a?Math.min(1,d.a+dt*1.4):Math.max(0,d.a-dt*1.4);d.pv.rotation.y=d.base-d.a*Math.PI/2*.94*(d.base?-1:1);}}
   for(const g of gurneys){const p=g.mesh.position;p.x+=(g.cx*T+T/2-p.x)*Math.min(1,9*dt);p.z+=(g.cy*T+T/2-p.z)*Math.min(1,9*dt);}
@@ -955,10 +1109,11 @@ function update(dt,time){
 
   // prompt, objective, ambience, exit
   const n=nearest(), pr=$('prompt');
-  if(n){pr.hidden=false;const txt=n.dial?`Change analyser ${n.dial.name} (now ${COLS[n.dial.val][0]})`:n.lure?(n.lure.cfg.verb||`Set the ${n.lure.cfg.name} alarm`):n.out?`Come out from under the ${F.hideName||'bed'}`:n.hide?`Hide under the ${F.hideName||'bed'}`:n.note?(n.note.npc?'Talk to Mom':n.note.phone?'Answer the phone':'Read the note'):(a.items.some(k=>k.opens===n.door.ch)?`Unlock the ${n.door.name}`:`Try the ${n.door.name}`);if(pr.dataset.t!==txt){pr.dataset.t=txt;pr.innerHTML='<kbd>E</kbd>'+txt;}}
+  if(n){pr.hidden=false;const txt=n.dial?`Change analyser ${n.dial.name} (now ${COLS[n.dial.val][0]})`:n.lure?(n.lure.cfg.verb||`Set the ${n.lure.cfg.name} alarm`):n.out?`Come out from under the ${F.hideName||'bed'}`:n.hide?`Hide under the ${F.hideName||'bed'}`:n.note?(n.note.npc?(n.note.talk||'Talk to Mom'):n.note.phone?'Answer the phone':'Read the note'):n.door.fire?(n.door.open?'Shut the fire door':'Open the fire door'):n.door.code?'Use the keypad':(a.items.some(k=>k.opens===n.door.ch)?`Unlock the ${n.door.name}`:`Try the ${n.door.name}`);if(pr.dataset.t!==txt){pr.dataset.t=txt;pr.innerHTML='<kbd>E</kbd>'+txt;}}
   else pr.hidden=true;
   objT-=dt;if(objT<=0){objT=.5;objective();}
-  ambT-=dt;if(ambT<=0){ambT=5+Math.random()*11;scare();}
+  ambT-=dt;if(ambT<=0){ambT=5+Math.random()*11;if(!dawn)scare();}
+  if(F.alarm&&time>alarmT){alarmT=time+1.1;tone(620,880,.9,.03,'sawtooth',{echo:1});} // the emergency room alarm
   // fear: rises when the two are apart, when you have no light, and most of all when the shadow is close
   const awake=st&&st.wake<=0, sd=awake?Math.hypot(a.x-st.x,a.z-st.z):99;
   const want=Math.min(1,Math.min(.45,Math.hypot(a.x-o.x,a.z-o.z)/22)+(holder!==active||!lightOn?.15:0)+Math.max(0,1-sd/12)*.85+(awake&&st.state==='chase'?.5:0));
@@ -979,6 +1134,7 @@ function update(dt,time){
 addEventListener('keydown',e=>{
   if(mode==='play'&&(e.code==='Tab'||e.code==='Space'||e.code.startsWith('Arrow')))e.preventDefault();
   if(mode==='note'){if(['KeyE','Escape','Enter','Space'].includes(e.code))closeNote();return;}
+  if(mode==='keypad'){if(e.code==='Enter'||e.code==='NumpadEnter')tryKeypad();else if(e.code==='Escape')closeKeypad();return;}
   if(mode==='pause'){if(e.code==='Escape')resume();return;}
   if(mode!=='play'||e.repeat){K[e.code]=mode==='play';return;}
   K[e.code]=true;
@@ -1011,7 +1167,7 @@ $('bUse').onclick=play(use);$('bLight').onclick=play(passLight);$('bFollow').onc
 $('noteX').onclick=closeNote;
 function pause(){if(mode!=='play')return;mode='pause';for(const k in K)K[k]=false;joy.x=joy.y=0;$('pause').hidden=false;}
 function resume(){$('pause').hidden=true;mode='play';}
-function toMenu(){$('pause').hidden=true;$('caught').hidden=true;$('win').hidden=true;$('hud').hidden=true;$('title').hidden=false;buildFloor(0);mode='title';}
+function toMenu(){$('end').hidden=true;$('pause').hidden=true;$('caught').hidden=true;$('win').hidden=true;$('hud').hidden=true;$('title').hidden=false;buildFloor(0);mode='title';}
 $('menuB').onclick=e=>{e.currentTarget.blur();pause();};
 $('resume').onclick=resume;$('restart').onclick=()=>{buildFloor(cur);resume();toast('Floor restarted.');};
 $('toMenu').onclick=toMenu;$('winMenu').onclick=toMenu;
@@ -1022,14 +1178,23 @@ function setBright(v,save){
   bright=+v;const k=bright/100;
   const dk=F&&F.dark?.4:1; // a floor with the power out is darker at every setting
   hemi.intensity=(.04+.75*k)*dk;selfLight.intensity=(.06+.9*k)*dk;scene.fog.density=.085-.045*k;
+  hemi.color.setHex(dawn?0xffe2b0:0x46587a);hemi.groundColor.setHex(dawn?0x8a6a4a:0x0a0c10);scene.fog.color.setHex(dawn?0xd9b98a:0x030506);scene.background.setHex(dawn?0xd9b98a:0x030506);
+  if(dawn){hemi.intensity=1.15;scene.fog.density=.018;} // sunrise
   const t=bright<=15?'Pitch dark. Whoever has no flashlight can barely see.':bright<=45?'Dim. You need the flashlight to find things.':bright<=75?'Soft. Rooms are visible without the flashlight.':'Bright. The easiest to see in.';
   for(const n of[1,2]){$('bri'+n).value=bright;$('briT'+n).textContent=t;}
   if(save)try{localStorage.setItem('tfd-bright',bright);}catch(_){}
 }
 for(const n of[1,2])$('bri'+n).oninput=e=>setBright(e.target.value,true);
 setBright(bright);
-function begin(i){initAudio();if(AC&&AC.state==='suspended')AC.resume();buildFloor(i);for(const id of['title','win','caught','pause'])$(id).hidden=true;$('hud').hidden=false;mode='play';if(F.intro)toast(F.intro,7000);}
+function begin(i){initAudio();if(AC&&AC.state==='suspended')AC.resume();buildFloor(i);for(const id of['title','win','caught','pause','end','keypad'])$(id).hidden=true;$('hud').hidden=false;mode='play';if(F.intro)toast(F.intro,7000);}
+function sunrise(){ // both switches pressed: the doors open, the sun comes up, and the shadow is gone
+  dawn=true;st=null;stMesh.visible=false;setBright(bright);
+  for(const it of items)if(it.note&&it.note.dawn)it.mesh.visible=true;
+  [523,659,784,1047,1319].forEach((f,i)=>later(i*260,()=>tone(f,f,1.6,.07,'sine',{echo:1})));noise(1.5,2500,.12,{type:'highpass',att:.4});
+  toast('Both switches click. The front doors swing open, morning light pours in, and the shadow comes apart like smoke.',7000);
+}
 function win(){
+  if(F.ending){mode='win';$('hud').hidden=true;$('endP').textContent=F.ending;$('end').hidden=false;for(const f of[523,659,784])tone(f,f,2.5,.07,'sine',{echo:1});return;}
   mode='win';const nx=FLOORS[cur+1];
   $('winH').textContent=`Floor ${F.num} cleared`;$('winP').textContent=F.outro;
   $('winC').innerHTML=nx?`Pass code for floor ${nx.num}:<span class="code">${nx.code}</span>`:`Floor ${F.num-1} and below arrive in the next stage of the build.`;
@@ -1044,6 +1209,7 @@ function tryCode(){
 }
 $('start').onclick=()=>begin(0);$('again').onclick=()=>begin(FLOORS[cur+1]?cur+1:cur);
 $('retry').onclick=()=>begin(cur);$('caughtMenu').onclick=toMenu;
+$('keyOk').onclick=tryKeypad;$('keyX').onclick=closeKeypad;$('endAgain').onclick=()=>begin(0);$('endMenu').onclick=toMenu;
 $('codeGo').onclick=tryCode;$('code').onkeydown=e=>{if(e.key==='Enter')tryCode();};
 
 /* ---------- main loop ---------- */
