@@ -664,8 +664,12 @@ function buildFloor(i){
     }
     else if(ch==='g'){ // a glass wall: solid, but you can see through it
       const thinX=cell(x,y-1)==='#'&&cell(x,y+1)==='#';
-      const pane=add(new THREE.Mesh(new THREE.BoxGeometry(thinX?.08:T,WH,thinX?T:.08),new THREE.MeshPhongMaterial({color:0x9fd6e6,transparent:true,opacity:.22,shininess:90})));pane.position.set(wx,WH/2,wz);
-      for(const yy of[.06,WH-.06]){const bar=add(box(thinX?.16:T,.12,thinX?T:.16,M.metal));bar.position.set(wx,yy,wz);}
+      const gl=add(new THREE.Group());gl.position.set(wx,0,wz);if(thinX)gl.rotation.y=Math.PI/2;
+      const pane=new THREE.Mesh(new THREE.BoxGeometry(T,WH,.06),new THREE.MeshPhongMaterial({color:0xa9dcea,transparent:true,opacity:.36,shininess:120,specular:0x99aabb,depthWrite:false}));pane.position.y=WH/2;gl.add(pane);
+      for(const yy of[.07,1.1,WH-.07]){const bar=box(T,.1,.14,M.metal);bar.position.y=yy;gl.add(bar);}                                    // frame rails
+      for(const xx of[-T/2+.05,0,T/2-.05]){const post=box(.1,WH,.14,M.metal);post.position.set(xx,WH/2,0);gl.add(post);}                  // frame posts
+      const glint=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.11,depthWrite:false,side:THREE.DoubleSide});
+      for(const xx of[-.55,.45])for(const zz of[-.04,.04]){const s=new THREE.Mesh(new THREE.PlaneGeometry(.12,1.5),glint);s.position.set(xx,1.95,zz);s.rotation.z=-.5;gl.add(s);} // streaks of reflection, so the glass shows even in the dark
     }
     else if(ch==='o'){ // a kitchen counter
       const c=add(box(T,.95,T,M.metal));c.position.set(wx,.475,wz);const t=add(box(T+.06,.06,T+.06,M.sheet));t.position.set(wx,.98,wz);
@@ -874,7 +878,8 @@ function initAudio(){
     hl.connect(hlg).connect(hg.gain);hs.connect(hf).connect(hg).connect(out);hs.start();hl.start();
   }catch(e){AC=null;}
 }
-function env(vol,dur,att){const g=AC.createGain(),t=AC.currentTime;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(att||.01));g.gain.exponentialRampToValueAtTime(.0001,t+dur);return g;}
+function env(vol,dur,att){vol=Math.max(.0001,vol||0);const g=AC.createGain(),t=AC.currentTime; // never zero: browsers reject a fade to exactly 0
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(att||.01));g.gain.exponentialRampToValueAtTime(.0001,t+dur);return g;}
 function send(g,pan,echo){let n=g;if(pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);n=p;}n.connect(out);if(echo)n.connect(wet);}
 function noise(dur,freq,vol,o){
   if(!AC)return;o=o||{};const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=env(vol,dur,o.att),t=AC.currentTime;
@@ -1218,6 +1223,7 @@ addEventListener('resize',resize);resize();
 buildFloor(0);
 let prev=0;
 function frame(ms){
+  requestAnimationFrame(frame); // queued first, so one bad frame can never freeze the game
   const time=ms/1000, dt=Math.min(.05,time-prev||.016);prev=time;
   if(mode!=='play'){if(stG)stG.gain.value=0;if(fearG)fearG.gain.value=0;$('vig').style.opacity=mode==='jump'?1:0;}
   if(mode==='play')update(dt,time);
@@ -1229,7 +1235,6 @@ function frame(ms){
   }
   else if(mode==='title'){yaw+=dt*.08;update(0.0001,time);mode='title';}
   renderer.render(scene,camera);
-  requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 })();
