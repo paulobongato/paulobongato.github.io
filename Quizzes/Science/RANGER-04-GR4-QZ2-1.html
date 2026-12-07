@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranger Activity – QZ2.1: Circulatory System</title>
+<style>
+  :root {
+    --blue: #2563eb;
+    --blue-dark: #1e40af;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --green-border: #22c55e;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --red-border: #ef4444;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+    background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 300px);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(30, 64, 175, 0.12);
+    padding: 28px 24px;
+    margin-top: 12px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    color: var(--blue-dark);
+    margin: 0 0 4px 0;
+    text-align: center;
+  }
+  h2.subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    text-align: center;
+    margin: 0 0 20px 0;
+    font-weight: 500;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .badge {
+    background: #dbeafe;
+    color: var(--blue-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .instructions {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    line-height: 1.6;
+  }
+  .instructions ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+  }
+  .instructions li { margin-bottom: 6px; }
+  .btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover { background: var(--blue-dark); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .center { text-align: center; }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: var(--blue);
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .topic-tag {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .choice:hover:not(.disabled) {
+    border-color: var(--blue);
+    background: #eff6ff;
+  }
+  .choice.selected {
+    border-color: var(--blue);
+    background: #dbeafe;
+  }
+  .choice.correct {
+    border-color: var(--green-border);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .choice.incorrect {
+    border-color: var(--red-border);
+    background: var(--red-bg);
+    color: var(--red);
+    font-weight: 600;
+  }
+  .choice.disabled { cursor: default; }
+  .choice-letter {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    background: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    margin-right: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.85rem;
+  }
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    animation: slideIn 0.25s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-box.correct-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+  }
+  .feedback-box.incorrect-box {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+  .feedback-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+  .feedback-title.correct-text { color: var(--green); }
+  .feedback-title.incorrect-text { color: var(--red); }
+  .feedback-exp {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #334155;
+  }
+  .nav-row {
+    margin-top: 18px;
+  }
+  .score-hero {
+    text-align: center;
+    padding: 20px 0 8px 0;
+  }
+  .score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 16px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 10px solid var(--blue);
+    background: #eff6ff;
+  }
+  .score-circle .num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--blue-dark);
+    line-height: 1;
+  }
+  .score-circle .den {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .score-msg {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .score-sub {
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .review-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .review-item.wrong {
+    border-color: var(--red-border);
+    background: #fff5f5;
+  }
+  .review-item.right {
+    border-color: var(--green-border);
+    background: #f5fff7;
+  }
+  .review-q {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .review-line {
+    font-size: 0.92rem;
+    margin: 3px 0;
+  }
+  .review-line.wrong-answer { color: var(--red); }
+  .review-line.right-answer { color: var(--green); }
+  .review-exp {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: #475569;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 6px;
+  }
+  .section-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 24px 0 12px 0;
+  }
+  .hidden { display: none !important; }
+  .q-img { display:block; width:100%; max-width:640px; height:auto; margin:0 auto 14px; border:1px solid #e2e8f0; border-radius:10px; }
+  .review-img { display:block; width:100%; max-width:220px; height:auto; margin:6px 0; border:1px solid #e2e8f0; border-radius:6px; }
+  footer.tag {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    margin-top: 14px;
+  }
+  @media (max-width: 480px) {
+    .card { padding: 20px 16px; border-radius: 14px; }
+    h1 { font-size: 1.25rem; }
+    .score-circle { width: 120px; height: 120px; }
+    .score-circle .num { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ START SCREEN ============ -->
+  <div id="start-screen" class="card">
+    <h1>QZ2.1</h1>
+    <h2 class="subtitle">Ranger Activity — Circulatory System</h2>
+    <div class="badge-row">
+      <span class="badge">Subject: Science</span>
+      <span class="badge">Grade 4</span>
+      <span class="badge">15 Questions</span>
+    </div>
+    <div class="instructions">
+      <strong>Instructions:</strong>
+      <ul>
+        <li>This quiz has <strong>15 questions</strong> from the Ranger360 activity <strong>QZ2.1</strong> (Quiz 2.1 (Sep 22)). The order of the questions and choices changes every attempt.</li>
+        <li>One question is shown at a time. Choose your answer, then press <strong>Submit</strong>.</li>
+        <li>You will see right away if your answer is correct or incorrect, with the correct answer and a short explanation.</li>
+        <li>After the last question, you will see your <strong>score</strong> and a summary of your answers, including the ones you missed.</li>
+        <li>Read each question carefully and choose the best answer.</li>
+      </ul>
+    </div>
+    <button class="btn" onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div id="quiz-screen" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">Question 1 / 15</div>
+    </div>
+    <div id="topic-tag-container"></div>
+    <div class="question-text" id="question-text"></div>
+    <div id="choices-container"></div>
+    <div id="feedback-container"></div>
+    <div class="nav-row">
+      <button class="btn" id="submit-btn" onclick="submitAnswer()" disabled>Submit</button>
+      <button class="btn hidden" id="next-btn" onclick="nextQuestion()" style="margin-top:10px;">Next Question</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <div id="result-screen" class="card hidden">
+    <div class="score-hero">
+      <div class="score-circle">
+        <div class="num" id="score-num">0/15</div>
+        <div class="den">CORRECT</div>
+      </div>
+      <div class="score-msg" id="score-msg"></div>
+      <div class="score-sub" id="score-sub"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="restartQuiz()">Try Again</button>
+    <div class="section-title">Answer Summary</div>
+    <div id="review-container"></div>
+  </div>
+
+  <footer class="tag">Ranger Activities · QZ2.1 · Science 4</footer>
+</div>
+
+<script>
+const IMAGES = {};
+const QUESTION_BANK = [{"q": "Which of the following are the main parts of the circulatory system?", "choices": ["Cartilage, ligaments, tendons", "Heart, blood, blood vessels", "Alveoli, bronchioles, bronchi", "Bone, joints, connective tissues"], "correct": 1, "exp": "The circulatory system is made of the heart, the blood, and the blood vessels (arteries, veins and capillaries)."}, {"q": "Which is TRUE about the heart?", "choices": ["It allows gas exchange between oxygen and carbon dioxide.", "It pumps blood throughout the body.", "It is made of skeletal muscles.", "It can be controlled voluntarily, like making it stop with our own free will."], "correct": 1, "exp": "The heart is a muscular pump that pushes blood throughout the body. It is made of cardiac muscle and works on its own (involuntarily)."}, {"q": "Which of the following is NOT a component of blood?", "choices": ["Red blood cell", "Bone marrow", "Platelets", "Plasma"], "correct": 1, "exp": "Blood is made of red blood cells, white blood cells, platelets and plasma. Bone marrow is where blood cells are made — it is not part of the blood."}, {"q": "Which component of blood gives its red color and carries oxygen throughout the body?", "choices": ["Platelets", "Plasma", "White blood cells", "Red blood cells"], "correct": 3, "exp": "Red blood cells contain hemoglobin, which gives blood its red color and carries oxygen."}, {"q": "Which component of blood is responsible for fighting infections caused by germs?", "choices": ["Red blood cells", "White blood cells", "Platelets", "Blood plasma"], "correct": 1, "exp": "White blood cells are the body's defenders. They fight germs and infections."}, {"q": "Which type of blood vessels allow exchange of nutrients and wastes, and serve as the bridge between veins and arteries?", "choices": ["Villi", "Capillaries", "Aorta", "Bronchioles"], "correct": 1, "exp": "Capillaries are tiny blood vessels that connect arteries and veins. Nutrients, gases and wastes are exchanged through them."}, {"q": "Which of the following is generally considered a normal resting heart rate for a healthy adult?", "choices": ["60 to 100 BPM", "Over 160 BPM", "1 to 40 BPM", "120 to 160 BPM"], "correct": 0, "exp": "A normal resting heart rate for a healthy adult is about 60 to 100 beats per minute (BPM)."}, {"q": "Trevor's blood pressure is 150 (systolic) over 100 (diastolic). Which circulatory disorder is he experiencing?", "choices": ["Bleeding", "Hypertension", "Anemia", "Diabetes"], "correct": 1, "exp": "Blood pressure of 140/90 or higher is high blood pressure (hypertension). Trevor's 150/100 is above that."}, {"q": "A person suddenly experiences severe chest pain and difficulty breathing. What should you do first?", "choices": ["Give the person a sugary drink.", "Call for emergency medical assistance immediately.", "Give the person an inhaler without medical advice.", "Wait and see if the symptoms go away."], "correct": 1, "exp": "Severe chest pain and difficulty breathing may be a heart attack. Calling for emergency help right away is the first thing to do."}, {"q": "Which choice can help support a healthy heart?", "choices": ["Eating only once a day", "Choosing a balanced diet and limiting foods high in unhealthy fats and salt", "Eating more foods high in salt", "Spending most of the day sitting on the couch"], "correct": 1, "exp": "A balanced diet with less unhealthy fat and salt helps keep the heart and blood vessels healthy."}, {"q": "A patient's blood test shows a high white blood cell (WBC) count. What can be reasonably inferred?", "choices": ["The patient has diabetes because the WBC count is elevated.", "The patient has a healthy immune system because the WBC is elevated.", "The patient may have an infection because the WBC count is elevated.", "The patient has a viral infection because hemoglobins are elevated."], "correct": 2, "exp": "White blood cells increase when the body fights germs, so a high WBC count may mean an infection."}, {"q": "What is the main function of platelets in the blood?", "choices": ["Fighting bacteria", "Carrying nutrients throughout the body", "Oxygen delivery", "Helping blood clot when there is a wound"], "correct": 3, "exp": "Platelets gather at a wound and help the blood clot, which stops the bleeding."}, {"q": "While walking in the mall, you see an older man suddenly fall down. He is unconscious and not breathing. Which heart condition is he likely suffering from at that moment?", "choices": ["Tachycardia", "Myocarditis", "Cardiac Arrest", "Arrhythmia"], "correct": 2, "exp": "Cardiac arrest is when the heart suddenly stops pumping. The person collapses, becomes unconscious and stops breathing."}, {"q": "In the same situation (an older man collapsed, unconscious and not breathing), what is the BEST course of action for you?", "choices": ["Attempt to revive him with CPR or chest compressions", "Immediately call for medical assistance", "Simply just wait for a doctor to arrive.", "Attempt to revive him with a defibrillator"], "correct": 1, "exp": "The best first step is to call for medical help immediately (and alert adults nearby). Trained helpers can then do CPR or use a defibrillator."}, {"q": "Which of the following is the medical term for a heart attack?", "choices": ["Myocardial infarction", "Hemophilia", "Bronchitis", "Tachycardia"], "correct": 0, "exp": "Myocardial infarction is the medical term for a heart attack — blood flow to part of the heart muscle is blocked."}];
+
+const QUIZ_LENGTH = QUESTION_BANK.length;
+const SHOW_TOPIC_TAGS = false;
+let quizQuestions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let answeredCurrent = false;
+let selectedChoice = null;
+
+function shuffle(array) {
+  const a = array.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuizSet() {
+  const pool = shuffle(QUESTION_BANK);
+  const picked = pool.slice(0, QUIZ_LENGTH);
+  return picked.map(item => {
+    const idx = item.choices.map((_, i) => i);
+    const letterOrder = item.fixed ? idx : shuffle(idx);
+    const newChoices = letterOrder.map(i => item.choices[i]);
+    const newCorrect = letterOrder.indexOf(item.correct);
+    return {
+      q: item.q,
+      choices: newChoices,
+      correct: newCorrect,
+      exp: item.exp,
+      topic: item.topic || null,
+      img: item.img || null
+    };
+  });
+}
+
+function startQuiz() {
+  quizQuestions = buildQuizSet();
+  currentIndex = 0;
+  userAnswers = [];
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  renderQuestion();
+}
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function renderQuestion() {
+  answeredCurrent = false;
+  selectedChoice = null;
+  const item = quizQuestions[currentIndex];
+
+  document.getElementById('progress-label').textContent = `Question ${currentIndex + 1} / ${QUIZ_LENGTH}`;
+  document.getElementById('progress-fill').style.width = ((currentIndex) / QUIZ_LENGTH * 100) + '%';
+
+  const topicContainer = document.getElementById('topic-tag-container');
+  if (SHOW_TOPIC_TAGS && item.topic) {
+    topicContainer.innerHTML = `<span class="topic-tag">${escapeHtml(item.topic)}</span>`;
+  } else {
+    topicContainer.innerHTML = '';
+  }
+
+  document.getElementById('question-text').innerHTML = (item.img ? `<img class="q-img" src="${IMAGES[item.img]}" alt="Question image">` : '') + item.q;
+
+  const container = document.getElementById('choices-container');
+  container.innerHTML = '';
+  item.choices.forEach((choice, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = `<span class="choice-letter">${LETTERS[idx]}</span>${escapeHtml(choice)}`;
+    btn.onclick = () => selectChoice(idx);
+    btn.id = 'choice-' + idx;
+    container.appendChild(btn);
+  });
+
+  document.getElementById('feedback-container').innerHTML = '';
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('submit-btn').classList.remove('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function selectChoice(idx) {
+  if (answeredCurrent) return;
+  selectedChoice = idx;
+  document.querySelectorAll('.choice').forEach((el, i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('submit-btn').disabled = false;
+}
+
+function submitAnswer() {
+  if (selectedChoice === null || answeredCurrent) return;
+  answeredCurrent = true;
+  const item = quizQuestions[currentIndex];
+  const isCorrect = selectedChoice === item.correct;
+
+  userAnswers.push({
+    question: item.q,
+    choices: item.choices,
+    chosenIdx: selectedChoice,
+    correctIdx: item.correct,
+    exp: item.exp,
+    topic: item.topic,
+    img: item.img,
+    isCorrect: isCorrect
+  });
+
+  document.querySelectorAll('.choice').forEach((el, i) => {
+    el.classList.add('disabled');
+    el.onclick = null;
+    if (i === item.correct) el.classList.add('correct');
+    else if (i === selectedChoice) el.classList.add('incorrect');
+  });
+
+  const fb = document.getElementById('feedback-container');
+  const box = document.createElement('div');
+  box.className = 'feedback-box ' + (isCorrect ? 'correct-box' : 'incorrect-box');
+  box.innerHTML = `
+    <div class="feedback-title ${isCorrect ? 'correct-text' : 'incorrect-text'}">
+      ${isCorrect ? '✅ Correct!' : '❌ Incorrect.'} ${!isCorrect ? 'The correct answer is ' + LETTERS[item.correct] + '. ' + escapeHtml(item.choices[item.correct]) + '.' : ''}
+    </div>
+    <div class="feedback-exp">${item.exp}</div>
+  `;
+  fb.appendChild(box);
+
+  document.getElementById('submit-btn').classList.add('hidden');
+  document.getElementById('next-btn').classList.remove('hidden');
+  document.getElementById('next-btn').textContent = (currentIndex === QUIZ_LENGTH - 1) ? 'See Results' : 'Next Question';
+
+  document.getElementById('progress-fill').style.width = ((currentIndex + 1) / QUIZ_LENGTH * 100) + '%';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= QUIZ_LENGTH) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  const correctCount = userAnswers.filter(a => a.isCorrect).length;
+  document.getElementById('score-num').textContent = `${correctCount}/${QUIZ_LENGTH}`;
+
+  const pct = Math.round((correctCount / QUIZ_LENGTH) * 100);
+  let msg;
+  if (pct >= 90) { msg = 'Excellent! You are well prepared!'; }
+  else if (pct >= 75) { msg = 'Great job! You are almost an expert.'; }
+  else if (pct >= 50) { msg = 'Good work! Keep studying.'; }
+  else { msg = 'Keep practicing — you can do it!'; }
+  const sub = `You scored ${pct}% on this quiz.`;
+  document.getElementById('score-msg').textContent = msg;
+  document.getElementById('score-sub').textContent = sub;
+
+  const reviewContainer = document.getElementById('review-container');
+  reviewContainer.innerHTML = '';
+
+  const mistakes = userAnswers.filter(a => !a.isCorrect);
+  if (mistakes.length > 0) {
+    const header = document.createElement('div');
+    header.className = 'section-title';
+    header.style.marginTop = '0';
+    header.textContent = `Questions You Missed (${mistakes.length})`;
+    reviewContainer.appendChild(header);
+    mistakes.forEach(a => reviewContainer.appendChild(buildReviewItem(a)));
+
+    const header2 = document.createElement('div');
+    header2.className = 'section-title';
+    header2.textContent = 'Questions You Got Right';
+    reviewContainer.appendChild(header2);
+  } else {
+    const header = document.createElement('div');
+    header.className = 'section-title';
+    header.style.marginTop = '0';
+    header.textContent = 'Perfect Score! Here Are All the Questions';
+    reviewContainer.appendChild(header);
+  }
+
+  userAnswers.filter(a => a.isCorrect).forEach(a => reviewContainer.appendChild(buildReviewItem(a)));
+}
+
+function buildReviewItem(a) {
+  const div = document.createElement('div');
+  div.className = 'review-item ' + (a.isCorrect ? 'right' : 'wrong');
+  let html = '';
+  if (SHOW_TOPIC_TAGS && a.topic) {
+    html += `<span class="topic-tag">${escapeHtml(a.topic)}</span>`;
+  }
+  html += `<div class="review-q">${a.question}</div>`;
+  if (a.img) html += `<img class="review-img" src="${IMAGES[a.img]}" alt="">`;
+  if (!a.isCorrect) {
+    html += `<div class="review-line wrong-answer">Your answer: ${LETTERS[a.chosenIdx]}. ${escapeHtml(a.choices[a.chosenIdx])}</div>`;
+    html += `<div class="review-line right-answer">Correct answer: ${LETTERS[a.correctIdx]}. ${escapeHtml(a.choices[a.correctIdx])}</div>`;
+  } else {
+    html += `<div class="review-line right-answer">✓ Your answer: ${LETTERS[a.chosenIdx]}. ${escapeHtml(a.choices[a.chosenIdx])}</div>`;
+  }
+  html += `<div class="review-exp">${a.exp}</div>`;
+  div.innerHTML = html;
+  return div;
+}
+
+function restartQuiz() {
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

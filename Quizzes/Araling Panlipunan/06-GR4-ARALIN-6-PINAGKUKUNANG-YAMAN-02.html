@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagsusulit 2: Mga Pinagkukunang Yaman ng Bansa</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Araling Panlipunan</span><span class="tag">Grade 4</span><span class="tag">Aralin 6</span>
+    <h1>Pagsusulit 2: Mga Pinagkukunang Yaman ng Bansa</h1>
+    <p>Sagutin ang mga tanong tungkol sa mga <b>uri ng likas na yaman</b>, yamang-lupa, yamang-gubat, yamang-mineral, at <b>yamang-tao</b> (pahina 103–112).</p>
+    <ul class="info">
+      <li>May <b>15 tanong</b>: pagpipilian (A–D).</li>
+      <li>Isang tanong lamang ang makikita sa bawat pahina.</li>
+      <li>Pumili ng sagot, pagkatapos ay pindutin ang <b>Isumite</b>.</li>
+      <li>Makikita agad kung tama o mali ang iyong sagot at ang paliwanag.</li>
+      <li>Sa dulo, makikita ang iyong iskor at ang mga tanong na nagkamali ka.</li>
+      <li>Iba-iba ang pagkakasunod ng mga tanong at sagot sa bawat pagsubok.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Simulan ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Isumite</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Susunod ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">Tapos na!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Subukan Muli ↻</button>
+    <button class="btn alt" onclick="goHome()">Bumalik sa Simula</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "type": "mc",
+  "q": "Ayon sa PSA, ilang porsiyento (%) ang Employment Rate ng bansa noong 2021 at 2022?",
+  "choices": [
+   "92.2%",
+   "63.3%",
+   "7.8%",
+   "15.9%"
+  ],
+  "a": 0,
+  "ex": "Ayon sa Labor Force Survey ng PSA, parehong 92.2% ang Employment Rate noong 2021 at 2022."
+ },
+ {
+  "type": "mc",
+  "q": "Alin sa mga sumusunod ang HINDI kabilang sa sampung pangunahing produktong agrikultural ng Pilipinas sa talaan ng PSA?",
+  "choices": [
+   "Kape",
+   "Tubó",
+   "Niyog",
+   "Talong"
+  ],
+  "a": 0,
+  "ex": "Ang sampung pangunahing produkto ay palay, kamote, mais, kamoteng kahoy, saging, tubó, niyog, pinya, mangga, at talong. Wala sa talaan ang kape."
+ },
+ {
+  "type": "mc",
+  "q": "Ang BUHANGIN ay kabilang sa anong uri ng likas na yaman?",
+  "choices": [
+   "Yamang nauubos o hindi napapalitan",
+   "Yamang napapalitan",
+   "Yamang hindi nauubos",
+   "Yamang-tao"
+  ],
+  "a": 0,
+  "ex": "Ang yamang nauubos ay binubuo ng yamang-mineral tulad ng ginto, pilak, bakal, tanso, langis, at buhangin. Hindi na ito napapalitan kapag naubos na sa minahan."
+ },
+ {
+  "type": "mc",
+  "q": "Paano mapapalitan ang mga punongkahoy at halamang ginagamit ng tao?",
+  "choices": [
+   "Sa pamamagitan ng muling pagtatanim",
+   "Sa pamamagitan ng pagmimina",
+   "Sa pagsunog ng kagubatan",
+   "Hindi na ito mapapalitan kailanman"
+  ],
+  "a": 0,
+  "ex": "Ang mga punongkahoy at halaman ay yamang napapalitan. Maaari itong palitan sa pamamagitan ng muling pagtatanim."
+ },
+ {
+  "type": "mc",
+  "q": "Ang lauan, tanguile, apitong, yakal, at mayapis ay kabilang sa anong uri ng kahoy?",
+  "choices": [
+   "Dipterocarp",
+   "Bakawan o Mangrove",
+   "Pino",
+   "Malumot o Mossy"
+  ],
+  "a": 0,
+  "ex": "Ang lauan, tanguile, apitong, yakal, at mayapis ay kabilang sa dipterocarp — pinagkukunan ng pinakamalaking produksiyon ng tabla."
+ },
+ {
+  "type": "mc",
+  "q": "Saan karaniwang matatagpuan ang mga punong PINO?",
+  "choices": [
+   "Sa matataas na kabundukan ng Hilagang Luzon at Mindoro",
+   "Sa baybaying dagat at latian",
+   "Sa kapatagan ng Gitnang Luzon",
+   "Sa mga isla ng Sulu"
+  ],
+  "a": 0,
+  "ex": "Ang mga punong pino ay karaniwang matatagpuan sa matataas na kabundukan sa Hilagang Luzon at Mindoro. Ginagamit din ito sa pagtatayo ng bahay sa Benguet."
+ },
+ {
+  "type": "mc",
+  "q": "Ang nipa, busain, pototan, at tangal ay halimbawa ng anong uri ng puno?",
+  "choices": [
+   "Bakawan o Mangrove",
+   "Dipterocarp",
+   "Molave",
+   "Pino"
+  ],
+  "a": 0,
+  "ex": "Ang bakawan o mangrove ay matatagpuan sa matubig na lugar. Halimbawa nito ang nipa, busain, pototan, at tangal."
+ },
+ {
+  "type": "mc",
+  "q": "Bakit mahalaga ang mga pakô, mosses, at orkidyas sa malumot o mossy na kagubatan?",
+  "choices": [
+   "Napipigilan nito ang erosyon o pagguho ng lupa",
+   "Ginagawa itong tabla para sa bahay",
+   "Pinagkukunan ito ng ginto",
+   "Ginagawa itong alkitran"
+  ],
+  "a": 0,
+  "ex": "Mahalaga ang mga halamang ito sapagkat napipigilan nito ang pagkakaroon ng erosyon o pagguho ng lupa."
+ },
+ {
+  "type": "mc",
+  "q": "Anong hayop sa Palawan ang kinikilalang isa sa pinakamaliit na usa sa buong mundo?",
+  "choices": [
+   "Mouse deer",
+   "Tarsier",
+   "Baboy-ramo",
+   "Philippine eagle"
+  ],
+  "a": 0,
+  "ex": "Ang mouse deer ng Palawan ay kinikilalang isa sa pinakamaliit na usa sa buong mundo. Ang tarsier naman ay nasa pulo ng Bohol."
+ },
+ {
+  "type": "mc",
+  "q": "Bakit unti-unting nawawala ang maraming uri ng hayop sa bansa?",
+  "choices": [
+   "Dahil sa pagkakalbo ng ating mga kagubatan",
+   "Dahil sa sobrang dami ng puno",
+   "Dahil sa paglaki ng populasyon ng hayop",
+   "Dahil lumipat sila sa ibang bansa"
+  ],
+  "a": 0,
+  "ex": "Sa kasalukuyan, dahil sa pagkakalbo ng ating mga kagubatan ay unti-unti nang nawawala ang maraming uri ng hayop sa bansa."
+ },
+ {
+  "type": "mc",
+  "q": "Alin sa mga lalawigang ito ang may malaking mina ng GINTO?",
+  "choices": [
+   "Benguet",
+   "Bulacan",
+   "Pampanga",
+   "Laguna"
+  ],
+  "a": 0,
+  "ex": "Matatagpuan ang malaking mina ng ginto sa Masbate, Nueva Vizcaya, Davao de Oro, Agusan del Sur, at Benguet."
+ },
+ {
+  "type": "mc",
+  "q": "Ang asupre, guano, phosphate, pyrite, at gypsum ay kabilang sa anong pangkat ng mineral?",
+  "choices": [
+   "Mineral na Kemikal at Pataba",
+   "Mamahaling Metal",
+   "Mineral na Panggatong",
+   "Bakal at Ferroalloy"
+  ],
+  "a": 0,
+  "ex": "Sa talaan, ang asupre, guano, phosphate, pyrite, at gypsum ay Mineral na Kemikal at Pataba — bahagi ng Mineral na Di Metal."
+ },
+ {
+  "type": "mc",
+  "q": "Ang tanso, tingga, zinc, asoge, at aluminum ay kabilang sa anong pangkat ng mineral na metal?",
+  "choices": [
+   "Base Metal",
+   "Mamahaling Metal",
+   "Mineral na Panggatong",
+   "Mineral na Ceramic at Refractory"
+  ],
+  "a": 0,
+  "ex": "Ang tanso, tingga, zinc, asoge, at aluminum ay Base Metal. Ang ginto at pilak naman ang Mamahaling Metal."
+ },
+ {
+  "type": "mc",
+  "q": "Bakit tinatawag na LAKAS-ISIP ang mga propesyonal?",
+  "choices": [
+   "Dahil isip ang kanilang puhunan sa paggawa",
+   "Dahil malakas ang kanilang katawan",
+   "Dahil hindi sila nag-aral",
+   "Dahil sila ay nagtatrabaho sa bukid"
+  ],
+  "a": 0,
+  "ex": "Ang mga propesyonal ay tinatawag na lakas-isip dahil isip ang kanilang puhunan. Kaya karaniwang mas mataas ang kanilang suweldo."
+ },
+ {
+  "type": "mc",
+  "q": "Ang elektrisyan, drayber, mananahi, at mekaniko ay halimbawa ng anong uri ng manggagawa?",
+  "choices": [
+   "Skilled Workers",
+   "Unskilled Workers",
+   "Less-Skilled Workers",
+   "Propesyonal"
+  ],
+  "a": 0,
+  "ex": "Ang skilled workers ay dumaan sa pagsasanay o kursong bokasyonal o teknikal at binibigyan ng diploma o katibayan. Halimbawa nito ang elektrisyan, drayber, mananahi, at mekaniko."
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'Tama',ok:q.a===true},{t:'Mali',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Tanong ${idx+1} ng ${order.length}`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Pumili ng tamang sagot':current.type==='tf'?'Tama o Mali':'Isulat ang sagot';
+  $('qtext').textContent=current.q;
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Isulat ang numero dito';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Tama! Magaling!':'✘ Mali. Ang tamang sagot ay: '+rightText}</b>${current.ex}</div>`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'Tingnan ang Resulta ▶':'Susunod ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perpekto! Napakagaling mo!':pct>=80?`${pct}% — Mahusay! Ipagpatuloy mo!`:pct>=60?`${pct}% — Magaling! Balikan ang mga nagkamali.`:`${pct}% — Kaya mo 'yan! Basahin muli ang aralin at subukan ulit.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">Wala kang mali. 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Mga tanong na nagkamali ka</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div><div class="you">Iyong sagot: ${w.you}</div><div class="ans">Tamang sagot: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

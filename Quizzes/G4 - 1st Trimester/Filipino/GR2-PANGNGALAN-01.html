@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagsasanay sa Pangngalan - Grade 2</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+    margin: 0;
+    padding: 16px;
+    color: #2c3e50;
+  }
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  header h1 {
+    font-size: 1.5rem;
+    color: #2b579a;
+    margin-bottom: 4px;
+  }
+  header p {
+    color: #607d8b;
+    margin: 0;
+  }
+  #progress {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #2b579a;
+  }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #eef3fb;
+    border: 2px solid #dbe6f5;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .choice:hover:not(:disabled) {
+    background: #dde9fa;
+  }
+  .choice.selected {
+    border-color: #2b579a;
+    background: #d7e6fb;
+  }
+  .choice:disabled {
+    cursor: default;
+  }
+  .choice.correct {
+    background: #d5f5df;
+    border-color: #34a853;
+    color: #1b6b33;
+    font-weight: bold;
+  }
+  .choice.incorrect {
+    background: #fbdede;
+    border-color: #e74c3c;
+    color: #a02c1f;
+    font-weight: bold;
+  }
+  .submit-btn, .next-btn, .restart-btn {
+    display: inline-block;
+    background: #2b579a;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .submit-btn:disabled {
+    background: #a9bcd6;
+    cursor: not-allowed;
+  }
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb {
+    background: #d5f5df;
+    color: #1b6b33;
+  }
+  .feedback.incorrect-fb {
+    background: #fbdede;
+    color: #a02c1f;
+  }
+  .feedback .explain {
+    display: block;
+    font-weight: 400;
+    margin-top: 6px;
+    font-size: 0.95rem;
+  }
+  .nav-row {
+    text-align: right;
+  }
+  #resultsScreen, #quizScreen, #startScreen {
+    display: none;
+  }
+  #startScreen { display: block; }
+  .score-big {
+    font-size: 2.2rem;
+    font-weight: 800;
+    text-align: center;
+    color: #2b579a;
+    margin: 6px 0 4px;
+  }
+  .score-sub {
+    text-align: center;
+    color: #607d8b;
+    margin-bottom: 18px;
+  }
+  .review-item {
+    border-left: 5px solid #e74c3c;
+    background: #fff6f6;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .review-item.correctone {
+    border-left-color: #34a853;
+    background: #f5fdf7;
+  }
+  .review-item p { margin: 4px 0; }
+  .review-q { font-weight: 700; }
+  .review-your { color: #a02c1f; }
+  .review-correct { color: #1b6b33; }
+  .review-explain { color: #607d8b; font-size: 0.92rem; }
+  .start-btn {
+    display: block;
+    margin: 20px auto 0;
+    background: #2b579a;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .center { text-align: center; }
+  .topics-list {
+    text-align: left;
+    max-width: 480px;
+    margin: 10px auto 0;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Pagsasanay sa Pangngalan</h1>
+    <p>Ikalawang Baitang (Grade 2) &mdash; Filipino</p>
+  </header>
+
+  <div id="startScreen" class="card center">
+    <p style="font-size:1.05rem; line-height:1.6;">
+      Sasagutan mo ang <strong>20 tanong</strong> na random na pipiliin mula sa
+      <strong>60 posibleng tanong</strong> tungkol sa mga sumusunod na paksa:
+    </p>
+    <p class="topics-list">
+      1. Kategorya at Uri ng Pangngalan (Pantangi at Pambalana)<br>
+      2. Kasarian ng Pangngalan (Panlalaki, Pambabae, Di-Tiyak na Kasarian, Walang Kasarian)<br>
+      3. Uri ng Pangngalang Pambalana (Kongkreto, Di-Kongkreto/Abstrakto, at Lansakan)
+    </p>
+    <p style="font-size:1.05rem; line-height:1.6;">
+      Basahin nang mabuti ang bawat tanong. Random ang pagkakasunod-sunod ng mga tanong
+      at ang mga pipiliing tanong sa bawat pagsusulit.
+    </p>
+    <button class="start-btn" onclick="startQuiz()">Simulan ang Pagsusulit</button>
+  </div>
+
+  <div id="quizScreen">
+    <div id="progress"></div>
+    <div class="card">
+      <div class="question-text" id="questionText"></div>
+      <div id="choicesArea"></div>
+      <div class="feedback" id="feedbackBox"></div>
+      <div class="nav-row">
+        <button class="submit-btn" id="submitBtn" onclick="submitAnswer()" disabled>Isumite</button>
+        <button class="next-btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">Susunod</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultsScreen" class="card">
+    <h2 class="center" style="color:#2b579a;">Resulta ng Pagsusulit</h2>
+    <div class="score-big" id="scoreBig"></div>
+    <div class="score-sub" id="scoreSub"></div>
+    <div id="reviewList"></div>
+    <div class="center">
+      <button class="restart-btn" onclick="location.reload()">Ulitin ang Pagsusulit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const allQuestions = [
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Jose Rizal\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Jose Rizal\" ay pangalan ng isang tao na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Pilipinas\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Pilipinas\" ay pangalan ng isang bansa na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Maynila\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Maynila\" ay pangalan ng isang lungsod na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Andres Bonifacio\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Andres Bonifacio\" ay pangalan ng isang tao na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Mindanao\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Mindanao\" ay pangalan ng isang pulo na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Batangas\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Batangas\" ay pangalan ng isang lalawigan na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Davao\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Davao\" ay pangalan ng isang lungsod na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Boracay\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Boracay\" ay pangalan ng isang isla na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Quezon City\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Quezon City\" ay pangalan ng isang lungsod na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"Corazon Aquino\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 0,
+    "explanation": "\"Corazon Aquino\" ay pangalan ng isang tao na tiyak ang tinutukoy, kaya ito ay pangngalang Pantangi. Isinusulat ito sa malaking titik."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"bata\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"bata\" ay pangkalahatang tawag sa isang tao, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"aso\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"aso\" ay pangkalahatang tawag sa isang hayop, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"paaralan\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"paaralan\" ay pangkalahatang tawag sa isang lugar, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"guro\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"guro\" ay pangkalahatang tawag sa isang tao, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"pagkain\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"pagkain\" ay pangkalahatang tawag sa isang bagay, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"bahay\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"bahay\" ay pangkalahatang tawag sa isang lugar, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"libro\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"libro\" ay pangkalahatang tawag sa isang bagay, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"bulaklak\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"bulaklak\" ay pangkalahatang tawag sa isang bagay, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"pusa\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"pusa\" ay pangkalahatang tawag sa isang hayop, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kategorya ng Pangngalan",
+    "q": "Sa kategorya ng pangngalan, ang salitang \"bansa\" ay ___.",
+    "choices": [
+      "Pantangi",
+      "Pambalana",
+      "Pang-uri",
+      "Pandiwa"
+    ],
+    "answer": 1,
+    "explanation": "\"bansa\" ay pangkalahatang tawag sa isang lugar, hindi tiyak kung alin o sino, kaya ito ay pangngalang Pambalana."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"hari\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 0,
+    "explanation": "\"hari\" ay tumutukoy sa isang lalaki, kaya ito ay kasariang Panlalaki."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"lolo\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 0,
+    "explanation": "\"lolo\" ay tumutukoy sa isang lalaki, kaya ito ay kasariang Panlalaki."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"kuya\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 0,
+    "explanation": "\"kuya\" ay tumutukoy sa isang lalaki, kaya ito ay kasariang Panlalaki."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"tatay\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 0,
+    "explanation": "\"tatay\" ay tumutukoy sa isang lalaki, kaya ito ay kasariang Panlalaki."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"tandang\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 0,
+    "explanation": "\"tandang\" ay tumutukoy sa isang lalaki, kaya ito ay kasariang Panlalaki."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"reyna\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 1,
+    "explanation": "\"reyna\" ay tumutukoy sa isang babae, kaya ito ay kasariang Pambabae."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"lola\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 1,
+    "explanation": "\"lola\" ay tumutukoy sa isang babae, kaya ito ay kasariang Pambabae."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"ate\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 1,
+    "explanation": "\"ate\" ay tumutukoy sa isang babae, kaya ito ay kasariang Pambabae."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"nanay\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 1,
+    "explanation": "\"nanay\" ay tumutukoy sa isang babae, kaya ito ay kasariang Pambabae."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"inahin\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 1,
+    "explanation": "\"inahin\" ay tumutukoy sa isang babae, kaya ito ay kasariang Pambabae."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"bata\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 2,
+    "explanation": "\"bata\" ay maaaring tumukoy sa lalaki o babae, kaya ito ay Di-Tiyak na Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"guro\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 2,
+    "explanation": "\"guro\" ay maaaring tumukoy sa lalaki o babae, kaya ito ay Di-Tiyak na Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"pusa\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 2,
+    "explanation": "\"pusa\" ay maaaring tumukoy sa lalaki o babae, kaya ito ay Di-Tiyak na Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"aso\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 2,
+    "explanation": "\"aso\" ay maaaring tumukoy sa lalaki o babae, kaya ito ay Di-Tiyak na Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"mag-aaral\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 2,
+    "explanation": "\"mag-aaral\" ay maaaring tumukoy sa lalaki o babae, kaya ito ay Di-Tiyak na Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"mesa\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 3,
+    "explanation": "\"mesa\" ay isang bagay na walang buhay, kaya ito ay Walang Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"silya\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 3,
+    "explanation": "\"silya\" ay isang bagay na walang buhay, kaya ito ay Walang Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"bahay\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 3,
+    "explanation": "\"bahay\" ay isang bagay na walang buhay, kaya ito ay Walang Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"aklat\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 3,
+    "explanation": "\"aklat\" ay isang bagay na walang buhay, kaya ito ay Walang Kasarian."
+  },
+  {
+    "topic": "Kasarian ng Pangngalan",
+    "q": "Ang salitang \"sapatos\" ay kasariang ___.",
+    "choices": [
+      "Panlalaki",
+      "Pambabae",
+      "Di-Tiyak na Kasarian",
+      "Walang Kasarian"
+    ],
+    "answer": 3,
+    "explanation": "\"sapatos\" ay isang bagay na walang buhay, kaya ito ay Walang Kasarian."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"mesa\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 0,
+    "explanation": "\"mesa\" ay isang bagay na nakikita at nahahawakan, kaya ito ay Kongkreto."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"aso\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 0,
+    "explanation": "\"aso\" ay isang bagay na nakikita at nahahawakan, kaya ito ay Kongkreto."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"bulaklak\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 0,
+    "explanation": "\"bulaklak\" ay isang bagay na nakikita at nahahawakan, kaya ito ay Kongkreto."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"bahay\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 0,
+    "explanation": "\"bahay\" ay isang bagay na nakikita at nahahawakan, kaya ito ay Kongkreto."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"libro\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 0,
+    "explanation": "\"libro\" ay isang bagay na nakikita at nahahawakan, kaya ito ay Kongkreto."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"pusa\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 0,
+    "explanation": "\"pusa\" ay isang bagay na nakikita at nahahawakan, kaya ito ay Kongkreto."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"prutas\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 0,
+    "explanation": "\"prutas\" ay isang bagay na nakikita at nahahawakan, kaya ito ay Kongkreto."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"pag-ibig\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 1,
+    "explanation": "\"pag-ibig\" ay isang damdamin o kaisipan na hindi nakikita o nahahawakan, kaya ito ay Di-Kongkreto (Abstrakto)."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"kagalakan\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 1,
+    "explanation": "\"kagalakan\" ay isang damdamin o kaisipan na hindi nakikita o nahahawakan, kaya ito ay Di-Kongkreto (Abstrakto)."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"katapangan\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 1,
+    "explanation": "\"katapangan\" ay isang damdamin o kaisipan na hindi nakikita o nahahawakan, kaya ito ay Di-Kongkreto (Abstrakto)."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"kabutihan\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 1,
+    "explanation": "\"kabutihan\" ay isang damdamin o kaisipan na hindi nakikita o nahahawakan, kaya ito ay Di-Kongkreto (Abstrakto)."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"kalungkutan\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 1,
+    "explanation": "\"kalungkutan\" ay isang damdamin o kaisipan na hindi nakikita o nahahawakan, kaya ito ay Di-Kongkreto (Abstrakto)."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"pananampalataya\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 1,
+    "explanation": "\"pananampalataya\" ay isang damdamin o kaisipan na hindi nakikita o nahahawakan, kaya ito ay Di-Kongkreto (Abstrakto)."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"kaligayahan\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 1,
+    "explanation": "\"kaligayahan\" ay isang damdamin o kaisipan na hindi nakikita o nahahawakan, kaya ito ay Di-Kongkreto (Abstrakto)."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"kawan\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 2,
+    "explanation": "\"kawan\" ay tumutukoy sa isang grupo o kalipunan, kaya ito ay Lansakan."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"hukbo\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 2,
+    "explanation": "\"hukbo\" ay tumutukoy sa isang grupo o kalipunan, kaya ito ay Lansakan."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"pulutong\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 2,
+    "explanation": "\"pulutong\" ay tumutukoy sa isang grupo o kalipunan, kaya ito ay Lansakan."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"kumpol\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 2,
+    "explanation": "\"kumpol\" ay tumutukoy sa isang grupo o kalipunan, kaya ito ay Lansakan."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"angkan\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 2,
+    "explanation": "\"angkan\" ay tumutukoy sa isang grupo o kalipunan, kaya ito ay Lansakan."
+  },
+  {
+    "topic": "Uri ng Pangngalang Pambalana",
+    "q": "Sa uri ng pangngalang pambalana, ang salitang \"kapuluan\" ay ___.",
+    "choices": [
+      "Kongkreto",
+      "Di-Kongkreto (Abstrakto)",
+      "Lansakan",
+      "Pantangi"
+    ],
+    "answer": 2,
+    "explanation": "\"kapuluan\" ay tumutukoy sa isang grupo o kalipunan, kaya ito ay Lansakan."
+  }
+];
+
+const QUESTIONS_PER_ATTEMPT = 20;
+
+let quizQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let selectedChoice = null;
+let answered = false;
+let results = []; // {q, choices, correctIdx, userIdx, isCorrect, explanation}
+
+function shuffle(array) {
+  const arr = array.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function shuffleQuestionChoices(question) {
+  const choiceObjs = question.choices.map((text, idx) => ({ text, isCorrect: idx === question.answer }));
+  const shuffled = shuffle(choiceObjs);
+  return {
+    q: question.q,
+    choices: shuffled.map(c => c.text),
+    answer: shuffled.findIndex(c => c.isCorrect),
+    explanation: question.explanation
+  };
+}
+
+function startQuiz() {
+  quizQuestions = shuffle(allQuestions).slice(0, QUESTIONS_PER_ATTEMPT).map(shuffleQuestionChoices);
+  currentIndex = 0;
+  score = 0;
+  results = [];
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  document.getElementById('resultsScreen').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  selectedChoice = null;
+  answered = false;
+  const question = quizQuestions[currentIndex];
+  document.getElementById('progress').textContent = `Tanong ${currentIndex + 1} sa ${quizQuestions.length}`;
+  document.getElementById('questionText').textContent = question.q;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const choicesArea = document.getElementById('choicesArea');
+  choicesArea.innerHTML = '';
+  question.choices.forEach((choice, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.textContent = `${letters[idx]}. ${choice}`;
+    btn.onclick = () => selectChoice(idx);
+    btn.id = `choice-${idx}`;
+    choicesArea.appendChild(btn);
+  });
+
+  const feedbackBox = document.getElementById('feedbackBox');
+  feedbackBox.className = 'feedback';
+  feedbackBox.innerHTML = '';
+
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').style.display = 'inline-block';
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function selectChoice(idx) {
+  if (answered) return;
+  selectedChoice = idx;
+  document.querySelectorAll('.choice').forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('submitBtn').disabled = false;
+}
+
+function submitAnswer() {
+  if (selectedChoice === null || answered) return;
+  answered = true;
+  const question = quizQuestions[currentIndex];
+  const isCorrect = selectedChoice === question.answer;
+  if (isCorrect) score++;
+
+  results.push({
+    q: question.q,
+    choices: question.choices,
+    correctIdx: question.answer,
+    userIdx: selectedChoice,
+    isCorrect,
+    explanation: question.explanation
+  });
+
+  const letters = ['A', 'B', 'C', 'D'];
+  document.querySelectorAll('.choice').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === question.answer) btn.classList.add('correct');
+    if (i === selectedChoice && !isCorrect) btn.classList.add('incorrect');
+  });
+
+  const feedbackBox = document.getElementById('feedbackBox');
+  feedbackBox.classList.add('show');
+  if (isCorrect) {
+    feedbackBox.classList.add('correct-fb');
+    feedbackBox.innerHTML = `Tama! Mahusay! <span class="explain">${question.explanation}</span>`;
+  } else {
+    feedbackBox.classList.add('incorrect-fb');
+    feedbackBox.innerHTML = `Mali. Ang tamang sagot ay ${letters[question.answer]}. ${question.choices[question.answer]}. <span class="explain">${question.explanation}</span>`;
+  }
+
+  document.getElementById('submitBtn').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < quizQuestions.length) {
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultsScreen').style.display = 'block';
+
+  document.getElementById('scoreBig').textContent = `${score} / ${quizQuestions.length}`;
+  const pct = Math.round((score / quizQuestions.length) * 100);
+  document.getElementById('scoreSub').textContent = `Iskor: ${pct}%`;
+
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+
+  const wrongOnes = results.filter(r => !r.isCorrect);
+  const letters = ['A', 'B', 'C', 'D'];
+
+  if (wrongOnes.length === 0) {
+    const div = document.createElement('div');
+    div.className = 'review-item correctone';
+    div.innerHTML = `<p style="text-align:center; font-size:1.05rem;">Perpekto! Nasagot mo nang tama ang lahat ng tanong.</p>`;
+    reviewList.appendChild(div);
+  } else {
+    const heading = document.createElement('h3');
+    heading.style.color = '#2b579a';
+    heading.textContent = 'Mga Tanong na Mali ang Sagot:';
+    reviewList.appendChild(heading);
+
+    wrongOnes.forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `
+        <p class="review-q">${r.q}</p>
+        <p class="review-your">Ang sagot mo: ${letters[r.userIdx]}. ${r.choices[r.userIdx]}</p>
+        <p class="review-correct">Tamang sagot: ${letters[r.correctIdx]}. ${r.choices[r.correctIdx]}</p>
+        <p class="review-explain">${r.explanation}</p>
+      `;
+      reviewList.appendChild(div);
+    });
+  }
+}
+</script>
+</body>
+</html>

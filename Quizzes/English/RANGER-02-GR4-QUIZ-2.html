@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranger Activity – Quiz 2 (English 4)</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .qtopic{display:inline-block;background:#fff4d6;color:#8a5a00;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+  .ctx{background:#f9fafb;border-left:4px solid var(--blue);padding:10px 14px;border-radius:8px;margin:0 0 10px;font-style:italic}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">English</span><span class="tag">Grade 4</span><span class="tag">Ranger Activity</span><span class="tag">Quiz 2</span>
+    <h1>Ranger Activity – Quiz 2 (English 4)</h1>
+    <p>A review of the Ranger activity <b>Quiz #2</b> (October 16, 2026) — direct and indirect objects, active and passive voice, verb tenses, and adjectives (kinds, degrees of comparison and order).</p>
+    <ul class="info">
+      <li>There are <b>15 questions</b>, all multiple choice.</li>
+      <li>Only one question is shown at a time.</li>
+      <li>Choose your answer, then press <b>Submit</b>.</li>
+      <li>You will see right away if your answer is correct, with an explanation.</li>
+      <li>At the end, you will see your score and the questions you got wrong.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Start ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="qtopic" id="qtopic"></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div class="ctx hide" id="qctx"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {"type": "mc", "q": "What is the direct object in the sentence below?", "ctx": "Mr. JM discussed with the class the facts about pax silica.", "choices": ["class", "Mr. JM", "discussed", "pax silica"], "a": 3, "ex": "Ask \"discussed WHAT?\" — the facts about pax silica. That is the direct object. (In the official answer key, \"pax silica\" is the answer.)", "topic": "Quiz 2 – Direct & Indirect Objects"},
+  {"type": "mc", "q": "In the sentence below, which statement is correct?", "ctx": "They gave evacuees some relief goods.", "choices": ["The direct object is \"they\", and the indirect object is \"goods\".", "The direct object is \"evacuees\", and the indirect object is \"goods\".", "The direct object is \"goods\", and the indirect object is \"evacuees\".", "The direct object is \"they\", and the indirect object is \"evacuees\"."], "a": 2, "ex": "Gave WHAT? Goods (direct object). Gave TO WHOM? Evacuees (indirect object).", "topic": "Quiz 2 – Direct & Indirect Objects"},
+  {"type": "mc", "q": "Which of the following sentences is in the passive voice?", "ctx": "", "choices": ["Heavy rains caused flooding in the Metro.", "Donations were given by private individuals.", "The government officials were visible at the time of crisis.", "Residents evacuated their houses to be safe."], "a": 1, "ex": "In passive voice, the subject receives the action: \"Donations were given by...\" (was/were + past participle + by).", "topic": "Quiz 2 – Active & Passive Voice"},
+  {"type": "mc", "q": "Which sentence correctly changes this sentence into the passive voice?", "ctx": "PAG-ASA closely monitored the movement of Typhoon Uwan.", "choices": ["PAG-ASA is monitoring the movement of Typhoon Uwan.", "The movement of typhoon Uwan is monitored of PAG-ASA.", "Typhoon Uwan is monitoring PAG-ASA.", "The movement of the Typhoon Uwan was monitored closely by PAG-ASA."], "a": 3, "ex": "The object (the movement) becomes the subject, the verb becomes \"was monitored\" (past tense kept), and PAG-ASA goes after \"by\".", "topic": "Quiz 2 – Active & Passive Voice"},
+  {"type": "mc", "q": "Which sentence correctly changes this sentence into the active voice?", "ctx": "The piano is played by Tim.", "choices": ["Tim will be playing the piano.", "Tim played the piano.", "Tim is playing the piano.", "Tim plays the piano."], "a": 3, "ex": "\"Is played\" is simple present, so the active form must also be simple present: \"Tim plays the piano.\"", "topic": "Quiz 2 – Active & Passive Voice"},
+  {"type": "mc", "q": "What is the correct form of the verb that will complete the sentence below?", "ctx": "Our teachers ____ to Pampanga for their reach-out and recollection in November.", "choices": ["went", "go", "going", "will go"], "a": 3, "ex": "\"In November\" is a future time (the quiz was in October), so we use the simple future: \"will go\".", "topic": "Quiz 2 – Verb Tenses"},
+  {"type": "mc", "q": "Which sentence is written in the simple present tense?", "ctx": "", "choices": ["The children were playing in the park.", "The students enjoyed the games last Tuesday.", "The students play different games every other week.", "The students will have another game next month."], "a": 2, "ex": "\"Play\" + \"every other week\" shows a habit, which uses the simple present tense.", "topic": "Quiz 2 – Verb Tenses"},
+  {"type": "mc", "q": "Which of the following sentences uses the simple past tense?", "ctx": "", "choices": ["Gabby gave Joshua a book during his last birthday.", "Timothy visits his grandparents every weekend.", "Michael and his friends play basketball at the gym every afternoon.", "My friends and I will join the Halloween party at the end of the month."], "a": 0, "ex": "\"Gave\" is the past form of \"give\", and \"last birthday\" is in the past.", "topic": "Quiz 2 – Verb Tenses"},
+  {"type": "mc", "q": "Which of the following sentences uses the verb tenses correctly and consistently?", "ctx": "", "choices": ["She wash the dishes and dried the table.", "She washed the dishes and dries the table.", "She washes the dishes and dried the table.", "She will wash the dishes and will dry the table."], "a": 3, "ex": "Both verbs are in the same tense (future: will wash, will dry). The others mix tenses.", "topic": "Quiz 2 – Verb Tenses"},
+  {"type": "mc", "q": "Choose the sentence that correctly uses both qualitative and quantitative adjectives.", "ctx": "", "choices": ["There are some pencils.", "I have two red balloons.", "We saw tall trees.", "She is a clever student."], "a": 1, "ex": "\"Two\" tells how many (quantitative) and \"red\" describes a quality (qualitative).", "topic": "Quiz 2 – Adjectives"},
+  {"type": "mc", "q": "Which sentence correctly uses the comparative degree of adjective?", "ctx": "", "choices": ["The road is wide.", "The road is the widest I have seen.", "The road is very wide.", "The road is wider than the other one."], "a": 3, "ex": "The comparative compares TWO things, usually with -er + \"than\": wider than.", "topic": "Quiz 2 – Degrees of Comparison"},
+  {"type": "mc", "q": "Which statement best shows the three degrees of comparison of adjectives?", "ctx": "", "choices": ["Sam and Gabby are tall but Iosef is taller than the two.", "Gabby is tall as Iosef is the tallest.", "Gabby is tall and Sam is taller than her, but Iosef is the tallest.", "Iosef is the tallest of the three siblings."], "a": 2, "ex": "It has all three: tall (positive), taller (comparative), tallest (superlative).", "topic": "Quiz 2 – Degrees of Comparison"},
+  {"type": "mc", "q": "Which sentence correctly uses the superlative degree of adjectives?", "ctx": "", "choices": ["The books in the library are all new.", "I just borrowed the latest book in the library.", "The librarians are putting some old books in the shelf.", "It is amazing to see many new books in our library."], "a": 1, "ex": "\"Latest\" (late → later → latest) is the superlative form.", "topic": "Quiz 2 – Degrees of Comparison"},
+  {"type": "mc", "q": "Which word best completes the sentence below?", "ctx": "After the games yesterday, we all decided it was a ____ competition.", "choices": ["tougher", "toughest", "most tough", "tough"], "a": 3, "ex": "Nothing is being compared, and \"a\" comes before the blank, so we use the positive degree: \"a tough competition\".", "topic": "Quiz 2 – Degrees of Comparison"},
+  {"type": "mc", "q": "Which sentence uses the correct order of adjectives?", "ctx": "", "choices": ["She bought a leather new beautiful Italian red bag.", "She bought a red new beautiful leather Italian bag.", "She bought a beautiful new red Italian leather bag.", "She bought an Italian leather red beautiful new bag."], "a": 2, "ex": "Order: opinion (beautiful) → age (new) → color (red) → origin (Italian) → material (leather) → noun (bag).", "topic": "Quiz 2 – Order of Adjectives"},
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer';
+  $('qtopic').textContent=current.topic||'';
+  $('qtext').innerHTML=current.q;
+  $('qctx').innerHTML=current.ctx||'';$('qctx').classList.toggle('hide',!current.ctx);
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Type the number here';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({topic:current.topic||'',q:current.q+(current.ctx?' <i>“'+current.ctx+'”</i>':''),you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Review the lesson and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="qtopic">${w.topic}</div><div class="q">${i+1}. ${w.q}</div><div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

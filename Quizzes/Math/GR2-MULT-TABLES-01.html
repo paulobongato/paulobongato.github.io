@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multiplication Practice: Times Tables 2 to 10</title>
+<style>
+  :root{
+    --green-900:#0a3622; --green-700:#166534; --green-600:#1d7a41; --green-100:#e6f4ea; --green-50:#f2f9f4;
+    --red-600:#c62828; --red-100:#fdecea;
+    --amber-500:#f59e0b;
+    --ink:#1a1f1c; --ink-soft:#5b6660; --line:#e2e8e4; --bg:#f7f8f6; --card:#fff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); min-height:100vh;
+  }
+  header{
+    background:linear-gradient(135deg,var(--green-900),var(--green-700));
+    color:#fff; padding:18px 16px; text-align:center;
+  }
+  header h1{margin:0;font-size:1.3rem;}
+  header p{margin:4px 0 0;font-size:.85rem;opacity:.85;}
+  main{max-width:620px;margin:0 auto;padding:20px 16px 40px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+  .hidden{display:none !important;}
+  h2{margin:0 0 10px;font-size:1.25rem;}
+  .muted{color:var(--ink-soft);}
+  ul.rules{padding-left:20px;margin:8px 0 18px;line-height:1.6;}
+
+  fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:12px 14px;}
+  legend{font-weight:700;padding:0 6px;font-size:.95rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{position:relative;}
+  .chip input{position:absolute;opacity:0;pointer-events:none;}
+  .chip span{
+    display:inline-block;min-width:56px;text-align:center;padding:10px 14px;border-radius:999px;
+    border:2px solid var(--line);font-weight:700;font-size:1rem;cursor:pointer;user-select:none;background:#fff;
+  }
+  .chip input:checked + span{background:var(--green-100);border-color:var(--green-600);color:var(--green-700);}
+  .chip input:focus-visible + span{outline:3px solid var(--amber-500);outline-offset:2px;}
+  .hint{font-size:.8rem;color:var(--ink-soft);margin-top:6px;}
+  .error{color:var(--red-600);font-size:.85rem;margin-top:6px;}
+
+  .btn{
+    display:inline-block;border:none;border-radius:10px;padding:14px 22px;font-size:1.05rem;font-weight:700;
+    cursor:pointer;background:var(--green-600);color:#fff;
+  }
+  .btn:hover{background:var(--green-700);}
+  .btn:disabled{background:#9fb8a8;cursor:not-allowed;}
+  .btn.secondary{background:#fff;color:var(--green-700);border:2px solid var(--green-600);}
+  .btn.block{width:100%;}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .btn-row .btn{flex:1 1 160px;}
+
+  /* Quiz */
+  .topline{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--ink-soft);margin-bottom:8px;}
+  .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px;}
+  .progress > div{height:100%;background:var(--green-600);width:0;transition:width .3s;}
+  .timer-wrap{margin-bottom:16px;}
+  .timer-label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:4px;}
+  .timer-bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;}
+  .timer-bar > div{height:100%;width:100%;background:var(--green-600);}
+  .timer-bar.warn > div{background:var(--amber-500);}
+  .timer-bar.danger > div{background:var(--red-600);}
+
+  .problem{text-align:center;font-size:clamp(2.6rem,12vw,4rem);font-weight:800;margin:10px 0 18px;letter-spacing:.02em;}
+  .answer-row{display:flex;justify-content:center;}
+  #answer{
+    width:100%;max-width:220px;font-size:2rem;font-weight:700;text-align:center;padding:12px;
+    border:3px solid var(--line);border-radius:12px;outline:none;
+  }
+  #answer:focus{border-color:var(--green-600);}
+  #answer.correct{border-color:var(--green-600);background:var(--green-50);}
+  #answer.wrong{border-color:var(--red-600);background:var(--red-100);}
+
+  .feedback{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.5;}
+  .feedback.ok{background:var(--green-100);border:2px solid var(--green-600);}
+  .feedback.bad{background:var(--red-100);border:2px solid var(--red-600);}
+  .feedback strong.title{display:block;font-size:1.15rem;margin-bottom:4px;}
+  .feedback.ok strong.title{color:var(--green-700);}
+  .feedback.bad strong.title{color:var(--red-600);}
+
+  /* Results */
+  .score-big{text-align:center;margin:6px 0 4px;font-size:3rem;font-weight:800;color:var(--green-700);}
+  .score-msg{text-align:center;font-size:1.1rem;margin-bottom:16px;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;}
+  .stat{background:var(--green-50);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;}
+  .stat b{display:block;font-size:1.3rem;}
+  .stat span{font-size:.78rem;color:var(--ink-soft);}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;}
+  th{font-size:.8rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;}
+  td.bad{color:var(--red-600);font-weight:700;}
+  td.good{color:var(--green-700);font-weight:700;}
+  .table-scroll{overflow-x:auto;}
+  .perfect{background:var(--green-100);border:2px solid var(--green-600);border-radius:12px;padding:14px;text-align:center;font-weight:700;color:var(--green-700);}
+  .tables-break{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .tables-break div{flex:1 1 80px;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:.85rem;}
+  .tables-break b{display:block;font-size:1.05rem;}
+  h3{font-size:1.05rem;margin:18px 0 8px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>✖️ Multiplication Practice</h1>
+  <p>Grade 2 · Times tables 2 to 10</p>
+</header>
+
+<main>
+  <!-- START / SETTINGS -->
+  <section id="start" class="card">
+    <h2>Ready to practice?</h2>
+    <p class="muted">Solve each multiplication problem and type the answer.</p>
+    <ul class="rules">
+      <li>One question at a time. Type your answer, then tap <b>Submit</b> (or press Enter).</li>
+      <li>You will see right away if you are correct, with a short explanation.</li>
+      <li>If the timer is on and time runs out, the question counts as wrong.</li>
+      <li>Questions are mixed up every time you play.</li>
+      <li>At the end you will see your score and the ones to practice again.</li>
+    </ul>
+
+    <fieldset>
+      <legend>Times tables</legend>
+      <div class="chips" id="tableChips"></div>
+      <div class="hint">Pick one or more. ×2, ×3, ×4, ×5 and ×10 are selected to start.</div>
+      <div class="error hidden" id="tableError">Please pick at least one times table.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Number of questions</legend>
+      <div class="chips" id="countChips"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Timer (per question)</legend>
+      <div class="chips" id="timerChips"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Multiply by</legend>
+      <div class="chips" id="rangeChips"></div>
+      <div class="hint">Which numbers the table is multiplied by.</div>
+    </fieldset>
+
+    <button class="btn block" id="startBtn">▶ Start Quiz</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="topline">
+      <span id="qCounter">Question 1 of 20</span>
+      <span id="liveScore">Score: 0</span>
+    </div>
+    <div class="progress"><div id="progressFill"></div></div>
+
+    <div class="timer-wrap hidden" id="timerWrap">
+      <div class="timer-label"><span>⏱ Time left</span><span id="timerText">10s</span></div>
+      <div class="timer-bar" id="timerBar"><div id="timerFill"></div></div>
+    </div>
+
+    <div class="problem" id="problem">3 × 4 = ?</div>
+    <form id="answerForm" autocomplete="off">
+      <div class="answer-row">
+        <input id="answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="?" aria-label="Your answer">
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn" id="submitBtn">Submit</button>
+        <button type="button" class="btn hidden" id="nextBtn">Next ➜</button>
+      </div>
+    </form>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card hidden">
+    <h2 style="text-align:center">Quiz finished!</h2>
+    <div class="score-big" id="finalScore">0 / 0</div>
+    <div class="score-msg" id="finalMsg"></div>
+    <div class="stats">
+      <div class="stat"><b id="statPct">0%</b><span>Score</span></div>
+      <div class="stat"><b id="statWrong">0</b><span>To practice</span></div>
+      <div class="stat"><b id="statTime">0s</b><span>Total time</span></div>
+    </div>
+
+    <h3>How you did on each table</h3>
+    <div class="tables-break" id="tableBreak"></div>
+
+    <h3>Questions to practice again</h3>
+    <div id="mistakes"></div>
+
+    <div class="btn-row">
+      <button class="btn" id="retryBtn">🔁 Try Again</button>
+      <button class="btn secondary" id="settingsBtn">⚙️ Change Settings</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // ---------- Settings ----------
+  const TABLES = [2,3,4,5,6,7,8,9,10];
+  const DEFAULT_TABLES = [2,3,4,5,10];
+  const COUNTS = [10,15,20,25,30];
+  const TIMERS = [{v:0,l:'Off'},{v:5,l:'5 sec'},{v:10,l:'10 sec'},{v:15,l:'15 sec'},{v:20,l:'20 sec'},{v:30,l:'30 sec'}];
+  const RANGES = [{v:'1-9',l:'1 to 9'},{v:'0-10',l:'0 to 10'}];
+
+  const settings = { tables:[...DEFAULT_TABLES], count:20, timer:0, range:'1-9' };
+
+  const $ = id => document.getElementById(id);
+
+  function chip(group, type, value, label, checked){
+    const wrap = document.createElement('label');
+    wrap.className = 'chip';
+    wrap.innerHTML = `<input type="${type}" name="${group}" value="${value}" ${checked?'checked':''}><span>${label}</span>`;
+    return wrap;
+  }
+  TABLES.forEach(t => $('tableChips').appendChild(chip('tables','checkbox',t,'× '+t,DEFAULT_TABLES.includes(t))));
+  COUNTS.forEach(c => $('countChips').appendChild(chip('count','radio',c,c,c===settings.count)));
+  TIMERS.forEach(t => $('timerChips').appendChild(chip('timer','radio',t.v,t.l,t.v===settings.timer)));
+  RANGES.forEach(r => $('rangeChips').appendChild(chip('range','radio',r.v,r.l,r.v===settings.range)));
+
+  function readSettings(){
+    settings.tables = [...document.querySelectorAll('input[name=tables]:checked')].map(i=>+i.value);
+    settings.count = +document.querySelector('input[name=count]:checked').value;
+    settings.timer = +document.querySelector('input[name=timer]:checked').value;
+    settings.range = document.querySelector('input[name=range]:checked').value;
+    return settings.tables.length > 0;
+  }
+  document.querySelectorAll('input[name=tables]').forEach(i => i.addEventListener('change',()=>{
+    if (document.querySelectorAll('input[name=tables]:checked').length) $('tableError').classList.add('hidden');
+  }));
+
+  // ---------- Helpers ----------
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+  function buildQuestions(){
+    const [lo,hi] = settings.range.split('-').map(Number);
+    const pool = [];
+    settings.tables.forEach(t => { for(let n=lo;n<=hi;n++) pool.push({table:t, n}); });
+    let list = [];
+    // Use every fact once before any repeats; avoid the same fact twice in a row.
+    while (list.length < settings.count){
+      const batch = shuffle(pool.slice());
+      if (list.length && batch.length > 1){
+        const last = list[list.length-1];
+        if (batch[0].table===last.table && batch[0].n===last.n) batch.push(batch.shift());
+      }
+      list = list.concat(batch);
+    }
+    list = list.slice(0, settings.count);
+    // Randomly show as "table × n" or "n × table"
+    return list.map(f => {
+      const flip = Math.random() < 0.5;
+      return { table:f.table, n:f.n, a: flip? f.n : f.table, b: flip? f.table : f.n, answer: f.table*f.n };
+    });
+  }
+
+  function explain(q){
+    const t = q.table, n = q.n, ans = q.answer;
+    const eq = `${q.a} × ${q.b} = ${ans}`;
+    if (n === 0) return `${eq}. Any number times 0 is always 0.`;
+    if (n === 1) return `${eq}. Any number times 1 stays the same.`;
+    let tip;
+    if (t === 10) tip = `To multiply by 10, write the number and add a zero at the end: ${n} → ${ans}.`;
+    else if (t === 2) tip = `Times 2 means doubling: ${n} + ${n} = ${ans}.`;
+    else if (t === 4) tip = `Times 4 means double, then double again: ${n} → ${n*2} → ${ans}.`;
+    else {
+      const steps = []; for(let i=1;i<=n;i++) steps.push(t*i);
+      tip = `Skip count by ${t}s, ${n} times: ${steps.join(', ')}.`;
+      if (t === 5) tip += ` (Times 5 answers always end in 0 or 5.)`;
+      if (t === 6) tip += ` Or think: ${n} × 5 = ${n*5}, then add one more ${n}: ${n*5} + ${n} = ${ans}.`;
+      if (t === 8) tip += ` Or double three times: ${n} → ${n*2} → ${n*4} → ${ans}.`;
+      if (t === 9) tip += ` Or think: ${n} × 10 = ${n*10}, then take away ${n}: ${n*10} − ${n} = ${ans}.`;
+    }
+    if (n === 10 && t !== 10) tip = `To multiply by 10, add a zero at the end: ${t} → ${ans}.`;
+    return `${eq}. ${tip}`;
+  }
+
+  // ---------- State ----------
+  let questions=[], idx=0, score=0, answered=false, results=[];
+  let timerId=null, timeLeft=0, startTime=0;
+
+  function show(id){ ['start','quiz','results'].forEach(s => $(s).classList.toggle('hidden', s!==id)); window.scrollTo(0,0); }
+
+  function startQuiz(){
+    questions = buildQuestions();
+    idx=0; score=0; results=[];
+    startTime = Date.now();
+    $('timerWrap').classList.toggle('hidden', settings.timer===0);
+    show('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    const q = questions[idx];
+    answered = false;
+    $('qCounter').textContent = `Question ${idx+1} of ${questions.length}`;
+    $('liveScore').textContent = `Score: ${score}`;
+    $('progressFill').style.width = (idx/questions.length*100)+'%';
+    $('problem').textContent = `${q.a} × ${q.b} = ?`;
+    const inp = $('answer');
+    inp.value=''; inp.className=''; inp.disabled=false;
+    $('submitBtn').classList.remove('hidden'); $('submitBtn').disabled=false;
+    $('nextBtn').classList.add('hidden');
+    $('feedback').className='feedback hidden';
+    setTimeout(()=>inp.focus(), 50);
+    startTimer();
+  }
+
+  function startTimer(){
+    stopTimer();
+    if (!settings.timer) return;
+    timeLeft = settings.timer;
+    const end = Date.now() + settings.timer*1000;
+    const bar = $('timerBar'), fill = $('timerFill');
+    const tick = () => {
+      const ms = Math.max(0, end - Date.now());
+      timeLeft = ms/1000;
+      const frac = ms/(settings.timer*1000);
+      fill.style.width = (frac*100)+'%';
+      $('timerText').textContent = Math.ceil(timeLeft)+'s';
+      bar.classList.toggle('warn', frac<=0.5 && frac>0.25);
+      bar.classList.toggle('danger', frac<=0.25);
+      if (ms<=0){ stopTimer(); submit(true); }
+    };
+    tick();
+    timerId = setInterval(tick, 100);
+  }
+  function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} }
+
+  function submit(timedOut){
+    if (answered) return;
+    const inp = $('answer');
+    const raw = inp.value.trim();
+    if (!timedOut && raw===''){ inp.focus(); inp.placeholder='Type a number'; return; }
+    answered = true;
+    stopTimer();
+    const q = questions[idx];
+    const given = raw==='' ? null : parseInt(raw,10);
+    const correct = !timedOut && given === q.answer;
+    if (correct) score++;
+    results.push({ q, given, correct, timedOut: timedOut && given!==q.answer });
+
+    inp.disabled = true;
+    inp.className = correct ? 'correct' : 'wrong';
+    const fb = $('feedback');
+    let title;
+    if (correct) title = ['Correct! 🎉','Great job! ⭐','You got it! 👍','Awesome! 🌟'][Math.floor(Math.random()*4)];
+    else if (timedOut) title = "⏰ Time's up!";
+    else title = 'Not quite.';
+    const yours = (!correct && given!==null) ? `<div>Your answer: <b>${given}</b></div>` : '';
+    fb.innerHTML = `<strong class="title">${title}</strong>${!correct?`<div>The correct answer is <b>${q.answer}</b>.</div>`:''}${yours}<div style="margin-top:6px">${explain(q)}</div>`;
+    fb.className = 'feedback ' + (correct ? 'ok' : 'bad');
+    $('liveScore').textContent = `Score: ${score}`;
+    $('submitBtn').classList.add('hidden');
+    const next = $('nextBtn');
+    next.textContent = idx === questions.length-1 ? 'See Results ➜' : 'Next ➜';
+    next.classList.remove('hidden');
+    setTimeout(()=>next.focus(), 50);
+  }
+
+  function nextQuestion(){
+    idx++;
+    if (idx >= questions.length) finish(); else renderQuestion();
+  }
+
+  function finish(){
+    stopTimer();
+    $('progressFill').style.width='100%';
+    const total = questions.length;
+    const pct = Math.round(score/total*100);
+    const secs = Math.round((Date.now()-startTime)/1000);
+    $('finalScore').textContent = `${score} / ${total}`;
+    $('statPct').textContent = pct+'%';
+    $('statWrong').textContent = total-score;
+    $('statTime').textContent = secs>=60 ? `${Math.floor(secs/60)}m ${secs%60}s` : secs+'s';
+    $('finalMsg').textContent =
+      pct===100 ? 'Perfect score! You are a multiplication star! 🌟' :
+      pct>=80 ? 'Great work! Just a few more to practice. 👏' :
+      pct>=60 ? 'Good effort! Keep practicing and you will get even better. 💪' :
+                "Keep going! Practice the ones below and try again. You can do it! 😊";
+
+    // per-table breakdown
+    const tb = $('tableBreak'); tb.innerHTML='';
+    settings.tables.forEach(t => {
+      const rs = results.filter(r=>r.q.table===t);
+      if (!rs.length) return;
+      const ok = rs.filter(r=>r.correct).length;
+      const d = document.createElement('div');
+      d.innerHTML = `<b>× ${t}</b>${ok} / ${rs.length}`;
+      d.style.background = ok===rs.length ? 'var(--green-50)' : (ok/rs.length<0.6 ? 'var(--red-100)' : '#fff');
+      tb.appendChild(d);
+    });
+
+    const wrong = results.filter(r=>!r.correct);
+    const m = $('mistakes');
+    if (!wrong.length){
+      m.innerHTML = `<div class="perfect">No mistakes, well done! 🎉</div>`;
+    } else {
+      m.innerHTML = `<div class="table-scroll"><table>
+        <thead><tr><th>Question</th><th>Your answer</th><th>Correct answer</th></tr></thead>
+        <tbody>${wrong.map(r=>`<tr>
+          <td><b>${r.q.a} × ${r.q.b}</b></td>
+          <td class="bad">${r.given===null ? (r.timedOut?'⏰ No answer':'—') : r.given}</td>
+          <td class="good">${r.q.answer}</td></tr>`).join('')}
+        </tbody></table></div>`;
+    }
+    show('results');
+  }
+
+  // ---------- Events ----------
+  $('startBtn').addEventListener('click', () => {
+    if (!readSettings()){ $('tableError').classList.remove('hidden'); return; }
+    startQuiz();
+  });
+  $('answerForm').addEventListener('submit', e => { e.preventDefault(); if(!answered) submit(false); else nextQuestion(); });
+  $('answer').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,''); });
+  $('nextBtn').addEventListener('click', nextQuestion);
+  $('retryBtn').addEventListener('click', startQuiz);
+  $('settingsBtn').addEventListener('click', () => show('start'));
+})();
+</script>
+</body>
+</html>

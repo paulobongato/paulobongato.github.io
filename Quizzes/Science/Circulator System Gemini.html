@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 4 Science: Circulatory System Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col justify-between text-slate-800 selection:bg-red-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-md">
+          <i class="fa-solid fa-heart-pulse text-2xl text-red-100 animate-pulse"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg md:text-xl tracking-wide leading-tight">Circulatory System Quiz</h1>
+          <p class="text-xs text-red-100 opacity-90">Grade 4 Science • 20 Questions</p>
+        </div>
+      </div>
+      <button id="restartBtnHeader" class="text-xs md:text-sm bg-white/10 hover:bg-white/20 transition-all text-white font-medium px-3 py-1.5 rounded-xl flex items-center space-x-1.5 border border-white/20">
+        <i class="fa-solid fa-rotate-right"></i>
+        <span>Restart</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="max-w-3xl mx-auto w-full px-4 py-6 flex-grow">
+
+    <!-- Start / Welcome Card -->
+    <div id="startCard" class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-100 text-center space-y-6">
+      <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto text-red-600 text-3xl shadow-inner">
+        <i class="fa-solid fa-vial-virus"></i>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Ready to Test Your Heart Knowledge?</h2>
+        <p class="text-slate-600 max-w-md mx-auto text-sm md:text-base">
+          This quiz covers blood components, heart chambers, blood vessels, and blood flow pathways based on your video study guide!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 text-left max-w-lg mx-auto">
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 flex items-center space-x-3">
+          <i class="fa-solid fa-list-check text-red-500 text-lg"></i>
+          <div>
+            <div class="text-xs text-slate-400 font-medium">Questions</div>
+            <div class="text-sm font-bold text-slate-700">20 Multiple Choice</div>
+          </div>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 flex items-center space-x-3">
+          <i class="fa-solid fa-shuffle text-rose-500 text-lg"></i>
+          <div>
+            <div class="text-xs text-slate-400 font-medium">Order</div>
+            <div class="text-sm font-bold text-slate-700">Randomized</div>
+          </div>
+        </div>
+        <div class="col-span-2 md:col-span-1 bg-slate-50 p-3 rounded-2xl border border-slate-100 flex items-center space-x-3">
+          <i class="fa-solid fa-lightbulb text-amber-500 text-lg"></i>
+          <div>
+            <div class="text-xs text-slate-400 font-medium">Feedback</div>
+            <div class="text-sm font-bold text-slate-700">Instant + Video Ref</div>
+          </div>
+        </div>
+      </div>
+
+      <button id="startQuizBtn" class="w-full md:w-auto px-8 py-3.5 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold rounded-2xl shadow-lg shadow-red-200 transition-all transform hover:-translate-y-0.5 active:translate-y-0 text-base">
+        Start Quiz Now <i class="fa-solid fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+
+    <!-- Quiz Card (Hidden initially) -->
+    <div id="quizCard" class="hidden space-y-4">
+      
+      <!-- Progress Bar & Counter Header -->
+      <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-100 space-y-2">
+        <div class="flex justify-between items-center text-xs font-semibold text-slate-500">
+          <span id="questionCounter">Question 1 of 20</span>
+          <span id="scoreCounter" class="text-red-600">Score: 0 / 0</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progressBar" class="bg-gradient-to-r from-red-500 to-rose-600 h-full w-0 transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Question Box -->
+      <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-100 space-y-6">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span id="videoSourceTag" class="inline-block text-[11px] font-semibold tracking-wider text-rose-700 bg-rose-50 border border-rose-100 rounded-lg px-2.5 py-1">
+              Video Source
+            </span>
+            <button id="hintBtn" class="text-xs font-semibold text-amber-600 hover:text-amber-700 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 rounded-lg transition-colors flex items-center space-x-1">
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>Hint</span>
+            </button>
+          </div>
+          <h2 id="questionText" class="text-lg md:text-xl font-bold text-slate-800 leading-snug">
+            Question text goes here?
+          </h2>
+          <div id="hintBox" class="hidden mt-3 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-start space-x-2">
+            <i class="fa-solid fa-circle-info text-amber-500 text-sm mt-0.5"></i>
+            <span id="hintText">Hint text appears here.</span>
+          </div>
+        </div>
+
+        <!-- Multiple Choice Options -->
+        <div id="optionsContainer" class="space-y-3">
+          <!-- Options generated dynamically -->
+        </div>
+
+        <!-- Submit & Next Controls -->
+        <div class="pt-2 flex justify-end">
+          <button id="submitBtn" disabled class="w-full md:w-auto px-6 py-3 bg-red-600 disabled:bg-slate-200 disabled:text-slate-400 hover:bg-red-700 text-white font-bold rounded-2xl shadow-md transition-all text-sm flex items-center justify-center space-x-2">
+            <span>Submit Answer</span>
+            <i class="fa-solid fa-check"></i>
+          </button>
+          <button id="nextBtn" class="hidden w-full md:w-auto px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-2xl shadow-md transition-all text-sm flex items-center justify-center space-x-2">
+            <span id="nextBtnText">Next Question</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Rationale Feedback Banner -->
+        <div id="feedbackCard" class="hidden p-4 rounded-2xl space-y-2 border">
+          <div class="flex items-center space-x-2 font-bold text-sm" id="feedbackTitle">
+            <!-- Dynamic icon and title -->
+          </div>
+          <p id="feedbackText" class="text-xs md:text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Results Screen (Hidden initially) -->
+    <div id="resultsCard" class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-100 space-y-6">
+      <div class="text-center space-y-3">
+        <div id="badgeIcon" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Quiz Completed!</h2>
+        <p id="resultSubtitle" class="text-slate-600 text-sm">Here is how you performed on your Circulatory System test.</p>
+      </div>
+
+      <!-- Score Card Box -->
+      <div class="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-5 border border-slate-200 text-center space-y-2">
+        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Final Score</div>
+        <div id="finalScoreText" class="text-4xl md:text-5xl font-black text-red-600">0 / 20</div>
+        <div id="percentageText" class="text-sm font-semibold text-slate-600">0% Grade</div>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-3">
+        <button id="restartQuizBtn" class="flex-1 py-3 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold rounded-2xl shadow-md transition-all text-sm flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>Try Again (New Random Order)</span>
+        </button>
+      </div>
+
+      <!-- Detailed Review List -->
+      <div class="border-t border-slate-100 pt-6 space-y-4">
+        <h3 class="font-bold text-slate-800 text-base flex items-center justify-between">
+          <span>Question Breakdown</span>
+          <span class="text-xs font-normal text-slate-400">Review all 20 questions</span>
+        </h3>
+        <div id="reviewContainer" class="space-y-3 max-h-96 overflow-y-auto pr-1 custom-scrollbar">
+          <!-- Dynamic Review Items -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+    <p>Grade 4 Science • Circulatory System Quiz • Based on YouTube Study Videos</p>
+  </footer>
+
+  <script>
+    // Full dataset of 20 Questions based on the 4 YouTube Videos
+    const quizData = [
+      {
+        id: 1,
+        question: "What is one primary job of red blood cells in the human body?",
+        options: [
+          "Fighting off bacteria and viral infections",
+          "Carrying oxygen from lungs to organs like brain and liver",
+          "Stopping cuts from bleeding by forming a clot",
+          "Producing liquid plasma to help blood flow"
+        ],
+        correct: 1,
+        hint: "Think about what red blood cells pick up when they travel through the lungs.",
+        video: "Don't Miss A Beat: All About Blood (01:18)",
+        rationale: "Red blood cells carry hemoglobin, which picks up oxygen in your lungs and delivers it to organs throughout your entire body."
+      },
+      {
+        id: 2,
+        question: "Why do red blood cells have a unique donut-like shape?",
+        options: [
+          "It helps them create thick blood clots inside cuts",
+          "It allows them to fight bacteria more aggressively",
+          "It lets them squish through tiny blood vessels called capillaries",
+          "It makes them produce more liquid plasma"
+        ],
+        correct: 2,
+        hint: "Capillaries are extremely narrow blood vessels.",
+        video: "Don't Miss A Beat: All About Blood (01:31)",
+        rationale: "The flexible, indented donut shape of red blood cells allows them to bend and squish easily through tiny capillaries."
+      },
+      {
+        id: 3,
+        question: "What is the primary role of white blood cells?",
+        options: [
+          "To carry carbon dioxide back to the lungs",
+          "To fight viruses and bacteria that cause infections",
+          "To carry iron and give blood its red color",
+          "To pump blood from the atria into the ventricles"
+        ],
+        correct: 1,
+        hint: "These cells act as the immune system's defenders.",
+        video: "Don't Miss A Beat: All About Blood (01:39)",
+        rationale: "White blood cells act like tiny protectors that destroy viruses and bacteria causing infections in the body."
+      },
+      {
+        id: 4,
+        question: "What process occurs when platelets gather around a cut on your skin?",
+        options: [
+          "Clotting to stop bleeding",
+          "Oxygenation to turn blood bright red",
+          "Diastole to relax the heart muscle",
+          "Digestion to release glucose"
+        ],
+        correct: 0,
+        hint: "Think about what forms a scab over a cut.",
+        video: "Don't Miss A Beat: All About Blood (01:47)",
+        rationale: "Platelets clump together at the site of a cut or injury to form a clot, stopping blood loss."
+      },
+      {
+        id: 5,
+        question: "What is plasma in the circulatory system?",
+        options: [
+          "The solid protein inside white blood cells",
+          "The muscular wall separating heart chambers",
+          "The liquid portion of blood that helps cells flow",
+          "The valve connecting the left atrium to the left ventricle"
+        ],
+        correct: 2,
+        hint: "It acts like the water medium or carpool vehicle for blood components.",
+        video: "Don't Miss A Beat: All About Blood (02:01)",
+        rationale: "Plasma is the yellowish liquid component containing water, salts, and proteins that allows blood cells and platelets to flow smoothly through vessels."
+      },
+      {
+        id: 6,
+        question: "Which statement accurately describes the real color of human blood?",
+        options: [
+          "Blood turns dark blue inside veins when it loses oxygen",
+          "Blood is always red, though the shade varies with oxygen levels",
+          "Blood is clear until exposed to oxygen outside the body",
+          "Blood is green inside capillaries and red inside arteries"
+        ],
+        correct: 1,
+        hint: "Diagrams use blue for clarity, but human blood is never truly blue.",
+        video: "Amoeba Sisters: Pathway of Blood (01:01)",
+        rationale: "Human blood is always red. Oxygen-rich blood is bright red, while oxygen-poor blood is a darker red, but never blue."
+      },
+      {
+        id: 7,
+        question: "What is hemoglobin?",
+        options: [
+          "An iron-containing protein in red blood cells that gives blood its red color",
+          "The valve located between the right atrium and right ventricle",
+          "The liquid component of blood that carries nutrients",
+          "The electrical node that triggers a heartbeat"
+        ],
+        correct: 0,
+        hint: "It contains iron and binds to oxygen molecules.",
+        video: "Amoeba Sisters: Pathway of Blood (02:21)",
+        rationale: "Hemoglobin is the specialized iron-rich protein inside red blood cells that binds oxygen and imparts the distinct red color."
+      },
+      {
+        id: 8,
+        question: "How do arteries generally differ from veins?",
+        options: [
+          "Arteries carry blood toward the heart; veins carry blood away",
+          "Arteries carry blood away from the heart; veins carry blood toward the heart",
+          "Arteries only carry plasma; veins only carry white blood cells",
+          "Arteries contain one-way valves; veins have no valves"
+        ],
+        correct: 1,
+        hint: "Remember 'A' in Arteries stands for 'Away' from the heart.",
+        video: "Amoeba Sisters: Pathway of Blood (02:59)",
+        rationale: "Arteries carry blood away from the heart (typically oxygen-rich), while veins carry blood toward the heart (typically oxygen-poor)."
+      },
+      {
+        id: 9,
+        question: "Where are the two atria located relative to the ventricles in the human heart?",
+        options: [
+          "Atria are at the bottom; ventricles are at the top",
+          "Atria are on the left side; ventricles are on the right side",
+          "Atria are at the top; ventricles are at the bottom",
+          "Atria are inside the aorta; ventricles are inside the vena cava"
+        ],
+        correct: 2,
+        hint: "Alphabet trick: 'A' comes before 'V' in the alphabet.",
+        video: "Amoeba Sisters: Pathway of Blood (03:43)",
+        rationale: "The Atria (A) are the upper receiving chambers at the top of the heart, while the Ventricles (V) are the lower pumping chambers at the bottom."
+      },
+      {
+        id: 10,
+        question: "What is the function of the septum in the human heart?",
+        options: [
+          "To pump oxygen-poor blood to the body",
+          "To separate the left and right sides so oxygenated and deoxygenated blood do not mix",
+          "To produce new red blood cells",
+          "To prevent blood from flowing backward into capillaries"
+        ],
+        correct: 1,
+        hint: "It acts as a dividing wall down the middle of the heart.",
+        video: "Amoeba Sisters: Pathway of Blood (07:15)",
+        rationale: "The septum is the solid muscular wall dividing the left and right sides of the heart, preventing high-oxygen and low-oxygen blood from mixing."
+      },
+      {
+        id: 11,
+        question: "Which vessel brings deoxygenated blood from the head and upper body back to the heart?",
+        options: [
+          "Inferior vena cava",
+          "Superior vena cava",
+          "Aorta",
+          "Pulmonary vein"
+        ],
+        correct: 1,
+        hint: "'Superior' refers to parts located above or higher up.",
+        video: "Neural Academy: Blood Flow in 2 Minutes (00:14)",
+        rationale: "The superior vena cava collects deoxygenated blood from the upper body (head, neck, chest, arms) and empties into the right atrium."
+      },
+      {
+        id: 12,
+        question: "Why is the tricuspid valve given its name?",
+        options: [
+          "It connects three different heart chambers at once",
+          "It opens three times every second",
+          "It has three distinct flaps or cusps",
+          "It pumps blood to three major body organs"
+        ],
+        correct: 2,
+        hint: "The prefix 'tri-' means three.",
+        video: "Neural Academy: Blood Flow in 2 Minutes (00:47)",
+        rationale: "The tricuspid valve, located between the right atrium and right ventricle, is named for its three flexible flaps or cusps."
+      },
+      {
+        id: 13,
+        question: "Why is the pulmonary artery unique compared to most other arteries?",
+        options: [
+          "It carries deoxygenated (low-oxygen) blood away from the heart to the lungs",
+          "It carries oxygen-rich blood directly to the toes",
+          "It has no valves to stop backflow",
+          "It is the only blood vessel made of plasma"
+        ],
+        correct: 0,
+        hint: "Even though it is an artery (leaving the heart), its destination is the lungs to get oxygen.",
+        video: "Neural Academy: Blood Flow in 2 Minutes (00:53)",
+        rationale: "Most arteries carry oxygenated blood, but the pulmonary artery carries deoxygenated blood from the right ventricle away to the lungs to pick up oxygen."
+      },
+      {
+        id: 14,
+        question: "What is the aorta?",
+        options: [
+          "The smallest capillary in the lungs",
+          "The major valve separating the right atrium and right ventricle",
+          "The largest artery that delivers oxygenated blood from the left ventricle to the entire body",
+          "The vein returning blood from the legs to the heart"
+        ],
+        correct: 2,
+        hint: "It is the main trunk artery leaving the left side of the heart.",
+        video: "Neural Academy: Blood Flow in 2 Minutes (01:28)",
+        rationale: "The aorta is the body's largest artery, receiving oxygen-rich blood pumped from the left ventricle and distributing it throughout the body."
+      },
+      {
+        id: 15,
+        question: "What gas exchange happens when blood flows through capillaries in the lungs?",
+        options: [
+          "Blood absorbs carbon dioxide and releases oxygen",
+          "Blood discards carbon dioxide waste and picks up fresh oxygen",
+          "Blood converts plasma into white blood cells",
+          "Blood absorbs iron and discards hemoglobin"
+        ],
+        correct: 1,
+        hint: "Think about what gas your body exhales versus what gas it breathes in.",
+        video: "Neural Academy: Blood Flow in 2 Minutes (01:13)",
+        rationale: "In the lung capillaries, red blood cells release carbon dioxide (which you exhale) and absorb fresh oxygen (which you inhale)."
+      },
+      {
+        id: 16,
+        question: "How large is an average human heart, and where is it located?",
+        options: [
+          "About the size of a gallon jug, located on the far right side of the chest",
+          "About the size of a fist, located slightly left of center in the chest",
+          "About the size of a marble, located directly behind the stomach",
+          "About the size of a kidney, located inside the neck"
+        ],
+        correct: 1,
+        hint: "Clench your hand into a fist to gauge its size.",
+        video: "Mayo Clinic: Heart & Circulatory System (00:00)",
+        rationale: "The human heart is a muscular pump roughly the size of a closed fist, positioned slightly to the left of the center of your chest."
+      },
+      {
+        id: 17,
+        question: "What is the primary function of heart valves?",
+        options: [
+          "To heat up blood before it enters the brain",
+          "To act like one-way gates that keep blood flowing in the correct direction and prevent backflow",
+          "To filter out worn-out red blood cells",
+          "To convert oxygen into carbon dioxide"
+        ],
+        correct: 1,
+        hint: "Valves open only one way when pushed.",
+        video: "Mayo Clinic: Heart & Circulatory System (01:18)",
+        rationale: "Heart valves act as strict one-way gates that open to allow forward blood flow and close tightly to prevent blood from flowing backward."
+      },
+      {
+        id: 18,
+        question: "In the cardiac cycle, what happens during systole?",
+        options: [
+          "The heart muscle relaxes and fills with incoming blood",
+          "The ventricles contract, squeezing blood out to the lungs and body",
+          "Platelets gather to form a temporary plug",
+          "The aorta closes completely to rest"
+        ],
+        correct: 1,
+        hint: "Systole is the active squeezing/pumping phase.",
+        video: "Mayo Clinic: Heart & Circulatory System (01:32)",
+        rationale: "Systole is the contraction phase when the heart's ventricles squeeze, forcing blood into the vessels going to the lungs and body."
+      },
+      {
+        id: 19,
+        question: "Which blood vessels supply oxygen and nutrients directly to the heart muscle itself?",
+        options: [
+          "Coronary arteries",
+          "Superior vena cava",
+          "Pulmonary veins",
+          "Femoral capillaries"
+        ],
+        correct: 0,
+        hint: "The heart needs its own dedicated vascular network on its outer surface.",
+        video: "Mayo Clinic: Heart & Circulatory System (02:09)",
+        rationale: "Coronary arteries branch across the outer surface of the heart to deliver essential oxygen and nutrients directly to the heart muscle cells."
+      },
+      {
+        id: 20,
+        question: "Where do the electrical control signals that trigger a heartbeat originate?",
+        options: [
+          "High in the right atrium",
+          "At the bottom of the left ventricle",
+          "Inside the aortic valve flaps",
+          "In the capillaries of the lungs"
+        ],
+        correct: 0,
+        hint: "The heart's natural pacemaker is situated in the upper right chamber.",
+        video: "Mayo Clinic: Heart & Circulatory System (02:28)",
+        rationale: "The heart's natural electrical impulse begins in a specialized pacemaker area located high in the right atrium, spreading electrical signals to coordinate beating."
+      }
+    ];
+
+    // State variables
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let selectedOption = null;
+    let userAnswers = [];
+
+    // DOM Elements
+    const startCard = document.getElementById('startCard');
+    const quizCard = document.getElementById('quizCard');
+    const resultsCard = document.getElementById('resultsCard');
+
+    const startQuizBtn = document.getElementById('startQuizBtn');
+    const restartBtnHeader = document.getElementById('restartBtnHeader');
+    const restartQuizBtn = document.getElementById('restartQuizBtn');
+
+    const questionCounter = document.getElementById('questionCounter');
+    const scoreCounter = document.getElementById('scoreCounter');
+    const progressBar = document.getElementById('progressBar');
+
+    const videoSourceTag = document.getElementById('videoSourceTag');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const hintBtn = document.getElementById('hintBtn');
+    const hintBox = document.getElementById('hintBox');
+    const hintText = document.getElementById('hintText');
+
+    const submitBtn = document.getElementById('submitBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const nextBtnText = document.getElementById('nextBtnText');
+    const feedbackCard = document.getElementById('feedbackCard');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackText = document.getElementById('feedbackText');
+
+    const finalScoreText = document.getElementById('finalScoreText');
+    const percentageText = document.getElementById('percentageText');
+    const badgeIcon = document.getElementById('badgeIcon');
+    const resultSubtitle = document.getElementById('resultSubtitle');
+    const reviewContainer = document.getElementById('reviewContainer');
+
+    // Helper: Shuffle array
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // Initialize & Start Quiz
+    function startQuiz() {
+      // Shuffle questions for random order on every attempt
+      currentQuestions = shuffleArray(quizData);
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+
+      startCard.classList.add('hidden');
+      resultsCard.classList.add('hidden');
+      quizCard.classList.remove('hidden');
+
+      loadQuestion();
+    }
+
+    // Load Single Question
+    function loadQuestion() {
+      const q = currentQuestions[currentIndex];
+      selectedOption = null;
+
+      // Reset UI elements
+      submitBtn.disabled = true;
+      submitBtn.classList.remove('hidden');
+      nextBtn.classList.add('hidden');
+      feedbackCard.classList.add('hidden');
+      hintBox.classList.add('hidden');
+
+      // Update counters & progress
+      questionCounter.textContent = `Question ${currentIndex + 1} of ${currentQuestions.length}`;
+      scoreCounter.textContent = `Score: ${score} / ${currentIndex}`;
+      const progressPercent = ((currentIndex) / currentQuestions.length) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      // Set content
+      videoSourceTag.textContent = q.video;
+      questionText.textContent = q.question;
+      hintText.textContent = q.hint;
+
+      // Render options A, B, C, D
+      optionsContainer.innerHTML = '';
+      const labels = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, i) => {
+        const optBtn = document.createElement('button');
+        optBtn.className = `option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-red-300 hover:bg-red-50/50 transition-all flex items-start space-x-3 text-sm text-slate-700 font-medium group focus:outline-none`;
+        optBtn.setAttribute('data-index', i);
+
+        optBtn.innerHTML = `
+          <span class="opt-badge w-7 h-7 rounded-xl bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-xs flex-shrink-0 group-hover:bg-red-500 group-hover:text-white transition-colors">
+            ${labels[i]}
+          </span>
+          <span class="pt-0.5 leading-snug flex-grow">${optText}</span>
+        `;
+
+        optBtn.addEventListener('click', () => selectOption(i));
+        optionsContainer.appendChild(optBtn);
+      });
+    }
+
+    // Handle Option Selection
+    function selectOption(index) {
+      if (submitBtn.classList.contains('hidden')) return; // already submitted
+
+      selectedOption = index;
+      submitBtn.disabled = false;
+
+      const buttons = optionsContainer.querySelectorAll('.option-btn');
+      buttons.forEach((btn, i) => {
+        const badge = btn.querySelector('.opt-badge');
+        if (i === index) {
+          btn.className = `option-btn w-full text-left p-4 rounded-2xl border-2 border-red-500 bg-red-50 text-red-900 font-semibold transition-all flex items-start space-x-3 text-sm shadow-sm`;
+          badge.className = `opt-badge w-7 h-7 rounded-xl bg-red-600 text-white font-bold flex items-center justify-center text-xs flex-shrink-0`;
+        } else {
+          btn.className = `option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 text-slate-600 transition-all flex items-start space-x-3 text-sm flex-shrink-0 opacity-70`;
+          badge.className = `opt-badge w-7 h-7 rounded-xl bg-slate-100 text-slate-500 font-bold flex items-center justify-center text-xs flex-shrink-0`;
+        }
+      });
+    }
+
+    // Submit Answer
+    function submitAnswer() {
+      if (selectedOption === null) return;
+
+      const q = currentQuestions[currentIndex];
+      const isCorrect = (selectedOption === q.correct);
+
+      if (isCorrect) {
+        score++;
+      }
+
+      userAnswers.push({
+        question: q.question,
+        options: q.options,
+        userIndex: selectedOption,
+        correctIndex: q.correct,
+        isCorrect: isCorrect,
+        rationale: q.rationale,
+        video: q.video
+      });
+
+      // Update Option Styling to show Correct vs Incorrect
+      const buttons = optionsContainer.querySelectorAll('.option-btn');
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        const badge = btn.querySelector('.opt-badge');
+
+        if (i === q.correct) {
+          btn.className = `w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-bold transition-all flex items-start space-x-3 text-sm shadow-sm`;
+          badge.className = `w-7 h-7 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-xs flex-shrink-0`;
+          badge.innerHTML = `<i class="fa-solid fa-check"></i>`;
+        } else if (i === selectedOption && !isCorrect) {
+          btn.className = `w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-950 font-medium transition-all flex items-start space-x-3 text-sm opacity-90`;
+          badge.className = `w-7 h-7 rounded-xl bg-rose-500 text-white font-bold flex items-center justify-center text-xs flex-shrink-0`;
+          badge.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+        } else {
+          btn.className = `w-full text-left p-4 rounded-2xl border border-slate-100 bg-slate-50 text-slate-400 text-sm flex items-start space-x-3 opacity-40`;
+        }
+      });
+
+      // Display Feedback
+      feedbackCard.classList.remove('hidden');
+      if (isCorrect) {
+        feedbackCard.className = `p-4 rounded-2xl space-y-1.5 border bg-emerald-50/80 border-emerald-200 text-emerald-900`;
+        feedbackTitle.className = `flex items-center space-x-2 font-bold text-sm text-emerald-700`;
+        feedbackTitle.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 text-base"></i><span>Correct Answer!</span>`;
+      } else {
+        feedbackCard.className = `p-4 rounded-2xl space-y-1.5 border bg-rose-50/80 border-rose-200 text-rose-900`;
+        feedbackTitle.className = `flex items-center space-x-2 font-bold text-sm text-rose-700`;
+        feedbackTitle.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 text-base"></i><span>Incorrect</span>`;
+      }
+      feedbackText.textContent = q.rationale;
+
+      // Update counters
+      scoreCounter.textContent = `Score: ${score} / ${currentIndex + 1}`;
+
+      // Toggle Buttons
+      submitBtn.classList.add('hidden');
+      nextBtn.classList.remove('hidden');
+
+      if (currentIndex === currentQuestions.length - 1) {
+        nextBtnText.textContent = "See Final Results";
+      } else {
+        nextBtnText.textContent = "Next Question";
+      }
+    }
+
+    // Next Question or Finish
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // Show Results Screen
+    function showResults() {
+      quizCard.classList.add('hidden');
+      resultsCard.classList.remove('hidden');
+
+      const total = currentQuestions.length;
+      const percentage = Math.round((score / total) * 100);
+
+      finalScoreText.textContent = `${score} / ${total}`;
+      percentageText.textContent = `${percentage}% Grade`;
+
+      if (percentage >= 85) {
+        badgeIcon.className = `w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl bg-emerald-100 text-emerald-600 shadow-inner`;
+        badgeIcon.innerHTML = `<i class="fa-solid fa-award"></i>`;
+        resultSubtitle.textContent = "Excellent job! You are a Circulatory System expert!";
+      } else if (percentage >= 65) {
+        badgeIcon.className = `w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl bg-amber-100 text-amber-600 shadow-inner`;
+        badgeIcon.innerHTML = `<i class="fa-solid fa-thumbs-up"></i>`;
+        resultSubtitle.textContent = "Great effort! Review the questions below to perfect your score.";
+      } else {
+        badgeIcon.className = `w-20 h-20 rounded-full flex items-center justify-center mx-auto text-3xl bg-rose-100 text-rose-600 shadow-inner`;
+        badgeIcon.innerHTML = `<i class="fa-solid fa-book-open"></i>`;
+        resultSubtitle.textContent = "Good try! Take a look at the video explanations and try again.";
+      }
+
+      // Populate Detailed Question Review
+      reviewContainer.innerHTML = '';
+      userAnswers.forEach((ans, i) => {
+        const item = document.createElement('div');
+        item.className = `p-4 rounded-2xl border ${ans.isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200'} space-y-2 text-xs md:text-sm`;
+
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold text-slate-800">#${i + 1}. ${ans.question}</span>
+            <span class="px-2 py-0.5 rounded-full font-bold text-[11px] ${ans.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${ans.isCorrect ? 'Correct' : 'Incorrect'}
+            </span>
+          </div>
+          <div class="space-y-1 text-slate-600">
+            <div><strong class="text-slate-700">Your Choice:</strong> ${ans.options[ans.userIndex]}</div>
+            ${!ans.isCorrect ? `<div><strong class="text-emerald-700">Correct Choice:</strong> ${ans.options[ans.correctIndex]}</div>` : ''}
+          </div>
+          <div class="text-slate-500 text-xs italic pt-1 border-t border-slate-200/60">
+            <strong>Explanation:</strong> ${ans.rationale}
+          </div>
+        `;
+        reviewContainer.appendChild(item);
+      });
+    }
+
+    // Toggle Hint Box
+    hintBtn.addEventListener('click', () => {
+      hintBox.classList.toggle('hidden');
+    });
+
+    // Event Listeners
+    startQuizBtn.addEventListener('click', startQuiz);
+    restartBtnHeader.addEventListener('click', startQuiz);
+    restartQuizBtn.addEventListener('click', startQuiz);
+    submitBtn.addEventListener('click', submitAnswer);
+    nextBtn.addEventListener('click', nextQuestion);
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Quiz (Set A): Aralin 5–15</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .qtopic{display:inline-block;background:#fff4d6;color:#8a5a00;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Araling Panlipunan</span><span class="tag">Grade 4</span><span class="tag">Aralin 5–15</span>
+    <h1>Master Quiz (Set A): Aralin 5–15</h1>
+    <p>Ito ang <b>master quiz</b> para sa Aralin 5 hanggang 15: Heograpiyang Pantao, Pinagkukunang Yaman, Gawaing Pangkabuhayan, Hamon at Pagtugon, Likas-Kayang Pag-unlad, Elemento ng Pagkabansa, Pamahalaan, at Serbisyong Pampubliko. Makikita sa bawat tanong kung saang aralin ito galing. Iba ang mga tanong dito sa Set B.</p>
+    <ul class="info">
+      <li>May <b>30 tanong</b>: pagpipilian (A–D) at Tama o Mali.</li>
+      <li>Isang tanong lamang ang makikita sa bawat pahina.</li>
+      <li>Pumili ng sagot, pagkatapos ay pindutin ang <b>Isumite</b>.</li>
+      <li><b>Hindi</b> makikita habang sumasagot kung tama o mali ang iyong sagot. Ang mga tamang sagot at paliwanag ay makikita <b>sa dulo</b> ng pagsusulit.</li>
+      <li>Sa dulo, makikita ang iyong iskor, ang mga tanong na nagkamali ka, at ang tamang sagot sa lahat ng tanong.</li>
+      <li>Iba-iba ang pagkakasunod ng mga tanong at sagot sa bawat pagsubok.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Simulan ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="qtopic" id="qtopic"></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Isumite</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Susunod ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">Tapos na!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Subukan Muli ↻</button>
+    <button class="btn alt" onclick="goHome()">Bumalik sa Simula</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "type": "mc",
+  "q": "Ayon sa 2020 Census, aling rehiyon ang may PINAKAMARAMING naninirahan?",
+  "choices": [
+   "Rehiyon IV-A (CALABARZON)",
+   "National Capital Region (NCR)",
+   "Cordillera Administrative Region (CAR)",
+   "Rehiyon VIII (Silangang Visayas)"
+  ],
+  "a": 0,
+  "ex": "Ang CALABARZON (Rehiyon IV-A) ang may pinakamalaking populasyon. Pumapangalawa ang NCR, at ang CAR ang may pinakamaliit.",
+  "topic": "Aralin 5 – Heograpiyang Pantao"
+ },
+ {
+  "type": "mc",
+  "q": "Aling pangkat-etniko sa Tawi-Tawi at Sulu ang tinatawag na “sea gypsies” o hitano ng dagat?",
+  "choices": [
+   "Badjao",
+   "Mangyan",
+   "Ifugao",
+   "Ilokano"
+  ],
+  "a": 0,
+  "ex": "Ang mga Badjao ay kilala bilang sea gypsies. Ang ilan sa kanila ay nagtatayo pa ng bahay sa mababaw na bahagi ng dagat.",
+  "topic": "Aralin 5 – Heograpiyang Pantao"
+ },
+ {
+  "type": "mc",
+  "q": "Humigit-kumulang ilang etnolingguwistikong pangkat ang bumubuo sa Pilipinas?",
+  "choices": [
+   "170",
+   "18",
+   "50",
+   "1,000"
+  ],
+  "a": 0,
+  "ex": "Humigit-kumulang 170 etnolingguwistikong pangkat ang bumubuo sa Pilipinas. Ang 18 naman ay bilang ng mga rehiyon.",
+  "topic": "Aralin 5 – Heograpiyang Pantao"
+ },
+ {
+  "type": "mc",
+  "q": "Ang isda at punongkahoy ay halimbawa ng anong uri ng likas na yaman?",
+  "choices": [
+   "Yamang napapalitan",
+   "Yamang nauubos o hindi napapalitan",
+   "Yamang hindi nauubos",
+   "Yamang-tao"
+  ],
+  "a": 0,
+  "ex": "Napapalitan ang isda dahil sa mga anak nitong naiiwan sa dagat, at ang punongkahoy sa pamamagitan ng muling pagtatanim.",
+  "topic": "Aralin 6 – Pinagkukunang Yaman"
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang PANGUNAHING produktong agrikultural ng Pilipinas?",
+  "choices": [
+   "Palay",
+   "Kape",
+   "Tubó",
+   "Saging"
+  ],
+  "a": 0,
+  "ex": "Palay ang pangunahing produktong agrikultural ng bansa, na sinusundan ng mais.",
+  "topic": "Aralin 6 – Pinagkukunang Yaman"
+ },
+ {
+  "type": "mc",
+  "q": "Ang kasambahay, labandera, at kargador ay halimbawa ng anong uri ng manggagawa?",
+  "choices": [
+   "Unskilled workers",
+   "Skilled workers",
+   "Propesyonal",
+   "Lakas-isip"
+  ],
+  "a": 0,
+  "ex": "Ang kasambahay, labandera, at kargador ay unskilled workers. Ang elektrisyan at mekaniko ay skilled workers; ang may lisensiya at tapos ng kolehiyo ay propesyonal.",
+  "topic": "Aralin 6 – Pinagkukunang Yaman"
+ },
+ {
+  "type": "mc",
+  "q": "Aling lalawigan ang tinaguriang “Rice Bowl of the Philippines”?",
+  "choices": [
+   "Nueva Ecija",
+   "Isabela",
+   "Bukidnon",
+   "Negros Occidental"
+  ],
+  "a": 0,
+  "ex": "Ang Nueva Ecija ang Rice Bowl of the Philippines, kung saan matatagpuan ang Pantabangan Dam. Ang Isabela naman ang Rice Granary of the North.",
+  "topic": "Aralin 7 – Gawaing Pangkabuhayan"
+ },
+ {
+  "type": "mc",
+  "q": "Bakit tinaguriang “Salad Bowl of the Philippines” ang La Trinidad, Benguet?",
+  "choices": [
+   "Dahil sa iba't ibang uri ng prutas at gulay na inaani rito",
+   "Dahil sa malalawak na taniman ng tubó",
+   "Dahil dito matatagpuan ang pinakamalaking minahan ng ginto",
+   "Dahil ito ang may pinakamaraming isda"
+  ],
+  "a": 0,
+  "ex": "Tinaguriang Salad Bowl of the Philippines ang La Trinidad, Benguet dahil sa iba't ibang uri ng prutas at gulay na inaani rito.",
+  "topic": "Aralin 7 – Gawaing Pangkabuhayan"
+ },
+ {
+  "type": "mc",
+  "q": "Aling dagat ang itinuturing na PINAKAPRODUKTIBONG pangisdaan sa buong bansa?",
+  "choices": [
+   "Dagat Sulu",
+   "Dagat Celebes",
+   "Dagat Sibuyan",
+   "Dagat Bohol"
+  ],
+  "a": 0,
+  "ex": "Ang Dagat Sulu ang itinuturing na pinakaproduktibong pangisdaan sa buong bansa.",
+  "topic": "Aralin 7 – Gawaing Pangkabuhayan"
+ },
+ {
+  "type": "mc",
+  "q": "Si Mang Ador ay nagsasaka sa gilid ng burol. Anong paraan ang makatutulong upang maiwasan ang pagguho ng lupa sa kanyang sakahan?",
+  "choices": [
+   "SALT o Sloping Agricultural Land Technology",
+   "Pagkakaingin",
+   "Muro-ami",
+   "Pagtatayo ng golf course"
+  ],
+  "a": 0,
+  "ex": "Ang SALT ay paraan ng pagsasaka sa gilid ng bundok o burol upang maiwasan ang erosyon o pagguho ng lupa.",
+  "topic": "Aralin 8 – Hamon at Pagtugon"
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang pangunahing nasisira sa paggamit ng dinamita, cyanide, at muro-ami sa pangingisda?",
+  "choices": [
+   "Ang mga coral reef o bahura",
+   "Ang mga palayan",
+   "Ang mga minahan ng ginto",
+   "Ang mga kalsada sa lungsod"
+  ],
+  "a": 0,
+  "ex": "Ang paggamit ng dinamita, cyanide, at muro-ami ang pangunahing dahilan ng pagkasira ng mga coral reef, na tirahan ng mga isda.",
+  "topic": "Aralin 8 – Hamon at Pagtugon"
+ },
+ {
+  "type": "mc",
+  "q": "Anong ahensiya ang itinatag upang matiyak na naipatutupad ang wastong pagmimina sa bansa?",
+  "choices": [
+   "Mines and Geosciences Bureau (MGB)",
+   "Bureau of Fisheries and Aquatic Resources (BFAR)",
+   "IRRI",
+   "PhilHealth"
+  ],
+  "a": 0,
+  "ex": "Ang Mines and Geosciences Bureau (MGB) ang nagpapanatili at tumitiyak na naipatutupad ang wastong pagmimina sa bansa.",
+  "topic": "Aralin 8 – Hamon at Pagtugon"
+ },
+ {
+  "type": "mc",
+  "q": "Ano-ano ang bumubuo sa GREENHOUSE GAS na nagdudulot ng global warming?",
+  "choices": [
+   "Carbon dioxide, methane, at nitrous oxide",
+   "Oxygen, tubig, at buhangin",
+   "Ginto, pilak, at tanso",
+   "Asin, asukal, at suka"
+  ],
+  "a": 0,
+  "ex": "Ang greenhouse gas ay binubuo ng carbon dioxide, methane, at nitrous oxide na kalimitang galing sa usok ng pabrika at sasakyan.",
+  "topic": "Aralin 9 – Hamon sa Likas-Kayang Pag-unlad"
+ },
+ {
+  "type": "mc",
+  "q": "Ang Philippine Agenda 21 ay binuo ng Pilipinas bilang tugon sa panawagan ng anong pandaigdigang pulong?",
+  "choices": [
+   "Rio Earth Summit",
+   "Olympics",
+   "World Cup",
+   "ASEAN Summit sa Maynila"
+  ],
+  "a": 0,
+  "ex": "Bilang tugon sa Rio Earth Summit, binuo ng Pilipinas ang Philippine Agenda 21 na naglalaman ng estratehiya sa pag-unlad nang hindi nasisira ang kalikasan.",
+  "topic": "Aralin 9 – Hamon sa Likas-Kayang Pag-unlad"
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang tawag sa walang habas na pagputol ng mga puno sa kagubatan?",
+  "choices": [
+   "Deforestation",
+   "Reforestation",
+   "Composting",
+   "Segregation"
+  ],
+  "a": 0,
+  "ex": "Ang deforestation ay ang walang habas na pagputol ng mga puno. Ang reforestation naman ay muling pagtatanim ng mga puno.",
+  "topic": "Aralin 9 – Hamon sa Likas-Kayang Pag-unlad"
+ },
+ {
+  "type": "mc",
+  "q": "Ilan ang Sustainable Development Goals (SDGs) na pinagkasunduan ng United Nations?",
+  "choices": [
+   "17",
+   "10",
+   "21",
+   "30"
+  ],
+  "a": 0,
+  "ex": "May 17 SDGs na bahagi ng 2030 Agenda for Sustainable Development na pinagkasunduan ng mga bansa ng UN noong 2015.",
+  "topic": "Aralin 10 – Gawaing Likas-Kayang Pag-unlad"
+ },
+ {
+  "type": "mc",
+  "q": "Ang paggawa ng pataba mula sa tirang pagkain, balat ng prutas, at tuyong dahon ay tinatawag na ______.",
+  "choices": [
+   "Composting",
+   "Recycling ng plastik",
+   "Pagkakaingin",
+   "Quarrying"
+  ],
+  "a": 0,
+  "ex": "Ang composting ay paggamit ng mga basurang nabubulok upang maging pataba.",
+  "topic": "Aralin 10 – Gawaing Likas-Kayang Pag-unlad"
+ },
+ {
+  "type": "tf",
+  "q": "Ang enerhiya ay hindi kailanman mauubos kaya maaari natin itong gamitin nang walang tigil.",
+  "a": false,
+  "ex": "MALI. Ang enerhiya ay kabilang sa mga likas na yamang nauubos, kaya kailangan itong tipirin.",
+  "topic": "Aralin 10 – Gawaing Likas-Kayang Pag-unlad"
+ },
+ {
+  "type": "mc",
+  "q": "Sa kasalukuyan, humigit-kumulang ilan ang bansa sa mundo?",
+  "choices": [
+   "Dalawandaan (200)",
+   "Limampu (50)",
+   "Isang libo (1,000)",
+   "Sampu (10)"
+  ],
+  "a": 0,
+  "ex": "Sa kasalukuyan, may humigit-kumulang na dalawandaang (200) bansa sa mundo, at isa rito ang Pilipinas.",
+  "topic": "Aralin 11 – Elemento ng Pagkabansa"
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang OPISYAL na pangalan ng ating bansa?",
+  "choices": [
+   "Republika ng Pilipinas",
+   "Kapuluan ng Asya",
+   "Estado ng Luzon",
+   "Kaharian ng Pilipinas"
+  ],
+  "a": 0,
+  "ex": "Ang opisyal na pangalan ng ating bansa ay Republika ng Pilipinas, at Pilipino ang tawag sa mga mamamayan nito.",
+  "topic": "Aralin 11 – Elemento ng Pagkabansa"
+ },
+ {
+  "type": "mc",
+  "q": "Alin sa mga sumusunod ang mga SIMBOLO ng soberaniya ng Pilipinas?",
+  "choices": [
+   "Watawat, salapi, at opisyal na sagisag ng bansa",
+   "Bundok, ilog, at dagat",
+   "Palay, mais, at niyog",
+   "Bahay, paaralan, at simbahan"
+  ],
+  "a": 0,
+  "ex": "Ang watawat, salapi, at opisyal na sagisag ng bansa (official seal) ay ilan sa mga simbolo ng soberaniya.",
+  "topic": "Aralin 11 – Elemento ng Pagkabansa"
+ },
+ {
+  "type": "mc",
+  "q": "Ang pagpapatupad ng batas sa lahat ng taong naninirahan sa loob ng teritoryo ng bansa ay halimbawa ng ______.",
+  "choices": [
+   "Soberaniyang panloob",
+   "Soberaniyang panlabas",
+   "Kolonya",
+   "Tangway"
+  ],
+  "a": 0,
+  "ex": "Ang soberaniyang panloob (internal sovereignty) ay kapangyarihan ng estado na magpasunod sa lahat ng taong naninirahan sa teritoryong nasasakupan nito.",
+  "topic": "Aralin 11 – Elemento ng Pagkabansa"
+ },
+ {
+  "type": "mc",
+  "q": "Sa anong artikulo ng Saligang Batas ng 1987 makikita ang mga batas tungkol sa Sangay Tagapagbatas (Lehislatura)?",
+  "choices": [
+   "Artikulo VI",
+   "Artikulo VII",
+   "Artikulo VIII",
+   "Artikulo XIV"
+  ],
+  "a": 0,
+  "ex": "Ang Lehislatura ay nasa Artikulo VI. Ang Ehekutibo ay nasa Artikulo VII at ang Hudikatura ay nasa Artikulo VIII.",
+  "topic": "Aralin 12 – Pamahalaan ng Pilipinas"
+ },
+ {
+  "type": "mc",
+  "q": "Ayon sa Seksiyon 5, ano ang pinakamataas na bilang ng kasapi ng Kapulungan ng mga Kinatawan, maliban kung itatakda ng batas?",
+  "choices": [
+   "250",
+   "24",
+   "15",
+   "100"
+  ],
+  "a": 0,
+  "ex": "Itinadhana ng Seksiyon 5 na ang pinakamataas na bilang ng Kapulungan ng mga Kinatawan o kongresista ay 250, maliban kung magtatakda ng iba ang batas.",
+  "topic": "Aralin 12 – Pamahalaan ng Pilipinas"
+ },
+ {
+  "type": "mc",
+  "q": "Bakit NAKAPIRING si Lady Justice, ang simbolo ng katarungan?",
+  "choices": [
+   "Upang ipakita na ang katarungan ay ibinibigay sa lahat, mayaman man o mahirap, nang walang kinikilingan",
+   "Dahil siya ay natutulog",
+   "Upang hindi siya masilaw sa araw",
+   "Dahil ayaw niyang makita ang mga batas"
+  ],
+  "a": 0,
+  "ex": "Nakapiring si Lady Justice habang hawak ang timbangan at espada upang ipaalam na ang katarungan ay ibinibigay sa lahat nang walang takot at kinikilingan.",
+  "topic": "Aralin 12 – Pamahalaan ng Pilipinas"
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang ibinibigay ng Public Attorney's Office (PAO) sa mahihirap na mamamayan?",
+  "choices": [
+   "Libreng paglilingkod ng mga abogado",
+   "Libreng bigas",
+   "Libreng bakuna",
+   "Libreng tuition fee"
+  ],
+  "a": 0,
+  "ex": "Binuo ang PAO upang mabigyan ng libreng paglilingkod ng mga abogado ang mahihirap na mamamayang humihingi ng katarungan.",
+  "topic": "Aralin 12 – Pamahalaan ng Pilipinas"
+ },
+ {
+  "type": "mc",
+  "q": "Anong batas, na kilala bilang “Mandatory Infants and Children Health Immunization Act,” ang nag-aatas na dapat mapasailalim sa EPI ang mga batang pababa sa limang taon?",
+  "choices": [
+   "Republic Act No. 10152",
+   "Republic Act No. 10931",
+   "Republic Act No. 11036",
+   "Republic Act No. 10932"
+  ],
+  "a": 0,
+  "ex": "Ang RA 10152 ay nag-aatas na ang bawat batang Pilipino na pababa sa limang taon ay dapat mapasailalim sa Expanded Program on Immunization (EPI).",
+  "topic": "Aralin 15 – Serbisyong Pampubliko"
+ },
+ {
+  "type": "mc",
+  "q": "Anong programa ng DOH ang nakatulong sa mahigit 3.4 milyong Pilipino noong 2023?",
+  "choices": [
+   "Medical Assistance for Indigent Patients (MAIP)",
+   "Brigada Eskwela",
+   "Pansarap Project",
+   "MATATAG Curriculum"
+  ],
+  "a": 0,
+  "ex": "Noong 2023, mahigit 3.4 milyong Pilipino ang napagkalooban ng tulong sa ilalim ng Medical Assistance for Indigent Patients (MAIP) ng DOH.",
+  "topic": "Aralin 15 – Serbisyong Pampubliko"
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang layunin ng programang PAMANA (Payapa at Masaganang Pamayanan)?",
+  "choices": [
+   "Mapanatili ang kapayapaan at matulungan ang mga lugar na apektado ng kaguluhan (conflict-affected areas)",
+   "Magbigay ng libreng tinapay sa mga mag-aaral",
+   "Magtayo ng mga bagong paaralan sa lungsod",
+   "Magbigay ng libreng tuition fee"
+  ],
+  "a": 0,
+  "ex": "Ang PAMANA ay programa ng DSWD, OPAPP, at mga LGU upang mapanatili ang kapayapaan at matulungan ang mga lugar na itinuturing na conflict affected area.",
+  "topic": "Aralin 15 – Serbisyong Pampubliko"
+ },
+ {
+  "type": "mc",
+  "q": "Anong task force ang binuo ng pamahalaan upang masugpo ang paglaganap ng COVID-19?",
+  "choices": [
+   "Inter-Agency Task Force for Emerging Infectious Disease (IATF-EID)",
+   "National Unification Commission (NUC)",
+   "Judicial and Bar Council",
+   "Commission on Appointments"
+  ],
+  "a": 0,
+  "ex": "Binuo ng pamahalaan at ng Kagawaran ng Kalusugan ang IATF-EID, katulong ang PCOO, upang masugpo ang paglaganap ng COVID-19.",
+  "topic": "Aralin 15 – Serbisyong Pampubliko"
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'Tama',ok:q.a===true},{t:'Mali',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Tanong ${idx+1} ng ${order.length}`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Pumili ng tamang sagot':current.type==='tf'?'Tama o Mali':'Isulat ang sagot';
+  $('qtext').textContent=current.q;
+  $('qtopic').textContent=current.topic||'';
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Isulat ang numero dito';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({topic:current.topic,q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Tama! Magaling!':'✘ Mali. Ang tamang sagot ay: '+rightText}</b>${current.ex}</div>`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'Tingnan ang Resulta ▶':'Susunod ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perpekto! Napakagaling mo!':pct>=80?`${pct}% — Mahusay! Ipagpatuloy mo!`:pct>=60?`${pct}% — Magaling! Balikan ang mga nagkamali.`:`${pct}% — Kaya mo 'yan! Basahin muli ang aralin at subukan ulit.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">Wala kang mali. 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Mga tanong na nagkamali ka</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="qtopic">${w.topic}</div><div class="q">${i+1}. ${w.q}</div><div class="you">Iyong sagot: ${w.you}</div><div class="ans">Tamang sagot: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+<!-- EXAM MODE: answers are hidden until the end of the quiz -->
+<style>
+  .key{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .key.r{border-left:6px solid var(--green)} .key.w{border-left:6px solid var(--red)}
+  .key .q{font-weight:600;margin-bottom:6px}
+  .key .yr{color:var(--green);font-weight:600} .key .yw{color:var(--red);font-weight:600}
+  .key .ans{color:var(--green);font-weight:600} .key .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+</style>
+<script>
+(function(){
+  const FIL=document.documentElement.lang==='fil';
+  const L=FIL?{fin:'Tapusin ✔',key:'Lahat ng tanong at tamang sagot',you:'Iyong sagot',ans:'Tamang sagot',none:'(walang sagot)'}
+             :{fin:'Finish ✔',key:'All questions with the correct answers',you:'Your answer',ans:'Correct answer',none:'(no answer)'};
+  const SUBMIT=$('submitBtn').textContent;
+  let log=[];
+  const _start=startQuiz,_show=showQ,_submit=submitAns,_end=endQuiz;
+  startQuiz=function(){log=[];_start();};
+  showQ=function(){_show();$('pts').textContent='';$('submitBtn').textContent=idx===order.length-1?L.fin:SUBMIT;};
+  submitAns=function(){
+    let you,right,ok;
+    if(current.type==='num'){const v=$('numIn').value;you=v||L.none;right=String(current.a);ok=Number(v.replace(/,/g,''))===current.a;}
+    else{const ri=current.opts.findIndex(o=>o.ok);right=`${LET[ri]}. ${current.opts[ri].t}`;you=`${LET[selected]}. ${current.opts[selected].t}`;ok=current.opts[selected].ok;}
+    log.push({t:current.t,q:current.q,p:current.p,you,right,ok,ex:current.ex});
+    _submit();
+    nextQ();
+  };
+  endQuiz=function(){
+    _end();
+    $('review').innerHTML+=`<h2>${L.key}</h2>`+log.map((w,i)=>`<div class="key ${w.ok?'r':'w'}">${w.t?`<div class="type">${w.t}</div>`:''}<div class="q">${i+1}. ${w.q}</div>${w.p?`<div class="psg">${w.p}</div>`:''}<div class="${w.ok?'yr':'yw'}">${w.ok?'✔':'✘'} ${L.you}: ${w.you}</div>${w.ok?'':`<div class="ans">${L.ans}: ${w.right}</div>`}<div class="ex">${w.ex}</div></div>`).join('');
+  };
+})();
+</script>
+</body>
+</html>

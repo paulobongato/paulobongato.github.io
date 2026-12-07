@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Master Quiz Set B (Lessons 1–11)</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">English</span><span class="tag">Grade 4</span><span class="tag">Lessons 1–11</span>
+    <h1>English Master Quiz Set B (Lessons 1–11)</h1>
+    <p>A second review of <b>all 11 lessons</b> with different questions from Set A. Each question shows which lesson it comes from.</p>
+    <ul class="info">
+      <li>There are <b>30 questions</b> (multiple choice, A–D).</li>
+      <li>Only one question is shown at a time.</li>
+      <li>Choose your answer, then press <b>Submit</b>.</li>
+      <li>You will <b>not</b> see if your answer is correct while answering. The correct answers and explanations are shown <b>at the end</b> of the quiz.</li>
+      <li>At the end, you will see your score, the questions you got wrong, and the answer key for all questions.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Start ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "type": "mc",
+  "q": "Which is an <b>open</b> compound word?",
+  "choices": [
+   "lunch box",
+   "homework",
+   "well-behaved",
+   "greenhouse"
+  ],
+  "a": 0,
+  "ex": "<i>Lunch box</i> is written with a space, so it is open.",
+  "t": "Lesson 1 – Compound Words"
+ },
+ {
+  "type": "mc",
+  "q": "Which two words join to form a <b>closed</b> compound word?",
+  "choices": [
+   "sun + flower",
+   "ice + cream",
+   "part + time",
+   "high + school"
+  ],
+  "a": 0,
+  "ex": "<b>Sunflower</b> is written as one word. <i>Ice cream</i> and <i>high school</i> are open; <i>part-time</i> is hyphenated.",
+  "t": "Lesson 1 – Compound Words"
+ },
+ {
+  "type": "mc",
+  "q": "The feeling or emotion connected to a word is its ______.",
+  "choices": [
+   "connotation",
+   "denotation",
+   "spelling",
+   "syllable"
+  ],
+  "a": 0,
+  "ex": "That is the <b>connotation</b> of a word.",
+  "t": "Lesson 2 – Denotation & Connotation"
+ },
+ {
+  "type": "mc",
+  "q": "<i>Curious</i> and <i>nosy</i> both mean wanting to know things. Which has the <b>more positive</b> connotation?",
+  "choices": [
+   "curious",
+   "nosy",
+   "Both are negative.",
+   "Neither has a feeling."
+  ],
+  "a": 0,
+  "ex": "<b>Curious</b> sounds eager to learn; <i>nosy</i> suggests prying into others’ business.",
+  "t": "Lesson 2 – Denotation & Connotation"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence shows <b>reality</b>?",
+  "choices": [
+   "The farmer watered the plants every morning.",
+   "The tree sang a song to the farmer.",
+   "The farmer flew to the moon on a broom.",
+   "The plants turned into gold coins."
+  ],
+  "a": 0,
+  "ex": "Watering plants can really happen, so it is <b>reality</b>.",
+  "t": "Lesson 3 – Reality & Fantasy"
+ },
+ {
+  "type": "mc",
+  "q": "Fantasy events are imagined events that ______.",
+  "choices": [
+   "break natural laws",
+   "follow natural laws",
+   "are based on data",
+   "always really happened"
+  ],
+  "a": 0,
+  "ex": "Fantasy events are magical or impossible — they <b>break natural laws</b>.",
+  "t": "Lesson 3 – Reality & Fantasy"
+ },
+ {
+  "type": "mc",
+  "q": "“Time is a thief.” What figure of speech is this?",
+  "choices": [
+   "metaphor",
+   "simile",
+   "onomatopoeia",
+   "alliteration"
+  ],
+  "a": 0,
+  "ex": "It compares time to a thief <b>without</b> like or as — a metaphor.",
+  "t": "Lesson 4 – Figures of Speech & Sound Devices"
+ },
+ {
+  "type": "mc",
+  "q": "Which word is an example of <b>onomatopoeia</b>?",
+  "choices": [
+   "splash",
+   "swim",
+   "water",
+   "blue"
+  ],
+  "a": 0,
+  "ex": "<b>Splash</b> imitates the sound of water.",
+  "t": "Lesson 4 – Figures of Speech & Sound Devices"
+ },
+ {
+  "type": "mc",
+  "q": "“Freddy’s fish feeds freely.” What sound device is used?",
+  "choices": [
+   "alliteration",
+   "onomatopoeia",
+   "metaphor",
+   "simile"
+  ],
+  "a": 0,
+  "ex": "The <b>f</b> sound repeats at the start of the words — alliteration.",
+  "t": "Lesson 4 – Figures of Speech & Sound Devices"
+ },
+ {
+  "type": "mc",
+  "q": "Change to <b>active voice</b>: “The window was broken by the boy.”",
+  "choices": [
+   "The boy broke the window.",
+   "The window broke the boy.",
+   "The boy was broken by the window.",
+   "The boy will break the window."
+  ],
+  "a": 0,
+  "ex": "Active order is actor – verb – receiver, keeping the past tense: <b>The boy broke the window.</b>",
+  "t": "Lesson 5 – Active & Passive Voice"
+ },
+ {
+  "type": "mc",
+  "q": "What is the simple past tense of <b>bring</b>?",
+  "choices": [
+   "brought",
+   "bringed",
+   "brang",
+   "brings"
+  ],
+  "a": 0,
+  "ex": "<i>Bring</i> is irregular: bring → <b>brought</b>.",
+  "t": "Lesson 5 – Active & Passive Voice"
+ },
+ {
+  "type": "mc",
+  "q": "What is the <b>direct object</b> in “Carlo painted a picture”?",
+  "choices": [
+   "a picture",
+   "Carlo",
+   "painted",
+   "There is none."
+  ],
+  "a": 0,
+  "ex": "Ask <i>painted what?</i> → <b>a picture</b>.",
+  "t": "Lesson 5 – Active & Passive Voice"
+ },
+ {
+  "type": "mc",
+  "q": "Which word is a <b>quantitative</b> adjective? “I have three new pencils.”",
+  "choices": [
+   "three",
+   "new",
+   "pencils",
+   "have"
+  ],
+  "a": 0,
+  "ex": "<b>Three</b> tells how many — quantitative. <i>New</i> is qualitative.",
+  "t": "Lesson 6 – Adjectives"
+ },
+ {
+  "type": "mc",
+  "q": "What is the comparative degree of <b>little</b>?",
+  "choices": [
+   "less",
+   "littler",
+   "least",
+   "more little"
+  ],
+  "a": 0,
+  "ex": "<i>Little</i> is irregular: little → <b>less</b> → least.",
+  "t": "Lesson 6 – Adjectives"
+ },
+ {
+  "type": "mc",
+  "q": "Which phrase follows the <b>royal order of adjectives</b>?",
+  "choices": [
+   "a small wooden box",
+   "a wooden small box",
+   "a box small wooden",
+   "a wooden box small"
+  ],
+  "a": 0,
+  "ex": "Size comes before material: <b>small (size) wooden (material)</b>.",
+  "t": "Lesson 6 – Adjectives"
+ },
+ {
+  "type": "mc",
+  "q": "Choose the best conjunction: “My brother and I cleaned our room ___ our parents were away.”",
+  "choices": [
+   "while",
+   "unless",
+   "or",
+   "nor"
+  ],
+  "a": 0,
+  "ex": "<b>While</b> shows actions happening at the same time.",
+  "t": "Lesson 7 – Conjunctions"
+ },
+ {
+  "type": "mc",
+  "q": "Which coordinating conjunction shows <b>alternatives or choices</b>?",
+  "choices": [
+   "or",
+   "and",
+   "for",
+   "so"
+  ],
+  "a": 0,
+  "ex": "<b>Or</b> shows alternatives or choices.",
+  "t": "Lesson 7 – Conjunctions"
+ },
+ {
+  "type": "mc",
+  "q": "Which is a <b>subordinating</b> conjunction?",
+  "choices": [
+   "because",
+   "and",
+   "but",
+   "so"
+  ],
+  "a": 0,
+  "ex": "<b>Because</b> connects clauses of unequal status. <i>And, but, so</i> are coordinating (FANBOYS).",
+  "t": "Lesson 7 – Conjunctions"
+ },
+ {
+  "type": "mc",
+  "q": "Why can’t a dependent clause stand alone?",
+  "choices": [
+   "It does not express a complete thought.",
+   "It has no words.",
+   "It is always a question.",
+   "It has no letters."
+  ],
+  "a": 0,
+  "ex": "A dependent clause has a subject and verb but <b>no complete thought</b>.",
+  "t": "Lesson 8 – Dependent & Independent Clauses"
+ },
+ {
+  "type": "mc",
+  "q": "In “When the bell rang, the students lined up,” what is the <b>independent clause</b>?",
+  "choices": [
+   "the students lined up",
+   "When the bell rang",
+   "When the bell",
+   "rang"
+  ],
+  "a": 0,
+  "ex": "<i>The students lined up</i> can stand alone as a sentence.",
+  "t": "Lesson 8 – Dependent & Independent Clauses"
+ },
+ {
+  "type": "mc",
+  "q": "Fix the error: “Both spiders <u>or</u> snakes scare me.” The correct word is ______.",
+  "choices": [
+   "and",
+   "nor",
+   "but",
+   "then"
+  ],
+  "a": 0,
+  "ex": "<b>Both</b> pairs with <b>and</b>: <i>Both spiders and snakes scare me.</i>",
+  "t": "Lesson 8 – Dependent & Independent Clauses"
+ },
+ {
+  "type": "mc",
+  "q": "“Jack, Josh, and Jim booked tickets and travelled to visit their grandparents.” What does this sentence have?",
+  "choices": [
+   "compound subject and compound predicate",
+   "simple subject and simple predicate",
+   "simple subject and compound predicate",
+   "compound subject and simple predicate"
+  ],
+  "a": 0,
+  "ex": "Three subjects and two verbs (<i>booked, travelled</i>) → compound subject and compound predicate.",
+  "t": "Lesson 9 – Simple & Compound Sentences"
+ },
+ {
+  "type": "mc",
+  "q": "What is the <b>simple subject</b> in “All roads lead home at Christmas”?",
+  "choices": [
+   "roads",
+   "All",
+   "lead",
+   "Christmas"
+  ],
+  "a": 0,
+  "ex": "The main noun the sentence is about is <b>roads</b>.",
+  "t": "Lesson 9 – Simple & Compound Sentences"
+ },
+ {
+  "type": "mc",
+  "q": "Which compound sentence is punctuated <b>correctly</b>?",
+  "choices": [
+   "Filipinos are very family-oriented, for they have close family ties.",
+   "Filipinos are very family-oriented for, they have close family ties.",
+   "Filipinos, are very family-oriented for they have close family ties.",
+   "Filipinos are very, family-oriented for they have close family ties."
+  ],
+  "a": 0,
+  "ex": "Put the comma <b>before</b> the coordinating conjunction that joins two independent clauses.",
+  "t": "Lesson 9 – Simple & Compound Sentences"
+ },
+ {
+  "type": "mc",
+  "q": "A story passed down for generations that explains how the Philippine islands came to be is a ______.",
+  "choices": [
+   "legend",
+   "factual recount",
+   "newspaper report",
+   "diary entry"
+  ],
+  "a": 0,
+  "ex": "A <b>legend</b> is traditional folklore that often explains origins.",
+  "t": "Lesson 10 – Recount & Narrative Texts"
+ },
+ {
+  "type": "mc",
+  "q": "Recounts usually describe events using the ______ tense.",
+  "choices": [
+   "past",
+   "future",
+   "present only",
+   "no"
+  ],
+  "a": 0,
+  "ex": "Recounts usually use the <b>past tense</b> (e.g., “I went,” “he saw”).",
+  "t": "Lesson 10 – Recount & Narrative Texts"
+ },
+ {
+  "type": "mc",
+  "q": "A fairy tale is an example of a ______.",
+  "choices": [
+   "fictional narrative",
+   "factual recount",
+   "personal recount",
+   "biography"
+  ],
+  "a": 0,
+  "ex": "Fairy tales, fables, and novels are <b>fictional narratives</b>.",
+  "t": "Lesson 10 – Recount & Narrative Texts"
+ },
+ {
+  "type": "mc",
+  "q": "In a picture, <b>empty space</b> around one object can ______.",
+  "choices": [
+   "make the object stand out or create a quiet feeling",
+   "make the object disappear",
+   "make the picture louder",
+   "change the object’s color"
+  ],
+  "a": 0,
+  "ex": "Empty space can make one object <b>stand out</b> or create a quiet feeling.",
+  "t": "Lesson 11 – Visual Elements & Fact/Non-Fact Images"
+ },
+ {
+  "type": "mc",
+  "q": "Which color is often linked to <b>happiness and cheer</b>?",
+  "choices": [
+   "yellow",
+   "black",
+   "brown",
+   "blue"
+  ],
+  "a": 0,
+  "ex": "<b>Yellow</b> is linked to creativity, happiness, warmth, and cheer.",
+  "t": "Lesson 11 – Visual Elements & Fact/Non-Fact Images"
+ },
+ {
+  "type": "mc",
+  "q": "A drawing of a dragon guarding a castle is a ______ image.",
+  "choices": [
+   "non-factual",
+   "factual",
+   "news",
+   "scientific"
+  ],
+  "a": 0,
+  "ex": "Dragons are make-believe, so it is a <b>non-factual</b> image.",
+  "t": "Lesson 11 – Visual Elements & Fact/Non-Fact Images"
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=(current.t?current.t+' · ':'')+(current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer');
+  $('qtext').innerHTML=current.q;
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Type the number here';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({t:current.t,q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Review the lesson and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev">${w.t?`<div class="type">${w.t}</div>`:''}<div class="q">${i+1}. ${w.q}</div><div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+<!-- EXAM MODE: answers are hidden until the end of the quiz -->
+<style>
+  .key{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .key.r{border-left:6px solid var(--green)} .key.w{border-left:6px solid var(--red)}
+  .key .q{font-weight:600;margin-bottom:6px}
+  .key .yr{color:var(--green);font-weight:600} .key .yw{color:var(--red);font-weight:600}
+  .key .ans{color:var(--green);font-weight:600} .key .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+</style>
+<script>
+(function(){
+  const FIL=document.documentElement.lang==='fil';
+  const L=FIL?{fin:'Tapusin ✔',key:'Lahat ng tanong at tamang sagot',you:'Iyong sagot',ans:'Tamang sagot',none:'(walang sagot)'}
+             :{fin:'Finish ✔',key:'All questions with the correct answers',you:'Your answer',ans:'Correct answer',none:'(no answer)'};
+  const SUBMIT=$('submitBtn').textContent;
+  let log=[];
+  const _start=startQuiz,_show=showQ,_submit=submitAns,_end=endQuiz;
+  startQuiz=function(){log=[];_start();};
+  showQ=function(){_show();$('pts').textContent='';$('submitBtn').textContent=idx===order.length-1?L.fin:SUBMIT;};
+  submitAns=function(){
+    let you,right,ok;
+    if(current.type==='num'){const v=$('numIn').value;you=v||L.none;right=String(current.a);ok=Number(v.replace(/,/g,''))===current.a;}
+    else{const ri=current.opts.findIndex(o=>o.ok);right=`${LET[ri]}. ${current.opts[ri].t}`;you=`${LET[selected]}. ${current.opts[selected].t}`;ok=current.opts[selected].ok;}
+    log.push({t:current.t,q:current.q,p:current.p,you,right,ok,ex:current.ex});
+    _submit();
+    nextQ();
+  };
+  endQuiz=function(){
+    _end();
+    $('review').innerHTML+=`<h2>${L.key}</h2>`+log.map((w,i)=>`<div class="key ${w.ok?'r':'w'}">${w.t?`<div class="type">${w.t}</div>`:''}<div class="q">${i+1}. ${w.q}</div>${w.p?`<div class="psg">${w.p}</div>`:''}<div class="${w.ok?'yr':'yw'}">${w.ok?'✔':'✘'} ${L.you}: ${w.you}</div>${w.ok?'':`<div class="ans">${L.ans}: ${w.right}</div>`}<div class="ex">${w.ex}</div></div>`).join('');
+  };
+})();
+</script>
+</body>
+</html>

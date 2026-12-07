@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDAS Challenge: 3-Number Expressions</title>
+<style>
+  :root{
+    --green-900:#0a3622; --green-700:#166534; --green-600:#1d7a41; --green-100:#e6f4ea; --green-50:#f2f9f4;
+    --red-600:#c62828; --red-100:#fdecea;
+    --amber-500:#f59e0b; --amber-100:#fff4dc;
+    --ink:#1a1f1c; --ink-soft:#5b6660; --line:#e2e8e4; --bg:#f7f8f6; --card:#fff;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); min-height:100vh;
+  }
+  header{
+    background:linear-gradient(135deg,var(--green-900),var(--green-700));
+    color:#fff; padding:18px 16px; text-align:center;
+  }
+  header h1{margin:0;font-size:1.3rem;}
+  header p{margin:4px 0 0;font-size:.85rem;opacity:.85;}
+  main{max-width:620px;margin:0 auto;padding:20px 16px 40px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+  .hidden{display:none !important;}
+  h2{margin:0 0 10px;font-size:1.25rem;}
+  .muted{color:var(--ink-soft);}
+  ul.rules{padding-left:20px;margin:8px 0 18px;line-height:1.6;}
+
+  .rulebox{background:var(--amber-100);border:2px solid var(--amber-500);border-radius:12px;padding:12px 14px;margin:0 0 18px;line-height:1.55;}
+  .rulebox b.t{display:block;margin-bottom:4px;font-size:1.02rem;}
+  .rulebox ol{margin:4px 0 6px;padding-left:22px;}
+  .rulebox .ex{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;}
+
+  fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:12px 14px;}
+  legend{font-weight:700;padding:0 6px;font-size:.95rem;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{position:relative;}
+  .chip input{position:absolute;opacity:0;pointer-events:none;}
+  .chip span{
+    display:inline-block;min-width:56px;text-align:center;padding:10px 14px;border-radius:999px;
+    border:2px solid var(--line);font-weight:700;font-size:1rem;cursor:pointer;user-select:none;background:#fff;
+  }
+  .chip input:checked + span{background:var(--green-100);border-color:var(--green-600);color:var(--green-700);}
+  .chip input:focus-visible + span{outline:3px solid var(--amber-500);outline-offset:2px;}
+  .hint{font-size:.8rem;color:var(--ink-soft);margin-top:6px;}
+
+  .btn{
+    display:inline-block;border:none;border-radius:10px;padding:14px 22px;font-size:1.05rem;font-weight:700;
+    cursor:pointer;background:var(--green-600);color:#fff;
+  }
+  .btn:hover{background:var(--green-700);}
+  .btn.secondary{background:#fff;color:var(--green-700);border:2px solid var(--green-600);}
+  .btn.block{width:100%;}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .btn-row .btn{flex:1 1 160px;}
+
+  .topline{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--ink-soft);margin-bottom:8px;}
+  .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px;}
+  .progress > div{height:100%;background:var(--green-600);width:0;transition:width .3s;}
+  .timer-wrap{margin-bottom:16px;}
+  .timer-label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;margin-bottom:4px;}
+  .timer-bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;}
+  .timer-bar > div{height:100%;width:100%;background:var(--green-600);}
+  .timer-bar.warn > div{background:var(--amber-500);}
+  .timer-bar.danger > div{background:var(--red-600);}
+
+  .qlabel{text-align:center;font-size:.9rem;color:var(--ink-soft);margin-top:4px;}
+  .problem{text-align:center;font-size:clamp(2rem,9.5vw,3.3rem);font-weight:800;margin:6px 0 18px;letter-spacing:.02em;white-space:nowrap;}
+  .answer-row{display:flex;justify-content:center;}
+  #answer{
+    width:100%;max-width:220px;font-size:2rem;font-weight:700;text-align:center;padding:12px;
+    border:3px solid var(--line);border-radius:12px;outline:none;
+  }
+  #answer:focus{border-color:var(--green-600);}
+  #answer.correct{border-color:var(--green-600);background:var(--green-50);}
+  #answer.wrong{border-color:var(--red-600);background:var(--red-100);}
+
+  .feedback{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:1rem;line-height:1.5;}
+  .feedback.ok{background:var(--green-100);border:2px solid var(--green-600);}
+  .feedback.bad{background:var(--red-100);border:2px solid var(--red-600);}
+  .feedback strong.title{display:block;font-size:1.15rem;margin-bottom:4px;}
+  .feedback.ok strong.title{color:var(--green-700);}
+  .feedback.bad strong.title{color:var(--red-600);}
+  .steps{margin:8px 0 0;padding:0;list-style:none;}
+  .steps li{margin:4px 0;}
+  .steps .why{font-size:.82rem;color:var(--ink-soft);display:block;}
+  .steps .eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:1.02rem;}
+  .tip{margin-top:8px;font-size:.92rem;background:#fff;border-radius:8px;padding:8px 10px;border:1px dashed var(--red-600);}
+
+  .score-big{text-align:center;margin:6px 0 4px;font-size:3rem;font-weight:800;color:var(--green-700);}
+  .score-msg{text-align:center;font-size:1.1rem;margin-bottom:16px;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;}
+  .stat{background:var(--green-50);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;}
+  .stat b{display:block;font-size:1.3rem;}
+  .stat span{font-size:.78rem;color:var(--ink-soft);}
+  h3{font-size:1.05rem;margin:18px 0 8px;}
+  .perfect{background:var(--green-100);border:2px solid var(--green-600);border-radius:12px;padding:14px;text-align:center;font-weight:700;color:var(--green-700);}
+  .mist{border:1px solid var(--line);border-left:5px solid var(--red-600);border-radius:10px;padding:10px 12px;margin-bottom:10px;}
+  .mist .p{font-weight:800;font-size:1.15rem;}
+  .mist .ans{margin:4px 0;font-size:.95rem;}
+  .mist .ans .bad{color:var(--red-600);font-weight:700;}
+  .mist .ans .good{color:var(--green-700);font-weight:700;}
+  .mist .steps{font-size:.92rem;}
+
+  .problem.n4{font-size:clamp(1.6rem,7vw,2.8rem);}
+  .problem.n5{font-size:clamp(1.3rem,5.6vw,2.4rem);white-space:normal;}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .choice{
+    display:flex;align-items:center;gap:10px;padding:14px 12px;border:2px solid var(--line);border-radius:12px;
+    background:#fff;font-size:1.35rem;font-weight:800;cursor:pointer;text-align:left;color:var(--ink);font-family:inherit;
+  }
+  .choice .lt{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+    background:var(--line);font-size:.95rem;flex:0 0 30px;}
+  .choice.sel{border-color:var(--green-600);background:var(--green-50);}
+  .choice.sel .lt{background:var(--green-600);color:#fff;}
+  .choice.right{border-color:var(--green-600);background:var(--green-100);}
+  .choice.right .lt{background:var(--green-600);color:#fff;}
+  .choice.wrongpick{border-color:var(--red-600);background:var(--red-100);}
+  .choice.wrongpick .lt{background:var(--red-600);color:#fff;}
+  .choice:disabled{cursor:default;}
+  .pickmsg{text-align:center;color:var(--red-600);font-size:.9rem;margin-top:8px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧮 MDAS Challenge</h1>
+  <p>Grade 4 · Math · 3, 4 or 5-number expressions</p>
+</header>
+
+<main>
+  <!-- START / SETTINGS -->
+  <section id="start" class="card">
+    <h2>Ready for the MDAS Challenge?</h2>
+    <p class="muted">Solve each expression using the MDAS rule. Choose how many numbers each problem has and how you want to answer.</p>
+
+    <div class="rulebox">
+      <b class="t">📌 Remember the MDAS rule</b>
+      <ol>
+        <li><b>M</b>ultiply and <b>D</b>ivide first — from left to right.</li>
+        <li>Then <b>A</b>dd and <b>S</b>ubtract — from left to right.</li>
+      </ol>
+      <span class="ex">Example: 20 − 3 × 4 → 20 − 12 = <b>8</b></span>
+    </div>
+
+    <ul class="rules">
+      <li>One question at a time. Type your answer (or pick A, B, C or D), then tap <b>Submit</b> (or press Enter).</li>
+      <li>You will see right away if you are correct, with a step-by-step solution.</li>
+      <li>If the timer is on and time runs out, the question counts as wrong.</li>
+      <li>New problems are made and mixed up every time you play.</li>
+      <li>At the end you will see your score and all the problems you missed with the correct answers.</li>
+    </ul>
+
+    <fieldset>
+      <legend>Numbers in each problem</legend>
+      <div class="chips" id="numChips"></div>
+      <div class="hint">Example — 3 numbers: 8 + 4 × 5 · 4 numbers: 8 + 4 × 5 − 6 · 5 numbers: 8 + 4 × 5 − 12 ÷ 3</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>How to answer</legend>
+      <div class="chips" id="modeChips"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Number of questions</legend>
+      <div class="chips" id="countChips"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Timer (per question)</legend>
+      <div class="chips" id="timerChips"></div>
+      <div class="hint">Tip: start with no timer or 30 sec, then challenge yourself with less time.</div>
+    </fieldset>
+
+    <button class="btn block" id="startBtn">▶ Start Challenge</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="topline">
+      <span id="qCounter">Question 1 of 20</span>
+      <span id="liveScore">Score: 0</span>
+    </div>
+    <div class="progress"><div id="progressFill"></div></div>
+
+    <div class="timer-wrap hidden" id="timerWrap">
+      <div class="timer-label"><span>⏱ Time left</span><span id="timerText">10s</span></div>
+      <div class="timer-bar" id="timerBar"><div id="timerFill"></div></div>
+    </div>
+
+    <div class="qlabel">Use the MDAS rule. What is the answer?</div>
+    <div class="problem" id="problem">2 + 3 × 4 = ?</div>
+    <form id="answerForm" autocomplete="off">
+      <div class="answer-row" id="typeRow">
+        <input id="answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="?" aria-label="Your answer">
+      </div>
+      <div class="choices hidden" id="choices"></div>
+      <div class="pickmsg hidden" id="pickMsg">Please pick an answer first.</div>
+      <div class="btn-row">
+        <button type="submit" class="btn" id="submitBtn">Submit</button>
+        <button type="button" class="btn hidden" id="nextBtn">Next ➜</button>
+      </div>
+    </form>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card hidden">
+    <h2 style="text-align:center">Challenge finished!</h2>
+    <div class="score-big" id="finalScore">0 / 0</div>
+    <div class="score-msg" id="finalMsg"></div>
+    <div class="stats">
+      <div class="stat"><b id="statPct">0%</b><span>Score</span></div>
+      <div class="stat"><b id="statWrong">0</b><span>To practice</span></div>
+      <div class="stat"><b id="statTime">0s</b><span>Total time</span></div>
+    </div>
+
+    <h3>Problems to practice again</h3>
+    <div id="mistakes"></div>
+
+    <div class="btn-row">
+      <button class="btn" id="retryBtn">🔁 Try Again</button>
+      <button class="btn secondary" id="settingsBtn">⚙️ Change Settings</button>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  // ---------- Settings ----------
+  const NUMS = [{v:3,l:'3 numbers'},{v:4,l:'4 numbers'},{v:5,l:'5 numbers'}];
+  const MODES = [{v:'type',l:'✏️ Type the answer'},{v:'mc',l:'🔤 Multiple choice (A–D)'}];
+  const COUNTS = [15,20,25,30];
+  const TIMERS = [{v:0,l:'No timer'},{v:5,l:'5 sec'},{v:10,l:'10 sec'},{v:15,l:'15 sec'},{v:20,l:'20 sec'},{v:30,l:'30 sec'}];
+  const settings = { nums:3, mode:'type', count:20, timer:0 };
+  const $ = id => document.getElementById(id);
+
+  function chip(group, value, label, checked){
+    const wrap = document.createElement('label');
+    wrap.className = 'chip';
+    wrap.innerHTML = `<input type="radio" name="${group}" value="${value}" ${checked?'checked':''}><span>${label}</span>`;
+    return wrap;
+  }
+  NUMS.forEach(n => $('numChips').appendChild(chip('nums',n.v,n.l,n.v===settings.nums)));
+  MODES.forEach(m => $('modeChips').appendChild(chip('mode',m.v,m.l,m.v===settings.mode)));
+  COUNTS.forEach(c => $('countChips').appendChild(chip('count',c,c,c===settings.count)));
+  TIMERS.forEach(t => $('timerChips').appendChild(chip('timer',t.v,t.l,t.v===settings.timer)));
+  function readSettings(){
+    settings.nums = +document.querySelector('input[name=nums]:checked').value;
+    settings.mode = document.querySelector('input[name=mode]:checked').value;
+    settings.count = +document.querySelector('input[name=count]:checked').value;
+    settings.timer = +document.querySelector('input[name=timer]:checked').value;
+  }
+
+  // ---------- Helpers ----------
+  const rnd = (lo,hi) => lo + Math.floor(Math.random()*(hi-lo+1));
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+  const SYM = {'+':'+','-':'−','*':'×','/':'÷'};
+  const isMD = o => o==='*' || o==='/';
+  const calc = (a,o,b) => o==='+'?a+b : o==='-'?a-b : o==='*'?a*b : a/b;
+  const fmt = toks => toks.map(t => typeof t==='number' ? t : SYM[t]).join(' ');
+  const LETTERS = ['A','B','C','D'];
+  const MAX_ANSWER = 999, MAX_TERM = 300;
+
+  // Build the numbers for a ×/÷ chain (ops = list of '*'/'/').
+  // First number is a multiple of every divisor, so every step is a whole number.
+  function buildChain(ops){
+    const nDiv = ops.filter(o=>o==='/').length;
+    for (let t=0; t<300; t++){
+      const others = ops.map(o => o==='*' ? rnd(2,9) : (nDiv>1 ? rnd(2,5) : rnd(2,10)));
+      const D = ops.reduce((p,o,i)=> o==='/' ? p*others[i] : p, 1);
+      const first = nDiv ? D * rnd(2, nDiv>1 ? 6 : 12) : rnd(2,12);
+      if (first > 150) continue;
+      let v = first, ok = true;
+      ops.forEach((o,i)=>{ v = calc(v,o,others[i]); if (v > MAX_TERM || v < 1 || !Number.isInteger(v)) ok=false; });
+      if (!ok) continue;
+      if (nDiv===1 && ops.length===1 && v===1) continue;
+      return { nums:[first, ...others], value:v };
+    }
+    return null;
+  }
+
+  // Make one problem from an operator list (length = numbers − 1).
+  function makeProblem(ops){
+    // split into terms joined by + / −
+    const terms = [[]], joins = [];
+    ops.forEach(o => { if (isMD(o)) terms[terms.length-1].push(o); else { joins.push(o); terms.push([]); } });
+    const parts = terms.map(tops => tops.length ? buildChain(tops) : null);
+    if (parts.some((p,i)=> terms[i].length && !p)) return null;
+    // fill single numbers so the running total never goes below 0
+    // first: if a later "− chain" needs room, start big enough
+    let need = 0;
+    joins.forEach((j,i)=>{ if (j==='-' && parts[i+1]) need += parts[i+1].value; });
+    let total;
+    if (parts[0]) total = parts[0].value;
+    else { total = rnd(Math.max(2, need - 20), Math.max(60, need + 40)); parts[0] = { nums:[total], value:total }; }
+    for (let i=0; i<joins.length; i++){
+      let p = parts[i+1];
+      if (!p){
+        if (joins[i]==='+') { const v = rnd(2,60); p = parts[i+1] = { nums:[v], value:v }; }
+        else { if (total < 2) return null; const v = rnd(1, Math.min(total-1, 60)); p = parts[i+1] = { nums:[v], value:v }; }
+      }
+      total = calc(total, joins[i], p.value);
+      if (total < 0) return null;
+    }
+    if (total > MAX_ANSWER) return null;
+    // stitch tokens
+    const toks = [];
+    parts.forEach((p,i)=>{
+      if (i>0) toks.push(joins[i-1]);
+      p.nums.forEach((n,k)=>{ if (k>0) toks.push(terms[i][k-1]); toks.push(n); });
+    });
+    const solved = solve(toks);
+    if (solved.answer !== total || solved.answer < 0 || !Number.isInteger(solved.answer)) return null;
+    // left-to-right (common mistake) result
+    let naive = toks[0];
+    for (let i=1; i<toks.length; i+=2) naive = calc(naive, toks[i], toks[i+1]);
+    return { toks, text: fmt(toks), answer: solved.answer, steps: solved.steps, naive };
+  }
+
+  // Solve with MDAS and record each step.
+  function solve(toks){
+    let t = toks.slice(); const steps = [];
+    while (t.length > 1){
+      let i = t.findIndex((x,k)=> k%2===1 && isMD(x));
+      let why, kind;
+      if (i !== -1){
+        kind = 'md';
+        const word = t[i]==='*' ? 'multiply' : 'divide';
+        if (!steps.length){
+          const another = t.some((x,k)=> k%2===1 && k!==i && isMD(x));
+          why = word[0].toUpperCase()+word.slice(1)+' first' + (another ? ' (× and ÷ go from left to right)' : '');
+        } else why = 'Then ' + word;
+      } else {
+        i = 1; kind = 'as';
+        const word = t[1]==='+' ? 'add' : 'subtract';
+        if (!steps.length || steps[steps.length-1].kind==='md')
+          why = `No more × or ÷ left. Now ${word}` + (t.length>3 ? ' (+ and − go from left to right)' : '');
+        else why = 'Then ' + word;
+      }
+      steps.push({ kind, why });
+      const a=t[i-1], o=t[i], b=t[i+1], r=calc(a,o,b);
+      t.splice(i-1,3,r);
+      const s = steps[steps.length-1];
+      s.part = `${a} ${SYM[o]} ${b} = ${r}`;
+      s.rest = t.length>1 ? fmt(t) : null;
+    }
+    return { answer:t[0], steps };
+  }
+
+  // Operator patterns.
+  const OPS = ['+','-','*','/'];
+  const COMBOS3 = [];
+  OPS.forEach(o1 => OPS.forEach(o2 => { if (isMD(o1)||isMD(o2)) COMBOS3.push([o1,o2]); }));
+  function randomOps(n){
+    for (;;){
+      const ops = Array.from({length:n-1}, () => pick(OPS));
+      const md = ops.filter(isMD).length, as = ops.length - md;
+      if (md >= 1 && as >= 1 && ops.filter(o=>o==='/').length <= 2) return ops;
+    }
+  }
+
+  // Three wrong choices for multiple choice.
+  function makeChoices(q){
+    const a = q.answer, wrong = new Set();
+    const add = v => { if (Number.isInteger(v) && v >= 0 && v !== a && v <= 1200) wrong.add(v); };
+    add(q.naive);
+    // other common slips: doing the last step wrong (+ instead of −, etc.)
+    const last = q.steps[q.steps.length-1];
+    const m = last.part.match(/^(\d+) (.) (\d+) = /);
+    if (m){
+      const x=+m[1], y=+m[3];
+      if (m[2]==='+') add(x-y); else if (m[2]==='−') add(x+y);
+      else if (m[2]==='×') add(x+y); else if (m[2]==='÷') add(x*y);
+    }
+    const near = shuffle([1,-1,2,-2,10,-10,5,-5,3,-3]);
+    for (const d of near){ if (wrong.size >= 6) break; add(a+d); }
+    let pool = shuffle([...wrong]);
+    // keep the "left to right" trap when it exists
+    if (wrong.has(q.naive)) pool = [q.naive, ...pool.filter(v=>v!==q.naive)];
+    let extra = 11;
+    while (pool.length < 3){ add(a+extra); pool = [...wrong]; extra += 7; }
+    return shuffle([a, ...pool.slice(0,3)]);
+  }
+
+  function buildQuestions(){
+    const list = [], seen = new Set();
+    let combos = [];
+    while (list.length < settings.count){
+      let ops;
+      if (settings.nums === 3){ if (!combos.length) combos = shuffle(COMBOS3.slice()); ops = combos.pop(); }
+      else ops = randomOps(settings.nums);
+      let p = null;
+      for (let k=0; k<80 && !p; k++){
+        p = makeProblem(ops);
+        if (p && seen.has(p.text)) p = null;
+      }
+      if (!p) continue;
+      seen.add(p.text);
+      if (settings.mode === 'mc') p.choices = makeChoices(p);
+      list.push(p);
+    }
+    return shuffle(list);
+  }
+
+  function stepsHTML(q){
+    return `<ul class="steps">${q.steps.map((s,i)=>`<li><span class="why">Step ${i+1}: ${s.why}</span>
+      <span class="eq">${s.part}</span>${s.rest?` &nbsp;→&nbsp; <span class="eq">${s.rest}</span>`:''}</li>`).join('')}</ul>`;
+  }
+
+  // ---------- State ----------
+  let questions=[], idx=0, score=0, answered=false, results=[], selected=null;
+  let timerId=null, startTime=0;
+
+  function show(id){ ['start','quiz','results'].forEach(s => $(s).classList.toggle('hidden', s!==id)); window.scrollTo(0,0); }
+
+  function startQuiz(){
+    questions = buildQuestions();
+    idx=0; score=0; results=[];
+    startTime = Date.now();
+    $('timerWrap').classList.toggle('hidden', settings.timer===0);
+    $('typeRow').classList.toggle('hidden', settings.mode==='mc');
+    $('choices').classList.toggle('hidden', settings.mode!=='mc');
+    show('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    const q = questions[idx];
+    answered = false; selected = null;
+    $('qCounter').textContent = `Question ${idx+1} of ${questions.length}`;
+    $('liveScore').textContent = `Score: ${score}`;
+    $('progressFill').style.width = (idx/questions.length*100)+'%';
+    const pr = $('problem');
+    pr.textContent = `${q.text} = ?`;
+    pr.className = 'problem' + (settings.nums===4 ? ' n4' : settings.nums===5 ? ' n5' : '');
+    $('pickMsg').classList.add('hidden');
+    if (settings.mode === 'mc'){
+      const box = $('choices'); box.innerHTML = '';
+      q.choices.forEach((v,i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'choice'; b.dataset.v = v;
+        b.innerHTML = `<span class="lt">${LETTERS[i]}</span><span>${v}</span>`;
+        b.addEventListener('click', () => {
+          if (answered) return;
+          selected = v;
+          box.querySelectorAll('.choice').forEach(c => c.classList.toggle('sel', c===b));
+          $('pickMsg').classList.add('hidden');
+        });
+        box.appendChild(b);
+      });
+    } else {
+      const inp = $('answer');
+      inp.value=''; inp.className=''; inp.disabled=false; inp.placeholder='?';
+      setTimeout(()=>inp.focus(), 50);
+    }
+    $('submitBtn').classList.remove('hidden');
+    $('nextBtn').classList.add('hidden');
+    $('feedback').className='feedback hidden';
+    startTimer();
+  }
+
+  function startTimer(){
+    stopTimer();
+    if (!settings.timer) return;
+    const end = Date.now() + settings.timer*1000;
+    const bar = $('timerBar'), fill = $('timerFill');
+    const tick = () => {
+      const ms = Math.max(0, end - Date.now());
+      const frac = ms/(settings.timer*1000);
+      fill.style.width = (frac*100)+'%';
+      $('timerText').textContent = Math.ceil(ms/1000)+'s';
+      bar.classList.toggle('warn', frac<=0.5 && frac>0.25);
+      bar.classList.toggle('danger', frac<=0.25);
+      if (ms<=0){ stopTimer(); submit(true); }
+    };
+    tick();
+    timerId = setInterval(tick, 100);
+  }
+  function stopTimer(){ if(timerId){clearInterval(timerId); timerId=null;} }
+
+  function submit(timedOut){
+    if (answered) return;
+    const q = questions[idx];
+    let given = null;
+    if (settings.mode === 'mc'){
+      if (!timedOut && selected===null){ $('pickMsg').classList.remove('hidden'); return; }
+      given = selected;
+    } else {
+      const inp = $('answer'); const raw = inp.value.trim();
+      if (!timedOut && raw===''){ inp.focus(); inp.placeholder='Type a number'; return; }
+      given = raw==='' ? null : parseInt(raw,10);
+    }
+    answered = true;
+    stopTimer();
+    const correct = given === q.answer;
+    if (correct) score++;
+    const letter = settings.mode==='mc' && given!==null ? LETTERS[q.choices.indexOf(given)] : null;
+    results.push({ q, given, letter, correct, timedOut: timedOut && !correct });
+
+    if (settings.mode === 'mc'){
+      $('choices').querySelectorAll('.choice').forEach(c => {
+        const v = +c.dataset.v; c.disabled = true; c.classList.remove('sel');
+        if (v === q.answer) c.classList.add('right');
+        else if (v === given) c.classList.add('wrongpick');
+      });
+    } else {
+      const inp = $('answer'); inp.disabled = true; inp.className = correct ? 'correct' : 'wrong';
+    }
+    const ansLabel = v => settings.mode==='mc' ? `${LETTERS[q.choices.indexOf(v)]}. ${v}` : v;
+    let title;
+    if (correct) title = pick(['Correct! 🎉','Great job! ⭐','You got it! 👍','Awesome! 🌟','MDAS master! 🏆']);
+    else if (timedOut && given===null) title = "⏰ Time's up!";
+    else title = timedOut ? "⏰ Time's up — not quite." : 'Not quite.';
+    let body = '';
+    if (!correct){
+      body += `<div>The correct answer is <b>${ansLabel(q.answer)}</b>.</div>`;
+      if (given!==null) body += `<div>Your answer: <b>${ansLabel(given)}</b></div>`;
+    }
+    body += `<div style="margin-top:6px"><b>${q.text} = ${q.answer}</b></div>${stepsHTML(q)}`;
+    if (!correct && given!==null && given===q.naive && q.naive!==q.answer)
+      body += `<div class="tip">💡 It looks like you solved from left to right. Remember: do <b>×</b> and <b>÷</b> first, then <b>+</b> and <b>−</b>.</div>`;
+    const fb = $('feedback');
+    fb.innerHTML = `<strong class="title">${title}</strong>${body}`;
+    fb.className = 'feedback ' + (correct ? 'ok' : 'bad');
+    $('liveScore').textContent = `Score: ${score}`;
+    $('submitBtn').classList.add('hidden');
+    const next = $('nextBtn');
+    next.textContent = idx === questions.length-1 ? 'See Results ➜' : 'Next ➜';
+    next.classList.remove('hidden');
+    setTimeout(()=>next.focus(), 50);
+  }
+
+  function nextQuestion(){
+    idx++;
+    if (idx >= questions.length) finish(); else renderQuestion();
+  }
+
+  function finish(){
+    stopTimer();
+    $('progressFill').style.width='100%';
+    const total = questions.length;
+    const pct = Math.round(score/total*100);
+    const secs = Math.round((Date.now()-startTime)/1000);
+    $('finalScore').textContent = `${score} / ${total}`;
+    $('statPct').textContent = pct+'%';
+    $('statWrong').textContent = total-score;
+    $('statTime').textContent = secs>=60 ? `${Math.floor(secs/60)}m ${secs%60}s` : secs+'s';
+    $('finalMsg').textContent =
+      pct===100 ? 'Perfect score! You are an MDAS champion! 🏆' :
+      pct>=80 ? 'Great work! Just a few more to practice. 👏' :
+      pct>=60 ? 'Good effort! Keep practicing and you will get even better. 💪' :
+                'Keep going! Review the solutions below and try again. You can do it! 😊';
+
+    const wrong = results.filter(r=>!r.correct);
+    const m = $('mistakes');
+    const lab = (r,v) => r.q.choices ? `${LETTERS[r.q.choices.indexOf(v)]}. ${v}` : v;
+    if (!wrong.length){
+      m.innerHTML = `<div class="perfect">No mistakes, well done! 🎉</div>`;
+    } else {
+      m.innerHTML = wrong.map(r=>`<div class="mist">
+        <div class="p">${r.q.text} = ?</div>
+        <div class="ans">Your answer: <span class="bad">${r.given===null ? (r.timedOut?'⏰ No answer':'—') : lab(r,r.given)}</span>
+          &nbsp;·&nbsp; Correct answer: <span class="good">${lab(r,r.q.answer)}</span></div>
+        ${stepsHTML(r.q)}</div>`).join('');
+    }
+    show('results');
+  }
+
+  // ---------- Events ----------
+  $('startBtn').addEventListener('click', () => { readSettings(); startQuiz(); });
+  $('answerForm').addEventListener('submit', e => { e.preventDefault(); if(!answered) submit(false); else nextQuestion(); });
+  $('answer').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,''); });
+  $('nextBtn').addEventListener('click', nextQuestion);
+  $('retryBtn').addEventListener('click', startQuiz);
+  $('settingsBtn').addEventListener('click', () => show('start'));
+  // Keyboard shortcut for multiple choice: A–D or 1–4
+  document.addEventListener('keydown', e => {
+    if (settings.mode!=='mc' || $('quiz').classList.contains('hidden') || answered) return;
+    const k = e.key.toUpperCase(); let i = LETTERS.indexOf(k); if (i<0 && /^[1-4]$/.test(k)) i = +k-1;
+    if (i>=0){ const b = $('choices').children[i]; if (b) b.click(); }
+    if (e.key==='Enter' && document.activeElement && document.activeElement.classList.contains('choice')){ e.preventDefault(); submit(false); }
+  });
+
+  window.__MDAS = { buildQuestions, settings, solve };
+})();
+</script>
+</body>
+</html>

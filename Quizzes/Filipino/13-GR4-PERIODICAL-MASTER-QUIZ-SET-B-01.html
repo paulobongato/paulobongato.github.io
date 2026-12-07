@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Quiz Set B: Paghahanda sa Periodical Exam (Aralin 1–4)</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .psg{border:2px solid #374151;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#fafafa;font-size:1rem}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Filipino</span><span class="tag">Grade 4</span><span class="tag">Aralin 1–4</span><span class="tag">Periodical Review</span><span class="tag">Set B</span>
+    <h1>Master Quiz Set B: Paghahanda sa Periodical Exam (Aralin 1–4)</h1>
+    <p>Master quiz bilang paghahanda sa <b>periodical exam</b>. Sakop ang <b>Aralin 1</b> (bahagi ng kuwento, pang-uri, pang-uring pamilang, kayarian ng pang-uri), <b>Aralin 2</b> (asonansiya, aliterasyon, opinyon at reaksyon), <b>Aralin 3</b> (pagbuo ng pandiwa, pawatas, perpektibo at katatapos) at <b>Aralin 4</b> (pang-abay). Subukan din ang <b>Set A</b> para sa ibang mga tanong.</p>
+    <ul class="info">
+      <li>May <b>30 tanong</b>: pagpipilian (A–D). Makikita sa itaas ng bawat tanong kung saang aralin ito galing.</li>
+      <li>Isang tanong lamang ang makikita sa bawat pahina.</li>
+      <li>Basahing mabuti ang pangungusap sa loob ng kahon kung mayroon.</li>
+      <li>Pumili ng sagot, pagkatapos ay pindutin ang <b>Isumite</b>.</li>
+      <li><b>Hindi</b> makikita habang sumasagot kung tama o mali ang iyong sagot. Ang mga tamang sagot at paliwanag ay makikita <b>sa dulo</b> ng pagsusulit.</li>
+      <li>Sa dulo, makikita ang iyong iskor, ang mga tanong na nagkamali ka, at ang tamang sagot sa lahat ng tanong.</li>
+      <li>Iba-iba ang pagkakasunod ng mga tanong at sagot sa bawat pagsubok.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Simulan ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="psg" class="psg hide"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Isumite</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Susunod ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">Tapos na!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Subukan Muli ↻</button>
+    <button class="btn alt" onclick="goHome()">Bumalik sa Simula</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {"type": "mc", "t": "Aralin 1 – Bahagi ng Kuwento", "q": "Saang bahagi ng kuwento nabibilang ang pangungusap?", "choices": ["Gitna", "Simula", "Wakas", "Pamagat"], "a": 0, "ex": "<b>Gitna</b> ito dahil inilalahad ang <b>suliranin</b> ng pangunahing tauhan.", "p": "Naligaw si Mila sa gubat at hindi niya alam ang daan pauwi."},
+  {"type": "mc", "t": "Aralin 1 – Bahagi ng Kuwento", "q": "Aling tanong ang sinasagot sa <b>wakas</b> ng kuwento?", "choices": ["Paano nalutas ang suliranin?", "Sino ang tauhan?", "Saan nangyari ang kuwento?", "Ano ang unang pangyayari?"], "a": 0, "ex": "Sa <b>wakas</b> sinasagot kung ano ang naging resulta, paano nalutas ang suliranin, at ano ang natutuhan ng tauhan."},
+  {"type": "mc", "t": "Aralin 1 – Pang-uri", "q": "Alin ang <b>pang-uri</b> sa pangungusap?", "choices": ["matangkad", "puno", "tinamaan", "kidlat"], "a": 0, "ex": "Ang <b>matangkad</b> ay pang-uri dahil inilalarawan nito ang pangngalang <i>puno</i>.", "p": "Ang matangkad na puno ay tinamaan ng kidlat."},
+  {"type": "mc", "t": "Aralin 1 – Pang-uri", "q": "Alin ang pang-uring pamilang na nagsasaad ng <b>di-tiyak</b> na dami?", "choices": ["marami", "lima", "ikalawa", "tig-isa"], "a": 0, "ex": "Ang <b>marami</b> ay pamilang na di-tiyak dahil hindi sinasabi ang eksaktong bilang."},
+  {"type": "mc", "t": "Aralin 1 – Pang-uring Pamilang", "q": "Anong uri ng pang-uring pamilang ang <b>tigtatlong</b>?", "choices": ["Pamahagi", "Patakaran", "Panunuran", "Panlarawan"], "a": 0, "ex": "Ang <b>tigtatlo</b> ay <b>pamahagi</b> dahil sinasabi kung ilan ang natanggap ng bawat isa.", "p": "Tigtatlong lapis ang ibinigay ng guro sa bawat mag-aaral."},
+  {"type": "mc", "t": "Aralin 1 – Pang-uring Pamilang", "q": "Anong uri ng pang-uring pamilang ang <b>kalahati</b>?", "choices": ["Pamahagi", "Patakaran", "Panunuran", "Panlarawan"], "a": 0, "ex": "Ang <b>kalahati</b> ay <b>pamahagi</b> dahil tinutukoy nito ang bahagi ng pizza (tulad ng <i>isang kapat</i>).", "p": "Ang kalahati ng pizza ay para kay Bunso."},
+  {"type": "mc", "t": "Aralin 1 – Kayarian ng Pang-uri", "q": "Alin ang pang-uring <b>payak</b>?", "choices": ["bago", "makulay", "sira-sira", "balat-sibuyas"], "a": 0, "ex": "Ang <b>bago</b> ay payak dahil salitang-ugat lamang. Ang makulay ay maylapi, ang sira-sira ay inuulit, at ang balat-sibuyas ay tambalan."},
+  {"type": "mc", "t": "Aralin 1 – Kayarian ng Pang-uri", "q": "Anong kayarian ng pang-uri ang <b>kapit-tuko</b>?", "choices": ["Tambalan", "Inuulit", "Maylapi", "Payak"], "a": 0, "ex": "Ang <b>kapit-tuko</b> ay <b>tambalan</b> dahil pinagsama ang dalawang salita (<i>kapit</i> + <i>tuko</i>)."},
+  {"type": "mc", "t": "Aralin 1 – Kayarian ng Pang-uri", "q": "Anong kayarian ng pang-uri ang <b>matulungin</b>?", "choices": ["Maylapi", "Payak", "Inuulit", "Tambalan"], "a": 0, "ex": "Ang <b>matulungin</b> ay <b>maylapi</b>: salitang-ugat na <i>tulong</i> + mga panlapi (<i>ma-</i> at <i>-in</i>)."},
+  {"type": "mc", "t": "Aralin 2 – Tayutay", "q": "Ano ang <b>aliterasyon</b>?", "choices": ["Pag-uulit ng mga tunog-katinig sa umpisa ng magkakalapit na salita", "Pag-uulit ng mga tunog-patinig sa magkakalapit na salita", "Pagbibigay ng damdamin sa isang isyu", "Paglalarawan sa pandiwa"], "a": 0, "ex": "Ang <b>aliterasyon</b> ay pag-uulit ng mga <b>tunog-katinig</b> sa umpisa ng magkakalapit na salita, parirala o taludtod."},
+  {"type": "mc", "t": "Aralin 2 – Tayutay", "q": "Anong tayutay ang ginamit at anong tunog ang inuulit?", "choices": ["Aliterasyon – k", "Asonansiya – a", "Aliterasyon – m", "Asonansiya – i"], "a": 0, "ex": "<b>Aliterasyon</b> ito dahil inuulit ang tunog-katinig na <b>k</b> sa umpisa ng mga salita: <i>kumakaway, kaklase, Kiko</i>.", "p": "Kumakaway ang mga kaklase ni Kiko."},
+  {"type": "mc", "t": "Aralin 2 – Tayutay", "q": "Anong tayutay ang ginamit sa pangungusap?", "choices": ["Asonansiya", "Aliterasyon", "Reaksyon", "Opinyon"], "a": 0, "ex": "<b>Asonansiya</b> ito dahil paulit-ulit ang tunog-patinig na <b>a</b> (k<b>a</b>nt<b>a</b>, m<b>a</b>s<b>a</b>y<b>a</b>, p<b>a</b>y<b>a</b>p<b>a</b>).", "p": "Ang kanta ay masaya at payapa."},
+  {"type": "mc", "t": "Aralin 2 – Tayutay", "q": "Ano ang pagkakaiba ng asonansiya at aliterasyon?", "choices": ["Patinig ang inuulit sa asonansiya; katinig sa aliterasyon", "Katinig ang inuulit sa asonansiya; patinig sa aliterasyon", "Pareho silang nag-uulit ng katinig", "Pareho silang nagbibigay ng opinyon"], "a": 0, "ex": "Sa <b>asonansiya</b>, <b>patinig</b> (a, e, i, o, u) ang inuulit. Sa <b>aliterasyon</b>, <b>katinig</b> sa umpisa ng mga salita."},
+  {"type": "mc", "t": "Aralin 2 – Opinyon at Reaksyon", "q": "Ang pahayag ay isang ______.", "choices": ["Reaksyon", "Opinyon", "Tayutay", "Pang-uri"], "a": 0, "ex": "<b>Reaksyon</b> ito dahil nagpapakita ng damdamin (lungkot) tungkol sa isang isyu.", "p": "Nakalulungkot makita ang mga hayop na walang tirahan."},
+  {"type": "mc", "t": "Aralin 2 – Opinyon at Reaksyon", "q": "Ang pahayag ay isang ______.", "choices": ["Opinyon", "Reaksyon", "Tayutay", "Pandiwa"], "a": 0, "ex": "<b>Opinyon</b> ito dahil nagsasabi ng sariling pananaw. Hudyat ang <i>Kung ako ang tatanungin</i>.", "p": "Kung ako ang tatanungin, mas mabuting magbasa kaysa maglaro ng gadget."},
+  {"type": "mc", "t": "Aralin 2 – Opinyon at Reaksyon", "q": "Ano ang <b>reaksyon</b>?", "choices": ["Damdamin o emosyon na ipinapakita hinggil sa isang paksa o isyu", "Paniniwala o palagay tungkol sa isang paksa", "Pag-uulit ng tunog-patinig", "Salitang naglalarawan sa pandiwa"], "a": 0, "ex": "Ang <b>reaksyon</b> ay damdamin o emosyon tungkol sa isang paksa o isyu. Ang opinyon naman ay paniniwala o palagay."},
+  {"type": "mc", "t": "Aralin 3 – Pagbuo ng Pandiwa", "q": "Paano binubuo ang <b>pandiwa</b>?", "choices": ["Pinagsasama ang salitang-ugat at panlaping makadiwa", "Inuulit ang buong pangngalan", "Pinagsasama ang dalawang pang-uri", "Nilalagyan ng bilang ang salitang-ugat"], "a": 0, "ex": "Nabubuo ang pandiwa sa pagsasama ng <b>salitang-ugat</b> at <b>panlaping makadiwa</b>."},
+  {"type": "mc", "t": "Aralin 3 – Pagbuo ng Pandiwa", "q": "Ano ang salitang-ugat ng pandiwang <b>naglakbay</b>?", "choices": ["lakbay", "naglak", "bay", "nag"], "a": 0, "ex": "Ang salitang-ugat ay <b>lakbay</b>; ang <i>nag-</i> ang panlapi."},
+  {"type": "mc", "t": "Aralin 3 – Pagbuo ng Pandiwa", "q": "Anong uri ng panlapi ang nasa <b>pagsumikapan</b> (pag- + s-um-ikap + -an)?", "choices": ["Laguhan", "Kabilaan", "Gitlapi", "Unlapi"], "a": 0, "ex": "<b>Laguhan</b> ito dahil may panlapi sa <b>unahan</b> (pag-), <b>gitna</b> (-um-) at <b>hulihan</b> (-an) ng salitang-ugat."},
+  {"type": "mc", "t": "Aralin 3 – Pagbuo ng Pandiwa", "q": "Alin ang pandiwang may <b>unlapi</b> lamang?", "choices": ["maglinis", "sumayaw", "sabihin", "pag-aralan"], "a": 0, "ex": "Ang <b>maglinis</b> ay may unlaping <i>mag-</i> lamang. Ang sumayaw ay gitlapi, ang sabihin ay hulapi, at ang pag-aralan ay kabilaan."},
+  {"type": "mc", "t": "Aralin 3 – Pandiwang Pawatas", "q": "Ano ang <b>pandiwang pawatas</b>?", "choices": ["Pandiwang hindi pa nababanghay at walang tiyak na panahon", "Pandiwang tapos na", "Pandiwang katatapos lamang", "Pandiwang gagawin pa lamang bukas"], "a": 0, "ex": "Ang <b>pawatas</b> ay anyo ng pandiwa na hindi pa nababanghay at walang tiyak na panahon (hal. <i>maglaro, kumain</i>)."},
+  {"type": "mc", "t": "Aralin 3 – Perpektibo at Katatapos", "q": "Alin ang pandiwang <b>perpektibo</b> sa pangungusap?", "choices": ["nagtanim", "gulay", "Lolo", "kahapon"], "a": 0, "ex": "Ang <b>nagtanim</b> ay perpektibo dahil tapos na ang kilos (kahapon pa).", "p": "Nagtanim ng gulay si Lolo kahapon."},
+  {"type": "mc", "t": "Aralin 3 – Perpektibo at Katatapos", "q": "Punan ng wastong pandiwang <b>katatapos</b>.", "choices": ["Kagagawa", "Ginawa", "Gagawin", "Gumagawa"], "a": 0, "ex": "Katatapos: <i>ka-</i> + inuulit na unang pantig + salitang-ugat: ka + ga + gawa = <b>kagagawa</b>.", "p": "________ ko lang ng aking takdang-aralin. (gawa)"},
+  {"type": "mc", "t": "Aralin 4 – Pang-abay", "q": "Ano ang tatlong uri ng pang-abay na tinalakay?", "choices": ["Pamaraan, pamanahon at panlunan", "Patakaran, panunuran at pamahagi", "Payak, maylapi at tambalan", "Simula, gitna at wakas"], "a": 0, "ex": "Ang tatlong uri ng pang-abay ay <b>pamaraan</b> (paano), <b>pamanahon</b> (kailan) at <b>panlunan</b> (saan)."},
+  {"type": "mc", "t": "Aralin 4 – Pang-abay", "q": "Anong uri ng pang-abay ang <b>kahapon</b>?", "choices": ["Pamanahon", "Pamaraan", "Panlunan", "Panunuran"], "a": 0, "ex": "Ang <b>kahapon</b> ay pamanahon dahil sinasagot nito kung <b>kailan</b> dumating ang pinsan.", "p": "Kahapon dumating ang aking pinsan mula sa Cebu."},
+  {"type": "mc", "t": "Aralin 4 – Pang-abay", "q": "Alin ang pang-abay na <b>pamaraan</b> sa pangungusap?", "choices": ["nang mabuti", "Nag-aral", "Paolo", "pagsusulit"], "a": 0, "ex": "Ang <b>nang mabuti</b> ay pamaraan dahil sinasabi nito kung <b>paano</b> nag-aral si Paolo.", "p": "Nag-aral nang mabuti si Paolo para sa pagsusulit."},
+  {"type": "mc", "t": "Aralin 4 – Pang-abay", "q": "Anong uri ng pang-abay ang <b>sa paaralan</b>?", "choices": ["Panlunan", "Pamanahon", "Pamaraan", "Pamahagi"], "a": 0, "ex": "Ang <b>sa paaralan</b> ay panlunan dahil sinasagot nito kung <b>saan</b> nagtanim.", "p": "Nagtanim kami ng puno sa paaralan."},
+  {"type": "mc", "t": "Aralin 4 – Pang-abay", "q": "Ano ang salitang <b>mahusay</b> sa pangungusap at bakit?", "choices": ["Pang-uri, dahil inilalarawan nito ang pangngalang <i>mang-aawit</i>", "Pang-abay, dahil inilalarawan nito ang pandiwa", "Pandiwa, dahil nagsasaad ng kilos", "Pang-abay, dahil inilalarawan nito ang pang-uri"], "a": 0, "ex": "Ang <b>mahusay</b> ay <b>pang-uri</b> dito dahil inilalarawan nito ang pangngalang <i>mang-aawit</i>.", "p": "Mahusay na mang-aawit si Sarah."},
+  {"type": "mc", "t": "Aralin 4 – Pang-abay", "q": "Anong salita ang inilalarawan ng pang-abay na <b>talagang</b>?", "choices": ["Kapwa pang-abay (<i>mabilis</i>)", "Pangngalan (<i>Lito</i>)", "Panghalip", "Pang-ukol"], "a": 0, "ex": "Inilalarawan ng <b>talagang</b> ang <i>mabilis</i>, na isa ring pang-abay (inilalarawan nito ang <i>tumakbo</i>). Kaya kapwa pang-abay ang inilalarawan.", "p": "Talagang mabilis tumakbo si Lito."},
+  {"type": "mc", "t": "Aralin 4 – Pang-abay", "q": "Anong tanong ang sinasagot ng pang-abay na <b>panlunan</b>?", "choices": ["Saan ginawa ang kilos?", "Kailan ginawa ang kilos?", "Paano ginawa ang kilos?", "Ilan ang gumawa ng kilos?"], "a": 0, "ex": "Ang <b>panlunan</b> ay sumasagot sa tanong na <b>Saan?</b>"}
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'Tama',ok:q.a===true},{t:'Mali',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Tanong ${idx+1} ng ${order.length}`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Pumili ng tamang sagot':current.type==='tf'?'Tama o Mali':'Isulat ang sagot';
+  if(current.t)$('qtype').textContent+=' · '+current.t;
+  $('qtext').innerHTML=current.q;
+  $('psg').innerHTML=current.p||'';$('psg').classList.toggle('hide',!current.p);
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Isulat ang numero dito';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({q:current.q+(current.p?'<div class="psg">'+current.p+'</div>':''),you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Tama! Magaling!':'✘ Mali. Ang tamang sagot ay: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'Tingnan ang Resulta ▶':'Susunod ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perpekto! Napakagaling mo!':pct>=80?`${pct}% — Mahusay! Ipagpatuloy mo!`:pct>=60?`${pct}% — Magaling! Balikan ang mga nagkamali.`:`${pct}% — Kaya mo 'yan! Basahin muli ang aralin at subukan ulit.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">Wala kang mali. 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Mga tanong na nagkamali ka</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div><div class="you">Iyong sagot: ${w.you}</div><div class="ans">Tamang sagot: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+<!-- EXAM MODE: answers are hidden until the end of the quiz -->
+<style>
+  .key{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .key.r{border-left:6px solid var(--green)} .key.w{border-left:6px solid var(--red)}
+  .key .q{font-weight:600;margin-bottom:6px}
+  .key .yr{color:var(--green);font-weight:600} .key .yw{color:var(--red);font-weight:600}
+  .key .ans{color:var(--green);font-weight:600} .key .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+</style>
+<script>
+(function(){
+  const FIL=document.documentElement.lang==='fil';
+  const L=FIL?{fin:'Tapusin ✔',key:'Lahat ng tanong at tamang sagot',you:'Iyong sagot',ans:'Tamang sagot',none:'(walang sagot)'}
+             :{fin:'Finish ✔',key:'All questions with the correct answers',you:'Your answer',ans:'Correct answer',none:'(no answer)'};
+  const SUBMIT=$('submitBtn').textContent;
+  let log=[];
+  const _start=startQuiz,_show=showQ,_submit=submitAns,_end=endQuiz;
+  startQuiz=function(){log=[];_start();};
+  showQ=function(){_show();$('pts').textContent='';$('submitBtn').textContent=idx===order.length-1?L.fin:SUBMIT;};
+  submitAns=function(){
+    let you,right,ok;
+    if(current.type==='num'){const v=$('numIn').value;you=v||L.none;right=String(current.a);ok=Number(v.replace(/,/g,''))===current.a;}
+    else{const ri=current.opts.findIndex(o=>o.ok);right=`${LET[ri]}. ${current.opts[ri].t}`;you=`${LET[selected]}. ${current.opts[selected].t}`;ok=current.opts[selected].ok;}
+    log.push({t:current.t,q:current.q,p:current.p,you,right,ok,ex:current.ex});
+    _submit();
+    nextQ();
+  };
+  endQuiz=function(){
+    _end();
+    $('review').innerHTML+=`<h2>${L.key}</h2>`+log.map((w,i)=>`<div class="key ${w.ok?'r':'w'}">${w.t?`<div class="type">${w.t}</div>`:''}<div class="q">${i+1}. ${w.q}</div>${w.p?`<div class="psg">${w.p}</div>`:''}<div class="${w.ok?'yr':'yw'}">${w.ok?'✔':'✘'} ${L.you}: ${w.you}</div>${w.ok?'':`<div class="ans">${L.ans}: ${w.right}</div>`}<div class="ex">${w.ex}</div></div>`).join('');
+  };
+})();
+</script>
+</body>
+</html>

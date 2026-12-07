@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 4 Math Quiz: Addition &amp; Subtraction of Whole Numbers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .option-btn { transition: all 0.2s ease-in-out; }
+    .option-btn.selected { border-color: #2563eb; background-color: #eff6ff; }
+    .passage-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 0.75rem; padding: 1rem; margin-bottom: 1rem; font-weight: 600; text-align: center; white-space: pre-line; }
+    input[type="number"].answer-input { font-size: 1.3rem; text-align: center; }
+    input[type="number"].answer-input.correct { border-color: #10b981 !important; background-color: #ecfdf5 !important; }
+    input[type="number"].answer-input.incorrect { border-color: #f43f5e !important; background-color: #fff1f2 !important; }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col justify-between font-sans">
+
+  <!-- Header -->
+  <header class="bg-amber-700 text-white py-6 shadow-md">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h1 class="text-2xl sm:text-3xl font-bold">➕➖ Addition &amp; Subtraction</h1>
+      <p class="text-amber-100 text-sm sm:text-base mt-1">Math 4 &middot; Addition and Subtraction of Whole Numbers</p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-3xl w-full mx-auto p-4 my-6 flex-grow">
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 text-center border border-slate-200">
+      <div class="w-20 h-20 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold">
+        ➕➖
+      </div>
+      <h2 class="text-xl font-bold text-slate-800 mb-2">Ready to test what you know?</h2>
+      <p class="text-slate-600 mb-6">
+        This quiz has <strong>10 randomized questions</strong> about adding and subtracting whole numbers. Most ask you to <strong>type in the numerical answer</strong> yourself, and some are <strong>multiple choice (A to D)</strong>. You'll see whether you got it right immediately after pressing "Submit Answer" for every question.
+      </p>
+      <button onclick="startQuiz()" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-8 py-3 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5">
+        Start Quiz
+      </button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hidden bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-slate-200">
+      <!-- Topic + Progress & Score Header -->
+      <div class="flex justify-between items-center pb-4 mb-2 text-sm font-semibold text-slate-500">
+        <span id="topic-badge" class="px-3 py-1 bg-amber-50 border border-amber-200 text-amber-700 text-xs font-medium rounded-full">Topic</span>
+        <span id="score-tracker" class="text-amber-600">Score: 0</span>
+      </div>
+      <div class="flex justify-between items-center pb-4 mb-6 border-b border-slate-100 text-sm font-semibold text-slate-500">
+        <span id="question-progress">Question 1 of 10</span>
+      </div>
+
+      <!-- Question Text -->
+      <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 mb-2">
+        <!-- Question inserted dynamically -->
+      </h3>
+
+      <!-- Passage / number box (optional) -->
+      <div id="passage-box" class="hidden passage-box text-slate-800 text-base sm:text-lg"></div>
+
+      <!-- Options (multiple choice) -->
+      <div id="options-container" class="space-y-3 mb-6"></div>
+
+      <!-- Numeric answer input (word problems) -->
+      <div id="numeric-container" class="hidden mb-6">
+        <label for="numeric-input" class="block text-sm font-semibold text-slate-500 mb-2">Type your answer:</label>
+        <div class="flex items-center gap-2">
+          <span id="numeric-prefix" class="text-lg font-bold text-slate-500"></span>
+          <input type="number" id="numeric-input" inputmode="numeric" autocomplete="off"
+            class="answer-input flex-1 p-3 rounded-xl border-2 border-slate-200 focus:border-amber-400 focus:outline-none font-semibold text-slate-800">
+        </div>
+      </div>
+
+      <!-- Instant Feedback Banner -->
+      <div id="feedback-box" class="hidden p-4 rounded-xl mb-6 text-sm font-medium"></div>
+
+      <!-- Action Buttons -->
+      <div class="flex justify-end gap-3">
+        <button id="submit-btn" onclick="submitAnswer()" disabled class="bg-slate-300 text-slate-500 font-semibold px-6 py-2.5 rounded-xl cursor-not-allowed transition-all">
+          Submit Answer
+        </button>
+        <button id="next-btn" onclick="nextQuestion()" class="hidden bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md transition-all">
+          Next Question &#10132;
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="hidden bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-slate-200">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">Quiz Completed!</h2>
+        <p class="text-slate-600">Here's a summary of your results:</p>
+
+        <div class="my-6 inline-block bg-amber-50 border border-amber-200 rounded-2xl p-6 px-10">
+          <span class="block text-4xl font-extrabold text-amber-700" id="final-score">0 / 10</span>
+          <span class="text-xs uppercase tracking-wider font-bold text-amber-500 mt-1 block" id="score-percentage">0%</span>
+        </div>
+      </div>
+
+      <!-- Mistakes Review Section -->
+      <div id="mistakes-section" class="mb-8"></div>
+
+      <!-- Restart Button -->
+      <div class="text-center border-t border-slate-100 pt-6">
+        <button onclick="startQuiz()" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-8 py-3 rounded-xl shadow-md transition-all">
+          Try Again (New Order)
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-xs text-slate-400 border-t border-slate-200">
+    Addition &amp; Subtraction of Whole Numbers &copy; 2026
+  </footer>
+
+  <script>
+    // Question Bank — Grade 4 Math, Addition &amp; Subtraction of Whole Numbers
+    // type "mc" = multiple choice (A-D). type "numeric" = type-in-the-answer.
+    const rawQuestions = [
+  {
+    "type": "numeric",
+    "topic": "Addition",
+    "text": "284,613 + 157,928 = ?",
+    "passage": null,
+    "prefix": "",
+    "answer": 442541,
+    "explanation": "284,613 + 157,928 = 442,541."
+  },
+  {
+    "type": "numeric",
+    "topic": "Subtraction",
+    "text": "706,204 - 348,517 = ?",
+    "passage": null,
+    "prefix": "",
+    "answer": 357687,
+    "explanation": "706,204 - 348,517 = 357,687."
+  },
+  {
+    "type": "mc",
+    "topic": "Addition",
+    "text": "Which addition problem requires regrouping (carrying over) in the ones place?",
+    "passage": null,
+    "options": [
+      "246 + 128",
+      "231 + 143",
+      "512 + 304",
+      "620 + 159"
+    ],
+    "correctIndex": 0,
+    "explanation": "246 + 128: the ones digits 6 + 8 = 14, which is 10 or more, so you must regroup (carry a ten to the tens place)."
+  },
+  {
+    "type": "numeric",
+    "topic": "Addition",
+    "text": "45,000 + 38,750 + 12,300 = ?",
+    "passage": null,
+    "prefix": "",
+    "answer": 96050,
+    "explanation": "45,000 + 38,750 + 12,300 = 96,050."
+  },
+  {
+    "type": "numeric",
+    "topic": "Subtraction",
+    "text": "900,000 - 456,789 = ?",
+    "passage": null,
+    "prefix": "",
+    "answer": 443211,
+    "explanation": "900,000 - 456,789 = 443,211."
+  },
+  {
+    "type": "mc",
+    "topic": "Number Sentences",
+    "text": "Ana had ₱125,400. She spent ₱48,650 on school supplies. Which number sentence shows how much money she has left?",
+    "passage": null,
+    "options": [
+      "125,400 − 48,650 = n",
+      "48,650 − 125,400 = n",
+      "125,400 + 48,650 = n",
+      "48,650 + 125,400 = n"
+    ],
+    "correctIndex": 0,
+    "explanation": "To find what is left after spending, subtract the amount spent from the starting amount: 125,400 − 48,650 = n."
+  },
+  {
+    "type": "numeric",
+    "topic": "Problem Solving",
+    "text": "A rice store sold 128,450 kg of rice in January and 96,780 kg in February. How many kilograms did it sell in all?",
+    "passage": null,
+    "prefix": "",
+    "answer": 225230,
+    "explanation": "128,450 + 96,780 = 225,230 kg."
+  },
+  {
+    "type": "numeric",
+    "topic": "Subtraction",
+    "text": "What number must be added to 62,480 to make 100,000? (Find the missing addend.)",
+    "passage": "62,480 + ____ = 100,000",
+    "prefix": "",
+    "answer": 37520,
+    "explanation": "100,000 − 62,480 = 37,520, so 62,480 + 37,520 = 100,000."
+  },
+  {
+    "type": "mc",
+    "topic": "Subtraction",
+    "text": "What is the difference when 300,050 is subtracted from 500,000?",
+    "passage": null,
+    "options": [
+      "199,950",
+      "200,050",
+      "199,050",
+      "800,050"
+    ],
+    "correctIndex": 0,
+    "explanation": "500,000 − 300,050 = 199,950."
+  },
+  {
+    "type": "numeric",
+    "topic": "Problem Solving",
+    "text": "187,542 + 234,899 − 50,000 = ?",
+    "passage": null,
+    "prefix": "",
+    "answer": 372441,
+    "explanation": "187,542 + 234,899 = 422,441, then 422,441 − 50,000 = 372,441."
+  }
+];
+
+    // State variables
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let selectedOptionLetter = null;
+    let score = 0;
+    let userAnswers = [];
+
+    const optionLetters = ["A", "B", "C", "D"];
+
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function startQuiz() {
+      const shuffledRaw = shuffleArray(rawQuestions);
+
+      currentQuestions = shuffledRaw.map((q) => {
+        if (q.type === "numeric") {
+          return {
+            type: "numeric",
+            topic: q.topic,
+            text: q.text,
+            passage: q.passage,
+            prefix: q.prefix || "",
+            answer: q.answer,
+            explanation: q.explanation
+          };
+        }
+
+        const indexedOptions = q.options.map((optText, origIndex) => ({
+          text: optText,
+          isCorrect: origIndex === q.correctIndex
+        }));
+
+        const shuffledOptions = shuffleArray(indexedOptions);
+
+        let correctLetter = "";
+        const finalOptions = shuffledOptions.map((item, idx) => {
+          const letter = optionLetters[idx];
+          if (item.isCorrect) correctLetter = letter;
+          return { letter: letter, text: item.text };
+        });
+
+        return {
+          type: "mc",
+          topic: q.topic,
+          text: q.text,
+          passage: q.passage,
+          options: finalOptions,
+          correctLetter: correctLetter,
+          explanation: q.explanation
+        };
+      });
+
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('results-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = currentQuestions[currentIndex];
+      selectedOptionLetter = null;
+
+      document.getElementById('topic-badge').textContent = q.topic;
+      document.getElementById('question-progress').textContent = `Question ${currentIndex + 1} of ${currentQuestions.length}`;
+      document.getElementById('score-tracker').textContent = `Score: ${score}`;
+
+      document.getElementById('question-text').textContent = `${currentIndex + 1}. ${q.text}`;
+
+      const passageBox = document.getElementById('passage-box');
+      if (q.passage) {
+        passageBox.textContent = q.passage;
+        passageBox.classList.remove('hidden');
+      } else {
+        passageBox.classList.add('hidden');
+        passageBox.textContent = '';
+      }
+
+      const optionsContainer = document.getElementById('options-container');
+      const numericContainer = document.getElementById('numeric-container');
+      optionsContainer.innerHTML = '';
+
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (q.type === "numeric") {
+        optionsContainer.classList.add('hidden');
+        numericContainer.classList.remove('hidden');
+        document.getElementById('numeric-prefix').textContent = q.prefix || '';
+        const input = document.getElementById('numeric-input');
+        input.value = '';
+        input.disabled = false;
+        input.classList.remove('correct', 'incorrect');
+        input.oninput = () => {
+          submitBtn.disabled = input.value.trim() === '';
+          submitBtn.className = submitBtn.disabled
+            ? 'bg-slate-300 text-slate-500 font-semibold px-6 py-2.5 rounded-xl cursor-not-allowed transition-all'
+            : 'bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md transition-all cursor-pointer';
+        };
+        input.onkeydown = (e) => {
+          if (e.key === 'Enter' && !submitBtn.disabled && !submitBtn.classList.contains('hidden')) submitAnswer();
+        };
+        setTimeout(() => input.focus(), 50);
+      } else {
+        numericContainer.classList.add('hidden');
+        optionsContainer.classList.remove('hidden');
+
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = `option-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-amber-400 flex items-start gap-3 bg-white shadow-sm`;
+          btn.onclick = () => selectOption(opt.letter, btn);
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-sm shrink-0">${opt.letter}</span>
+            <span class="text-slate-700 font-medium text-sm sm:text-base mt-0.5">${opt.text}</span>
+          `;
+          optionsContainer.appendChild(btn);
+        });
+      }
+
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.className = 'hidden p-4 rounded-xl mb-6 text-sm font-medium';
+      feedbackBox.innerHTML = '';
+
+      submitBtn.disabled = true;
+      submitBtn.className = 'bg-slate-300 text-slate-500 font-semibold px-6 py-2.5 rounded-xl cursor-not-allowed transition-all';
+      submitBtn.classList.remove('hidden');
+
+      document.getElementById('next-btn').classList.add('hidden');
+    }
+
+    function selectOption(letter, btnElement) {
+      if (document.getElementById('submit-btn').classList.contains('hidden')) return;
+
+      selectedOptionLetter = letter;
+
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(b => {
+        b.classList.remove('selected', 'border-amber-600', 'bg-amber-50');
+        b.classList.add('border-slate-200', 'bg-white');
+      });
+
+      btnElement.classList.add('selected', 'border-amber-600', 'bg-amber-50');
+      btnElement.classList.remove('border-slate-200', 'bg-white');
+
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = false;
+      submitBtn.className = 'bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-md transition-all cursor-pointer';
+    }
+
+    function submitAnswer() {
+      const q = currentQuestions[currentIndex];
+
+      if (q.type === "numeric") {
+        const input = document.getElementById('numeric-input');
+        const val = input.value.trim();
+        if (val === '') return;
+        const numVal = Number(val);
+        const isCorrect = numVal === q.answer;
+
+        if (isCorrect) score++;
+
+        userAnswers.push({
+          num: currentIndex + 1,
+          question: q.text,
+          selectedText: `${q.prefix}${numVal.toLocaleString()}`,
+          correctText: `${q.prefix}${q.answer.toLocaleString()}`,
+          isCorrect: isCorrect,
+          explanation: q.explanation
+        });
+
+        input.disabled = true;
+        input.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+        const feedbackBox = document.getElementById('feedback-box');
+        feedbackBox.classList.remove('hidden');
+        if (isCorrect) {
+          feedbackBox.className = 'p-4 rounded-xl mb-6 text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+          feedbackBox.innerHTML = `<div class="flex items-center gap-2 mb-1 font-bold text-emerald-700"><span>&#10003; Correct!</span></div><p>${q.explanation}</p>`;
+        } else {
+          feedbackBox.className = 'p-4 rounded-xl mb-6 text-sm font-medium bg-rose-50 border border-rose-200 text-rose-800';
+          feedbackBox.innerHTML = `<div class="flex items-center gap-2 mb-1 font-bold text-rose-700"><span>&#10007; Incorrect.</span></div><p class="mb-1">The correct answer is <strong>${q.prefix}${q.answer.toLocaleString()}</strong>.</p><p class="text-slate-600">${q.explanation}</p>`;
+        }
+
+        document.getElementById('submit-btn').classList.add('hidden');
+        document.getElementById('next-btn').classList.remove('hidden');
+        document.getElementById('score-tracker').textContent = `Score: ${score}`;
+        return;
+      }
+
+      if (!selectedOptionLetter) return;
+
+      const isCorrect = selectedOptionLetter === q.correctLetter;
+
+      if (isCorrect) score++;
+
+      userAnswers.push({
+        num: currentIndex + 1,
+        question: q.text,
+        selectedText: `${selectedOptionLetter}) ${q.options.find(o => o.letter === selectedOptionLetter).text}`,
+        correctText: `${q.correctLetter}) ${q.options.find(o => o.letter === q.correctLetter).text}`,
+        isCorrect: isCorrect,
+        explanation: q.explanation
+      });
+
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.classList.remove('hidden');
+
+      if (isCorrect) {
+        feedbackBox.className = 'p-4 rounded-xl mb-6 text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+        feedbackBox.innerHTML = `
+          <div class="flex items-center gap-2 mb-1 font-bold text-emerald-700"><span>&#10003; Correct!</span></div>
+          <p>${q.explanation}</p>
+        `;
+      } else {
+        feedbackBox.className = 'p-4 rounded-xl mb-6 text-sm font-medium bg-rose-50 border border-rose-200 text-rose-800';
+        feedbackBox.innerHTML = `
+          <div class="flex items-center gap-2 mb-1 font-bold text-rose-700"><span>&#10007; Incorrect.</span></div>
+          <p class="mb-1">The correct answer is <strong>${q.correctLetter}</strong>.</p>
+          <p class="text-slate-600">${q.explanation}</p>
+        `;
+      }
+
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        b.classList.remove('hover:border-amber-400');
+        const optLetter = q.options[idx].letter;
+
+        if (optLetter === q.correctLetter) {
+          b.classList.add('border-emerald-500', 'bg-emerald-50');
+        } else if (optLetter === selectedOptionLetter && !isCorrect) {
+          b.classList.add('border-rose-500', 'bg-rose-50');
+        }
+      });
+
+      document.getElementById('submit-btn').classList.add('hidden');
+      document.getElementById('next-btn').classList.remove('hidden');
+      document.getElementById('score-tracker').textContent = `Score: ${score}`;
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex < currentQuestions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('results-screen').classList.remove('hidden');
+
+      const total = currentQuestions.length;
+      document.getElementById('final-score').textContent = `${score} / ${total}`;
+      const percentage = Math.round((score / total) * 100);
+      document.getElementById('score-percentage').textContent = `${percentage}% Overall Score`;
+
+      const mistakesSection = document.getElementById('mistakes-section');
+      const mistakes = userAnswers.filter(a => !a.isCorrect);
+
+      if (mistakes.length === 0) {
+        mistakesSection.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-6 text-center text-emerald-800">
+            <p class="text-lg font-bold">&#127881; Excellent! Perfect Score!</p>
+            <p class="text-sm mt-1">You got all ${total} questions correct.</p>
+          </div>
+        `;
+      } else {
+        let html = `
+          <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+            <span>&#9888;&#65039; Questions to Review (${mistakes.length})</span>
+          </h3>
+          <div class="space-y-4">
+        `;
+
+        mistakes.forEach((m) => {
+          html += `
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-left">
+              <p class="font-bold text-slate-800 text-sm mb-2">${m.num}. ${m.question}</p>
+              <div class="text-xs space-y-1 mb-2">
+                <p class="text-rose-600 font-medium">Your Answer: <strong>${m.selectedText}</strong></p>
+                <p class="text-emerald-700 font-medium">Correct Answer: <strong>${m.correctText}</strong></p>
+              </div>
+              <p class="text-xs text-slate-600 italic bg-white p-2.5 rounded-lg border border-slate-100">
+                &#128204; <strong>Explanation:</strong> ${m.explanation}
+              </p>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+        mistakesSection.innerHTML = html;
+      }
+    }
+  </script>
+</body>
+</html>

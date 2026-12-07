@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranger Activity – LT2.2: Life Cycles and Reproduction</title>
+<style>
+  :root {
+    --blue: #2563eb;
+    --blue-dark: #1e40af;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --green-border: #22c55e;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --red-border: #ef4444;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+    background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 300px);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(30, 64, 175, 0.12);
+    padding: 28px 24px;
+    margin-top: 12px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    color: var(--blue-dark);
+    margin: 0 0 4px 0;
+    text-align: center;
+  }
+  h2.subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    text-align: center;
+    margin: 0 0 20px 0;
+    font-weight: 500;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .badge {
+    background: #dbeafe;
+    color: var(--blue-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .instructions {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    line-height: 1.6;
+  }
+  .instructions ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+  }
+  .instructions li { margin-bottom: 6px; }
+  .btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover { background: var(--blue-dark); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .center { text-align: center; }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: var(--blue);
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .topic-tag {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .choice:hover:not(.disabled) {
+    border-color: var(--blue);
+    background: #eff6ff;
+  }
+  .choice.selected {
+    border-color: var(--blue);
+    background: #dbeafe;
+  }
+  .choice.correct {
+    border-color: var(--green-border);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .choice.incorrect {
+    border-color: var(--red-border);
+    background: var(--red-bg);
+    color: var(--red);
+    font-weight: 600;
+  }
+  .choice.disabled { cursor: default; }
+  .choice-letter {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    background: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    margin-right: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.85rem;
+  }
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    animation: slideIn 0.25s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-box.correct-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+  }
+  .feedback-box.incorrect-box {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+  .feedback-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+  .feedback-title.correct-text { color: var(--green); }
+  .feedback-title.incorrect-text { color: var(--red); }
+  .feedback-exp {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #334155;
+  }
+  .nav-row {
+    margin-top: 18px;
+  }
+  .score-hero {
+    text-align: center;
+    padding: 20px 0 8px 0;
+  }
+  .score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 16px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 10px solid var(--blue);
+    background: #eff6ff;
+  }
+  .score-circle .num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--blue-dark);
+    line-height: 1;
+  }
+  .score-circle .den {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .score-msg {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .score-sub {
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .review-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .review-item.wrong {
+    border-color: var(--red-border);
+    background: #fff5f5;
+  }
+  .review-item.right {
+    border-color: var(--green-border);
+    background: #f5fff7;
+  }
+  .review-q {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .review-line {
+    font-size: 0.92rem;
+    margin: 3px 0;
+  }
+  .review-line.wrong-answer { color: var(--red); }
+  .review-line.right-answer { color: var(--green); }
+  .review-exp {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: #475569;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 6px;
+  }
+  .section-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 24px 0 12px 0;
+  }
+  .hidden { display: none !important; }
+  .q-img { display:block; width:100%; max-width:640px; height:auto; margin:0 auto 14px; border:1px solid #e2e8f0; border-radius:10px; }
+  .review-img { display:block; width:100%; max-width:220px; height:auto; margin:6px 0; border:1px solid #e2e8f0; border-radius:6px; }
+  footer.tag {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    margin-top: 14px;
+  }
+  @media (max-width: 480px) {
+    .card { padding: 20px 16px; border-radius: 14px; }
+    h1 { font-size: 1.25rem; }
+    .score-circle { width: 120px; height: 120px; }
+    .score-circle .num { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ START SCREEN ============ -->
+  <div id="start-screen" class="card">
+    <h1>LT2.2</h1>
+    <h2 class="subtitle">Ranger Activity — Life Cycles and Reproduction</h2>
+    <div class="badge-row">
+      <span class="badge">Subject: Science</span>
+      <span class="badge">Grade 4</span>
+      <span class="badge">20 Questions</span>
+    </div>
+    <div class="instructions">
+      <strong>Instructions:</strong>
+      <ul>
+        <li>This quiz has <strong>20 questions</strong> from the Ranger360 activity <strong>LT2.2</strong> (Long Test 2.2 (Nov 24) + Test Regrade). The order of the questions and choices changes every attempt.</li>
+        <li>One question is shown at a time. Choose your answer, then press <strong>Submit</strong>.</li>
+        <li>You will see right away if your answer is correct or incorrect, with the correct answer and a short explanation.</li>
+        <li>After the last question, you will see your <strong>score</strong> and a summary of your answers, including the ones you missed.</li>
+        <li>Read each question carefully and choose the best answer.</li>
+      </ul>
+    </div>
+    <button class="btn" onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div id="quiz-screen" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">Question 1 / 20</div>
+    </div>
+    <div id="topic-tag-container"></div>
+    <div class="question-text" id="question-text"></div>
+    <div id="choices-container"></div>
+    <div id="feedback-container"></div>
+    <div class="nav-row">
+      <button class="btn" id="submit-btn" onclick="submitAnswer()" disabled>Submit</button>
+      <button class="btn hidden" id="next-btn" onclick="nextQuestion()" style="margin-top:10px;">Next Question</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <div id="result-screen" class="card hidden">
+    <div class="score-hero">
+      <div class="score-circle">
+        <div class="num" id="score-num">0/20</div>
+        <div class="den">CORRECT</div>
+      </div>
+      <div class="score-msg" id="score-msg"></div>
+      <div class="score-sub" id="score-sub"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="restartQuiz()">Try Again</button>
+    <div class="section-title">Answer Summary</div>
+    <div id="review-container"></div>
+  </div>
+
+  <footer class="tag">Ranger Activities · LT2.2 · Science 4</footer>
+</div>
+
+<script>
+const IMAGES = {};
+const QUESTION_BANK = [{"q": "In which stage of the human life cycle do most humans experience puberty?", "choices": ["Adolescence", "Childhood", "Adulthood", "Infancy"], "correct": 0, "exp": "Puberty happens during adolescence (about ages 10–19), when the body changes and becomes able to reproduce."}, {"q": "Which of the following CORRECTLY shows the development of an infant?", "choices": ["Embryo → Fetus → Zygote → Infant", "Zygote → Embryo → Fetus → Infant", "Zygote → Fetus → Embryo → Infant", "Fetus → Embryo → Zygote → Infant"], "correct": 1, "exp": "Fertilization forms a zygote. It grows into an embryo, then a fetus, and is born as an infant."}, {"q": "A student observes that a mother dog gives birth to puppies. What type of animal reproduction does this show?", "choices": ["Ovoviviparous", "Viviparous", "Oviparous", "Asexual"], "correct": 1, "exp": "Viviparous animals give birth to live young that develop inside the mother's body. Dogs are viviparous."}, {"q": "Which is an example of an oviparous animal?", "choices": ["Chicken", "Monkey", "Dog", "Elephant"], "correct": 0, "exp": "Oviparous animals lay eggs that hatch outside the mother's body. A chicken lays eggs."}, {"q": "What happens to the developing young of ovoviviparous animals?", "choices": ["They grow directly inside the mother's body and receive nutrients from her.", "They develop inside eggs that remain inside the mother's body.", "They develop inside eggs laid outside the mother's body.", "They develop independently without an egg."], "correct": 1, "exp": "Ovoviviparous animals (like some sharks and snakes) keep their eggs inside the body until they hatch, so the young come out alive."}, {"q": "Which of the following shows the correct life cycle of a butterfly?", "choices": ["Egg → Young Butterfly → Adult", "Egg → Pupa → Larva → Adult", "Larva → Egg → Adult → Pupa", "Egg → Larva → Pupa → Adult"], "correct": 3, "exp": "A butterfly goes through complete metamorphosis: egg → larva (caterpillar) → pupa (chrysalis) → adult."}, {"q": "Why is the life cycle of a butterfly called a complex life cycle?", "choices": ["It only has two (2) stages of development.", "It undergoes major changes in body form as it develops.", "It grows without changing its appearance.", "It does not begin with an egg."], "correct": 1, "exp": "It is called complex because the body form changes a lot — a caterpillar looks completely different from the adult butterfly."}, {"q": "What is the main difference between sexual and asexual reproduction?", "choices": ["Sexual reproduction happens only in water, while asexual reproduction only happens on land.", "Sexual reproduction produces eggs, while asexual reproduction produces live young.", "Sexual reproduction happens only in large animals, while asexual reproduction happens only in small animals.", "Sexual reproduction involves the joining of sex cells, while asexual reproduction does not."], "correct": 3, "exp": "Sexual reproduction needs the joining of a male and a female sex cell (sperm and egg). Asexual reproduction does not."}, {"q": "Which statement BEST describes asexual reproduction?", "choices": ["It can produce offspring from only one (1) parent.", "It always requires two (2) parents.", "It involves the joining of male and female sex cells.", "It happens only in animals that lay eggs."], "correct": 0, "exp": "In asexual reproduction, only one parent is needed, and the offspring is a copy of that parent."}, {"q": "A deer feeds on grass, leaves, and young plants. How should it be classified according to its diet?", "choices": ["Herbivore", "Insectivore", "Omnivore", "Carnivore"], "correct": 0, "exp": "A herbivore eats only plants. Grass, leaves and young plants are all plant food."}, {"q": "Which group of animals is CORRECTLY classified according to the food they eat?", "choices": ["Herbivores – Snake, crocodile, and shark", "Carnivores – Cow, goat, and rabbit", "Omnivores – Bear, chicken, and pig", "Herbivores – Lion, tiger, and eagle"], "correct": 2, "exp": "Omnivores eat both plants and animals — bears, chickens and pigs eat both. Snakes, sharks, lions and eagles are carnivores; cows, goats and rabbits are herbivores."}, {"q": "What happens during fertilization?", "choices": ["One is born immediately.", "Sperm cell joins an egg cell to form a zygote.", "Chemicals are fed to the soil to make it healthier.", "Sperm cells swim in a natural body of water."], "correct": 1, "exp": "During fertilization, a sperm cell joins an egg cell and forms a single cell called a zygote."}, {"q": "A sloth spends most of its time climbing, hanging, and resting on tree branches. How is the sloth classified according to its habitat?", "choices": ["Aquatic Animal", "Terrestrial Animal", "Amphibian", "Arboreal Animal"], "correct": 3, "exp": "Arboreal animals live mostly in trees. The sloth climbs, hangs and rests on branches."}, {"q": "Which of the following is the initial result of fertilization?", "choices": ["Infant", "Zygote", "Fetus", "Embryo"], "correct": 1, "exp": "The first result of fertilization is the zygote, which later becomes an embryo, then a fetus."}, {"q": "At around four (4) years old, children begin to develop greater independence and social skills. Why is attending school important at this age?", "choices": ["Children should attend school when they are six (6) years old.", "It is at this stage that they learn to walk and crawl at school.", "It is at this stage that they gain more independence and learn how to interact with others.", "Children should wait until they are 18 years old before attending school."], "correct": 2, "exp": "Around age 4, children become more independent and start learning how to get along with others, so school helps build these skills."}, {"q": "Why should adults carefully choose the videos and games that young children watch or play?", "choices": ["Children need to exercise their muscles while watching videos.", "Children learn best when they are always left alone.", "Children may imitate behaviours they observe in others.", "Videos and games automatically improve children's physical growth."], "correct": 2, "exp": "Young children learn by watching and copying others, so they may imitate what they see in videos and games."}, {"q": "Why would the age of 18 be considered the age of consent?", "choices": ["The age of consent should be 40 years because that is the age someone could run for president.", "Humans at this age had experienced puberty by then.", "Humans at this age have a fully-developed level of understanding on their acts of responsibility.", "The general age of consent should be 15 years, because in some cultures, people move out of the house at that age."], "correct": 2, "exp": "At 18, a person is considered mature enough to understand and take responsibility for their actions."}, {"q": "Why may some senior citizens need assistance when standing, walking, or riding public transportation?", "choices": ["They can no longer learn new things.", "They may experience reduced muscle strength, balance, and mobility as they grow older.", "Their bones and muscles become stronger as they age.", "They always have stronger muscles than younger people."], "correct": 1, "exp": "As people age, muscles weaken and balance and mobility decrease, so some seniors need help to move safely."}, {"q": "During which stage of human development do children typically begin walking independently and using simple words?", "choices": ["Infancy", "Adolescence", "Adulthood", "Toddlerhood"], "correct": 3, "exp": "Toddlerhood (about 1–3 years old) is when children start walking on their own and saying simple words."}, {"q": "What is the process by which living things produce offspring of their own kind?", "choices": ["Fertilization", "Gestation", "Incubation", "Reproduction"], "correct": 3, "exp": "Reproduction is the process by which living things produce offspring of their own kind."}];
+
+const QUIZ_LENGTH = QUESTION_BANK.length;
+const SHOW_TOPIC_TAGS = false;
+let quizQuestions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let answeredCurrent = false;
+let selectedChoice = null;
+
+function shuffle(array) {
+  const a = array.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuizSet() {
+  const pool = shuffle(QUESTION_BANK);
+  const picked = pool.slice(0, QUIZ_LENGTH);
+  return picked.map(item => {
+    const idx = item.choices.map((_, i) => i);
+    const letterOrder = item.fixed ? idx : shuffle(idx);
+    const newChoices = letterOrder.map(i => item.choices[i]);
+    const newCorrect = letterOrder.indexOf(item.correct);
+    return {
+      q: item.q,
+      choices: newChoices,
+      correct: newCorrect,
+      exp: item.exp,
+      topic: item.topic || null,
+      img: item.img || null
+    };
+  });
+}
+
+function startQuiz() {
+  quizQuestions = buildQuizSet();
+  currentIndex = 0;
+  userAnswers = [];
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  renderQuestion();
+}
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function renderQuestion() {
+  answeredCurrent = false;
+  selectedChoice = null;
+  const item = quizQuestions[currentIndex];
+
+  document.getElementById('progress-label').textContent = `Question ${currentIndex + 1} / ${QUIZ_LENGTH}`;
+  document.getElementById('progress-fill').style.width = ((currentIndex) / QUIZ_LENGTH * 100) + '%';
+
+  const topicContainer = document.getElementById('topic-tag-container');
+  if (SHOW_TOPIC_TAGS && item.topic) {
+    topicContainer.innerHTML = `<span class="topic-tag">${escapeHtml(item.topic)}</span>`;
+  } else {
+    topicContainer.innerHTML = '';
+  }
+
+  document.getElementById('question-text').innerHTML = (item.img ? `<img class="q-img" src="${IMAGES[item.img]}" alt="Question image">` : '') + item.q;
+
+  const container = document.getElementById('choices-container');
+  container.innerHTML = '';
+  item.choices.forEach((choice, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = `<span class="choice-letter">${LETTERS[idx]}</span>${escapeHtml(choice)}`;
+    btn.onclick = () => selectChoice(idx);
+    btn.id = 'choice-' + idx;
+    container.appendChild(btn);
+  });
+
+  document.getElementById('feedback-container').innerHTML = '';
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('submit-btn').classList.remove('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function selectChoice(idx) {
+  if (answeredCurrent) return;
+  selectedChoice = idx;
+  document.querySelectorAll('.choice').forEach((el, i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('submit-btn').disabled = false;
+}
+
+function submitAnswer() {
+  if (selectedChoice === null || answeredCurrent) return;
+  answeredCurrent = true;
+  const item = quizQuestions[currentIndex];
+  const isCorrect = selectedChoice === item.correct;
+
+  userAnswers.push({
+    question: item.q,
+    choices: item.choices,
+    chosenIdx: selectedChoice,
+    correctIdx: item.correct,
+    exp: item.exp,
+    topic: item.topic,
+    img: item.img,
+    isCorrect: isCorrect
+  });
+
+  document.querySelectorAll('.choice').forEach((el, i) => {
+    el.classList.add('disabled');
+    el.onclick = null;
+    if (i === item.correct) el.classList.add('correct');
+    else if (i === selectedChoice) el.classList.add('incorrect');
+  });
+
+  const fb = document.getElementById('feedback-container');
+  const box = document.createElement('div');
+  box.className = 'feedback-box ' + (isCorrect ? 'correct-box' : 'incorrect-box');
+  box.innerHTML = `
+    <div class="feedback-title ${isCorrect ? 'correct-text' : 'incorrect-text'}">
+      ${isCorrect ? '✅ Correct!' : '❌ Incorrect.'} ${!isCorrect ? 'The correct answer is ' + LETTERS[item.correct] + '. ' + escapeHtml(item.choices[item.correct]) + '.' : ''}
+    </div>
+    <div class="feedback-exp">${item.exp}</div>
+  `;
+  fb.appendChild(box);
+
+  document.getElementById('submit-btn').classList.add('hidden');
+  document.getElementById('next-btn').classList.remove('hidden');
+  document.getElementById('next-btn').textContent = (currentIndex === QUIZ_LENGTH - 1) ? 'See Results' : 'Next Question';
+
+  document.getElementById('progress-fill').style.width = ((currentIndex + 1) / QUIZ_LENGTH * 100) + '%';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= QUIZ_LENGTH) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  const correctCount = userAnswers.filter(a => a.isCorrect).length;
+  document.getElementById('score-num').textContent = `${correctCount}/${QUIZ_LENGTH}`;
+
+  const pct = Math.round((correctCount / QUIZ_LENGTH) * 100);
+  let msg;
+  if (pct >= 90) { msg = 'Excellent! You are well prepared!'; }
+  else if (pct >= 75) { msg = 'Great job! You are almost an expert.'; }
+  else if (pct >= 50) { msg = 'Good work! Keep studying.'; }
+  else { msg = 'Keep practicing — you can do it!'; }
+  const sub = `You scored ${pct}% on this quiz.`;
+  document.getElementById('score-msg').textContent = msg;
+  document.getElementById('score-sub').textContent = sub;
+
+  const reviewContainer = document.getElementById('review-container');
+  reviewContainer.innerHTML = '';
+
+  const mistakes = userAnswers.filter(a => !a.isCorrect);
+  if (mistakes.length > 0) {
+    const header = document.createElement('div');
+    header.className = 'section-title';
+    header.style.marginTop = '0';
+    header.textContent = `Questions You Missed (${mistakes.length})`;
+    reviewContainer.appendChild(header);
+    mistakes.forEach(a => reviewContainer.appendChild(buildReviewItem(a)));
+
+    const header2 = document.createElement('div');
+    header2.className = 'section-title';
+    header2.textContent = 'Questions You Got Right';
+    reviewContainer.appendChild(header2);
+  } else {
+    const header = document.createElement('div');
+    header.className = 'section-title';
+    header.style.marginTop = '0';
+    header.textContent = 'Perfect Score! Here Are All the Questions';
+    reviewContainer.appendChild(header);
+  }
+
+  userAnswers.filter(a => a.isCorrect).forEach(a => reviewContainer.appendChild(buildReviewItem(a)));
+}
+
+function buildReviewItem(a) {
+  const div = document.createElement('div');
+  div.className = 'review-item ' + (a.isCorrect ? 'right' : 'wrong');
+  let html = '';
+  if (SHOW_TOPIC_TAGS && a.topic) {
+    html += `<span class="topic-tag">${escapeHtml(a.topic)}</span>`;
+  }
+  html += `<div class="review-q">${a.question}</div>`;
+  if (a.img) html += `<img class="review-img" src="${IMAGES[a.img]}" alt="">`;
+  if (!a.isCorrect) {
+    html += `<div class="review-line wrong-answer">Your answer: ${LETTERS[a.chosenIdx]}. ${escapeHtml(a.choices[a.chosenIdx])}</div>`;
+    html += `<div class="review-line right-answer">Correct answer: ${LETTERS[a.correctIdx]}. ${escapeHtml(a.choices[a.correctIdx])}</div>`;
+  } else {
+    html += `<div class="review-line right-answer">✓ Your answer: ${LETTERS[a.chosenIdx]}. ${escapeHtml(a.choices[a.chosenIdx])}</div>`;
+  }
+  html += `<div class="review-exp">${a.exp}</div>`;
+  div.innerHTML = html;
+  return div;
+}
+
+function restartQuiz() {
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Kitchen Safety and Tools</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Practical Arts</span><span class="tag">Grade 4</span><span class="tag">Lesson 1.1</span>
+    <h1>Quiz: Kitchen Safety and Tools</h1>
+    <p>Answer questions about <b>kitchen safety</b>, <b>safe and dangerous practices</b>, <b>hazards and precautions</b>, <b>sanitation</b>, and common <b>kitchen tools and equipment</b>.</p>
+    <ul class="info">
+      <li>There are <b>15 questions</b>: multiple choice (A–D) and true or false.</li>
+      <li>Only one question is shown at a time.</li>
+      <li>Choose your answer, then press <b>Submit</b>.</li>
+      <li>You will see right away if your answer is correct, with an explanation.</li>
+      <li>At the end, you will see your score and the questions you got wrong.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Start ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "type": "mc",
+  "q": "What is kitchen safety all about?",
+  "choices": [
+   "Making sure the kitchen is free from hazards that could result in injury",
+   "Cooking food as fast as possible",
+   "Buying the newest kitchen tools",
+   "Decorating the kitchen so it looks nice"
+  ],
+  "a": 0,
+  "ex": "Kitchen safety is all about ensuring that the kitchen is free from hazards that could result in injury."
+ },
+ {
+  "type": "mc",
+  "q": "Understanding the hazards in the kitchen can help you avoid causing an accident or subjecting your family to ___.",
+  "choices": [
+   "food poisoning",
+   "a loud noise",
+   "a power interruption",
+   "a heavy rain"
+  ],
+  "a": 0,
+  "ex": "Knowing the hazards in the kitchen helps you avoid accidents and also protects your family from food poisoning."
+ },
+ {
+  "type": "mc",
+  "q": "Which is the SAFE way to dress before cooking?",
+  "choices": [
+   "Tie long hair, avoid loose clothing, and avoid wearing a lot of jewelry",
+   "Leave long hair down and wear long, loose sleeves",
+   "Wear many bracelets and rings",
+   "Wear a long scarf hanging down"
+  ],
+  "a": 0,
+  "ex": "Wear safe clothing: long hair should be tied, avoid wearing a lot of jewelry when preparing food, and avoid loose clothing. Loose or dangling things can catch fire or get caught on pots and tools."
+ },
+ {
+  "type": "tf",
+  "q": "True or False: Using knives that are not very sharp is a safe practice because you will not cut yourself.",
+  "a": false,
+  "ex": "False. This is an unsafe practice. A dull knife needs more force to cut and can slip easily. Use a sharp knife with care and always cut on a cutting board."
+ },
+ {
+  "type": "mc",
+  "q": "Brenda’s knife slipped out of her fingers. What is the SAFE thing to do?",
+  "choices": [
+   "Step back and let the knife fall, then pick it up carefully by the handle",
+   "Try her best to catch it",
+   "Hold the blade with her bare hand",
+   "Kick it away with her foot"
+  ],
+  "a": 0,
+  "ex": "Trying to catch a falling knife is unsafe/dangerous and can cause a bad cut. Let it fall and move your hands and feet out of the way."
+ },
+ {
+  "type": "mc",
+  "q": "Jacob cannot find the can opener. What is the SAFE thing for him to do?",
+  "choices": [
+   "Find the can opener, or ask an adult for help",
+   "Open the can with a sharp knife",
+   "Hit the can with a hammer",
+   "Bite the lid of the can"
+  ],
+  "a": 0,
+  "ex": "Using a sharp knife to open a can is unsafe/dangerous because the knife can slip and cut you. Use the proper tool, which is a can opener."
+ },
+ {
+  "type": "mc",
+  "q": "Glass breaks on the kitchen floor. What is the SAFER way to clean it up?",
+  "choices": [
+   "Use a broom and dustpan, and ask an adult for help with tiny pieces",
+   "Pick up the bits with a paper towel",
+   "Pick up the pieces with bare hands",
+   "Leave it there until tomorrow"
+  ],
+  "a": 0,
+  "ex": "Using a paper towel to pick up broken glass is unsafe/dangerous because sharp bits can cut through it and hurt your fingers. Use a broom and dustpan instead."
+ },
+ {
+  "type": "mc",
+  "q": "When a pot is not in use on the range (stove), where should its handle point?",
+  "choices": [
+   "Toward the back or the middle of the range",
+   "Toward the front, sticking out",
+   "Over another burner that is turned on",
+   "Out toward the edge of the counter"
+  ],
+  "a": 0,
+  "ex": "Turn pot handles toward the back or middle of the range so no one bumps into them and spills hot food."
+ },
+ {
+  "type": "tf",
+  "q": "True or False: It is okay to remove the fire extinguisher from the kitchen just because you do not like how it looks.",
+  "a": false,
+  "ex": "False. This is unsafe/dangerous. A fire extinguisher must stay in the kitchen so it can be used quickly in case of a fire."
+ },
+ {
+  "type": "mc",
+  "q": "Which is TRUE about oven mitts and potholders?",
+  "choices": [
+   "They are used to lift hot pots and pans, and you should NEVER use them when they are wet",
+   "They can be used even when they are soaking wet",
+   "They are used for cutting vegetables",
+   "They are used for measuring flour"
+  ],
+  "a": 0,
+  "ex": "Oven mitts and potholders are used to lift and hold hot pots, pans, oven racks, and casseroles. Never use them when they are wet."
+ },
+ {
+  "type": "mc",
+  "q": "Which is a good way to practice sanitation in the kitchen?",
+  "choices": [
+   "Wash your hands with soap and water before handling any food",
+   "Cough or sneeze toward the food",
+   "Wipe your hands on your clothes only",
+   "Touch food right after playing outside"
+  ],
+  "a": 0,
+  "ex": "Practice sanitation: wash your hands with soap and water before handling any food, and turn away from food when coughing or sneezing."
+ },
+ {
+  "type": "tf",
+  "q": "True or False: It is safe to put cooked food on a cutting board that has had raw meat on it, if you do not wash the board.",
+  "a": false,
+  "ex": "False. Do not put cooked food on an unwashed plate or a cutting board that has had raw meat on it. Germs from the raw meat can make you sick."
+ },
+ {
+  "type": "mc",
+  "q": "Wooden spoons are used to mix dough and flour mixtures. What are they NOT good for?",
+  "choices": [
+   "Cooking on the stovetop",
+   "Mixing dough",
+   "Mixing flour mixtures",
+   "Coming in many shapes and sizes"
+  ],
+  "a": 0,
+  "ex": "Wooden spoons come in many shapes and sizes and are used to mix dough and flour mixtures. They are not good for cooking on the stovetop."
+ },
+ {
+  "type": "mc",
+  "q": "Which kitchen tool is used to drain foods that have just been washed or rinsed, like spaghetti or noodles?",
+  "choices": [
+   "Colander",
+   "Ladle",
+   "Peeler",
+   "Grater"
+  ],
+  "a": 0,
+  "ex": "A colander is used to drain foods that have just been washed or rinsed, and to separate foods from their cooking water such as spaghetti or noodles."
+ },
+ {
+  "type": "mc",
+  "q": "Which tool is used to blend, mix, stir, and beat ingredients such as eggs, batters, and cream?",
+  "choices": [
+   "Wire whisk",
+   "Tongs",
+   "Cutting board",
+   "Liquid measuring cup"
+  ],
+  "a": 0,
+  "ex": "Wire whisks and whips are used to blend, mix, stir, and beat ingredients such as eggs, batters, and cream."
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer';
+  $('qtext').textContent=current.q;
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Type the number here';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b>${current.ex}</div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Review the lesson and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div><div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

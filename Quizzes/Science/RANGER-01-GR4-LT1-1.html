@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranger Activity – LT1.1: Changes in Materials</title>
+<style>
+  :root {
+    --blue: #2563eb;
+    --blue-dark: #1e40af;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --green-border: #22c55e;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --red-border: #ef4444;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Verdana, Arial, sans-serif;
+    background: linear-gradient(180deg, #e0f2fe 0%, #f1f5f9 300px);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(30, 64, 175, 0.12);
+    padding: 28px 24px;
+    margin-top: 12px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    color: var(--blue-dark);
+    margin: 0 0 4px 0;
+    text-align: center;
+  }
+  h2.subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    text-align: center;
+    margin: 0 0 20px 0;
+    font-weight: 500;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .badge {
+    background: #dbeafe;
+    color: var(--blue-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .instructions {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    line-height: 1.6;
+  }
+  .instructions ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+  }
+  .instructions li { margin-bottom: 6px; }
+  .btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover { background: var(--blue-dark); }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    background: #e2e8f0;
+    color: var(--text);
+  }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .center { text-align: center; }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: var(--blue);
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+  }
+  .progress-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .topic-tag {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .choice:hover:not(.disabled) {
+    border-color: var(--blue);
+    background: #eff6ff;
+  }
+  .choice.selected {
+    border-color: var(--blue);
+    background: #dbeafe;
+  }
+  .choice.correct {
+    border-color: var(--green-border);
+    background: var(--green-bg);
+    color: var(--green);
+    font-weight: 600;
+  }
+  .choice.incorrect {
+    border-color: var(--red-border);
+    background: var(--red-bg);
+    color: var(--red);
+    font-weight: 600;
+  }
+  .choice.disabled { cursor: default; }
+  .choice-letter {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    background: #fff;
+    border-radius: 50%;
+    font-weight: 700;
+    margin-right: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.85rem;
+  }
+  .feedback-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    animation: slideIn 0.25s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-box.correct-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+  }
+  .feedback-box.incorrect-box {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+  .feedback-title {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+  .feedback-title.correct-text { color: var(--green); }
+  .feedback-title.incorrect-text { color: var(--red); }
+  .feedback-exp {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #334155;
+  }
+  .nav-row {
+    margin-top: 18px;
+  }
+  .score-hero {
+    text-align: center;
+    padding: 20px 0 8px 0;
+  }
+  .score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 16px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 10px solid var(--blue);
+    background: #eff6ff;
+  }
+  .score-circle .num {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--blue-dark);
+    line-height: 1;
+  }
+  .score-circle .den {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .score-msg {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .score-sub {
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .review-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .review-item.wrong {
+    border-color: var(--red-border);
+    background: #fff5f5;
+  }
+  .review-item.right {
+    border-color: var(--green-border);
+    background: #f5fff7;
+  }
+  .review-q {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .review-line {
+    font-size: 0.92rem;
+    margin: 3px 0;
+  }
+  .review-line.wrong-answer { color: var(--red); }
+  .review-line.right-answer { color: var(--green); }
+  .review-exp {
+    margin-top: 6px;
+    font-size: 0.88rem;
+    color: #475569;
+    border-top: 1px dashed #cbd5e1;
+    padding-top: 6px;
+  }
+  .section-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 24px 0 12px 0;
+  }
+  .hidden { display: none !important; }
+  .q-img { display:block; width:100%; max-width:640px; height:auto; margin:0 auto 14px; border:1px solid #e2e8f0; border-radius:10px; }
+  .review-img { display:block; width:100%; max-width:220px; height:auto; margin:6px 0; border:1px solid #e2e8f0; border-radius:6px; }
+  footer.tag {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.75rem;
+    margin-top: 14px;
+  }
+  @media (max-width: 480px) {
+    .card { padding: 20px 16px; border-radius: 14px; }
+    h1 { font-size: 1.25rem; }
+    .score-circle { width: 120px; height: 120px; }
+    .score-circle .num { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ START SCREEN ============ -->
+  <div id="start-screen" class="card">
+    <h1>LT1.1</h1>
+    <h2 class="subtitle">Ranger Activity — Changes in Materials</h2>
+    <div class="badge-row">
+      <span class="badge">Subject: Science</span>
+      <span class="badge">Grade 4</span>
+      <span class="badge">20 Questions</span>
+    </div>
+    <div class="instructions">
+      <strong>Instructions:</strong>
+      <ul>
+        <li>This quiz has <strong>20 questions</strong> from the Ranger360 activity <strong>LT1.1</strong> (Long Test 1.1). The order of the questions and choices changes every attempt.</li>
+        <li>One question is shown at a time. Choose your answer, then press <strong>Submit</strong>.</li>
+        <li>You will see right away if your answer is correct or incorrect, with the correct answer and a short explanation.</li>
+        <li>After the last question, you will see your <strong>score</strong> and a summary of your answers, including the ones you missed.</li>
+        <li>Read each question carefully and choose the best answer.</li>
+      </ul>
+    </div>
+    <button class="btn" onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div id="quiz-screen" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">Question 1 / 20</div>
+    </div>
+    <div id="topic-tag-container"></div>
+    <div class="question-text" id="question-text"></div>
+    <div id="choices-container"></div>
+    <div id="feedback-container"></div>
+    <div class="nav-row">
+      <button class="btn" id="submit-btn" onclick="submitAnswer()" disabled>Submit</button>
+      <button class="btn hidden" id="next-btn" onclick="nextQuestion()" style="margin-top:10px;">Next Question</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <div id="result-screen" class="card hidden">
+    <div class="score-hero">
+      <div class="score-circle">
+        <div class="num" id="score-num">0/20</div>
+        <div class="den">CORRECT</div>
+      </div>
+      <div class="score-msg" id="score-msg"></div>
+      <div class="score-sub" id="score-sub"></div>
+    </div>
+    <button class="btn btn-secondary" onclick="restartQuiz()">Try Again</button>
+    <div class="section-title">Answer Summary</div>
+    <div id="review-container"></div>
+  </div>
+
+  <footer class="tag">Ranger Activities · LT1.1 · Science 4</footer>
+</div>
+
+<script>
+const IMAGES = {};
+const QUESTION_BANK = [{"q": "Which of the following BEST explains why fireworks are considered a chemical change?", "choices": ["Fireworks can be broken down into smaller pieces when they are used.", "Fireworks produce new substances along with light, heat, and gases when they explode.", "Fireworks change shape when they explode.", "Fireworks become hot when they get exposed to air."], "correct": 1, "exp": "Fireworks are a chemical change because new substances are formed, giving off light, heat, sound and gases."}, {"q": "Chemical X bursts into flames and produces light and heat when it touches a lit matchstick. Which property of materials is observed?", "choices": ["Reactivity", "Deterioration", "Flammability", "Rusting"], "correct": 2, "exp": "Flammability is how easily a material catches fire and burns."}, {"q": "Loaves of bread left out for many days grow mold. How would you classify this chemical change?", "choices": ["Rusting", "Acidity", "Decaying", "Tarnishing"], "correct": 2, "exp": "Mold growing on old bread is decaying (rotting), a chemical change caused by tiny living things."}, {"q": "Which invention would extend the shelf life of food like bread and delay it from decaying?", "choices": ["Bamboo incubator", "Meat-grinding machine", "Gas stove like Superkalan", "Refrigerator"], "correct": 3, "exp": "A refrigerator keeps food cold, which slows the growth of mold and bacteria, so food lasts longer."}, {"q": "As young Lasallian leaders, which BEST helps reduce air pollution caused by vehicles?", "choices": ["Use public transportation more often.", "Buy motorcycles instead of cars.", "Buy more electric-powered vehicles.", "Use different cars every day."], "correct": 0, "exp": "Public transportation carries many people in one vehicle, so fewer vehicles are on the road and less smoke is released."}, {"q": "What happens when you burn paper?", "choices": ["It changes colour but stays the same.", "It turns into plastic.", "It will generate sparks of light.", "It will turn into ash and smoke."], "correct": 3, "exp": "Burning paper is a chemical change: the paper turns into ash and smoke, which are new substances."}, {"q": "Why does silverware like spoons and forks turn gray and dull over time?", "choices": ["It undergoes rusting due to oxidation.", "It undergoes photosynthesis when exposed to sunlight.", "It undergoes tarnishing, making it less shiny over time.", "Air pollution causes silverware to be dirty."], "correct": 2, "exp": "Silver reacts with substances in the air and becomes dull and gray. This is called tarnishing. (Rusting happens to iron.)"}, {"q": "When can spoiled food be considered a USEFUL chemical change?", "choices": ["When it can be used as a food alternative for your pets", "When it is used to grow new substances on the food", "When it is used as compost or fertilizers for the soil", "When it causes bacteria to grow a new ecosystem"], "correct": 2, "exp": "Spoiled food can be turned into compost, which adds nutrients to the soil — a useful chemical change."}, {"q": "When you see a pizza that has mold, should you still eat it?", "choices": ["No, because it is unsafe to eat.", "Yes, because what matters more is that your hunger gets satisfied.", "Yes, because it is still fresh.", "No, because it should be given to your pet instead."], "correct": 0, "exp": "Mold can make you sick, so moldy food is unsafe to eat."}, {"q": "What USEFUL chemical change happens when yogurt, wine, or kimchi is made without oxygen?", "choices": ["Photosynthesis", "Distillation", "Combustion", "Fermentation"], "correct": 3, "exp": "Fermentation is a useful chemical change where tiny living things change food without oxygen, as in yogurt, wine and kimchi."}, {"q": "Which of the following is a PHYSICAL CHANGE?", "choices": ["Digestion of food in the body", "Burning a piece of wood", "Evaporation of water into steam", "Formation of gas bubbles when mixing vinegar and baking soda"], "correct": 2, "exp": "Evaporation only changes water from liquid to gas — it is still water, so it is a physical change. Digestion, burning, and the vinegar–baking soda bubbles all form new substances."}, {"q": "Which material is BEST because it can be reused several times and recycled?", "choices": ["Glass containers", "Radioactive nuclear waste", "Styrofoam", "Plastic utensils"], "correct": 0, "exp": "Glass containers can be washed and reused many times, and glass can also be recycled."}, {"q": "Why is opening a soda can a PHYSICAL CHANGE even though it fizzes and pops?", "choices": ["Any change that produces bubbles and a sound is always a chemical change.", "The popping sound shows that a new gas was created when the can was opened.", "Opening the can only releases carbon dioxide gas that was already dissolved in the soda and no new substance is formed.", "The soda changes into a completely different substance after the can is opened."], "correct": 2, "exp": "The carbon dioxide gas was already dissolved in the soda. Opening the can only lets it escape, so no new substance is formed."}, {"q": "Why should young children be careful when handling glass objects?", "choices": ["Glass is dangerous because it always shatters when someone touches it.", "Glass is usually more expensive than other materials so it shouldn't be touched.", "Glass can change into a different material when it falls on the floor.", "Glass can easily break into sharp pieces that may cause cuts or injuries if touched."], "correct": 3, "exp": "Glass can break into sharp pieces that can cut you, so handle it carefully."}, {"q": "Which is the most USEFUL demonstration of a physical change?", "choices": ["Tearing old newspaper strips to feed them to your dog", "Cutting vegetables into smaller pieces to prepare a meal", "Breaking a stick into smaller pieces to litter them on the floor", "Bending a paper clip for fun"], "correct": 1, "exp": "Cutting vegetables changes only their size and shape (a physical change), and it is useful for cooking."}, {"q": "Is mixing hot water and Milo an example of physical change?", "choices": ["Yes, because black ashes are seen after mixing the two (2) substances together.", "No, because carbon dioxide bubbles are produced when the two (2) substances mix together.", "Yes, because Milo just dissolves with the hot water, and their properties stay the same.", "No, because there is a new substance formed, indicating that it is a chemical change."], "correct": 2, "exp": "Milo just dissolves in hot water. No new substance is formed, so it is a physical change."}, {"q": "What is the result of harmful chemicals in landfills, bodies of water, and air?", "choices": ["Pollution", "Eutrophication", "Rust", "Fertilization"], "correct": 0, "exp": "Harmful chemicals in land, water and air cause pollution."}, {"q": "Which of the 5 Rs is applied when we bring our own metal straw instead of using plastic straws?", "choices": ["Repair", "Recycle", "Recover", "Refuse"], "correct": 3, "exp": "Refuse means saying no to things we don't need, like plastic straws."}, {"q": "Which of the 5 Rs is shown when we fix holes in our clothes by sewing instead of buying new ones?", "choices": ["Reduce", "Reuse", "Repair", "Recycle"], "correct": 2, "exp": "Repair means fixing things so we can keep using them instead of buying new ones."}, {"q": "What is the MOST important environmental lesson from Scaffolding Activity #1?", "choices": ["It helps protect endangered animals.", "It encourages everyone to become scientists.", "It promotes creativity by reusing and recycling waste materials.", "It teaches people to throw away old materials immediately."], "correct": 2, "exp": "Turning waste into new, creative things (reusing and recycling) reduces trash and helps the environment."}];
+
+const QUIZ_LENGTH = QUESTION_BANK.length;
+const SHOW_TOPIC_TAGS = false;
+let quizQuestions = [];
+let currentIndex = 0;
+let userAnswers = [];
+let answeredCurrent = false;
+let selectedChoice = null;
+
+function shuffle(array) {
+  const a = array.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuizSet() {
+  const pool = shuffle(QUESTION_BANK);
+  const picked = pool.slice(0, QUIZ_LENGTH);
+  return picked.map(item => {
+    const idx = item.choices.map((_, i) => i);
+    const letterOrder = item.fixed ? idx : shuffle(idx);
+    const newChoices = letterOrder.map(i => item.choices[i]);
+    const newCorrect = letterOrder.indexOf(item.correct);
+    return {
+      q: item.q,
+      choices: newChoices,
+      correct: newCorrect,
+      exp: item.exp,
+      topic: item.topic || null,
+      img: item.img || null
+    };
+  });
+}
+
+function startQuiz() {
+  quizQuestions = buildQuizSet();
+  currentIndex = 0;
+  userAnswers = [];
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  renderQuestion();
+}
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function renderQuestion() {
+  answeredCurrent = false;
+  selectedChoice = null;
+  const item = quizQuestions[currentIndex];
+
+  document.getElementById('progress-label').textContent = `Question ${currentIndex + 1} / ${QUIZ_LENGTH}`;
+  document.getElementById('progress-fill').style.width = ((currentIndex) / QUIZ_LENGTH * 100) + '%';
+
+  const topicContainer = document.getElementById('topic-tag-container');
+  if (SHOW_TOPIC_TAGS && item.topic) {
+    topicContainer.innerHTML = `<span class="topic-tag">${escapeHtml(item.topic)}</span>`;
+  } else {
+    topicContainer.innerHTML = '';
+  }
+
+  document.getElementById('question-text').innerHTML = (item.img ? `<img class="q-img" src="${IMAGES[item.img]}" alt="Question image">` : '') + item.q;
+
+  const container = document.getElementById('choices-container');
+  container.innerHTML = '';
+  item.choices.forEach((choice, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = `<span class="choice-letter">${LETTERS[idx]}</span>${escapeHtml(choice)}`;
+    btn.onclick = () => selectChoice(idx);
+    btn.id = 'choice-' + idx;
+    container.appendChild(btn);
+  });
+
+  document.getElementById('feedback-container').innerHTML = '';
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('submit-btn').classList.remove('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function selectChoice(idx) {
+  if (answeredCurrent) return;
+  selectedChoice = idx;
+  document.querySelectorAll('.choice').forEach((el, i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+  document.getElementById('submit-btn').disabled = false;
+}
+
+function submitAnswer() {
+  if (selectedChoice === null || answeredCurrent) return;
+  answeredCurrent = true;
+  const item = quizQuestions[currentIndex];
+  const isCorrect = selectedChoice === item.correct;
+
+  userAnswers.push({
+    question: item.q,
+    choices: item.choices,
+    chosenIdx: selectedChoice,
+    correctIdx: item.correct,
+    exp: item.exp,
+    topic: item.topic,
+    img: item.img,
+    isCorrect: isCorrect
+  });
+
+  document.querySelectorAll('.choice').forEach((el, i) => {
+    el.classList.add('disabled');
+    el.onclick = null;
+    if (i === item.correct) el.classList.add('correct');
+    else if (i === selectedChoice) el.classList.add('incorrect');
+  });
+
+  const fb = document.getElementById('feedback-container');
+  const box = document.createElement('div');
+  box.className = 'feedback-box ' + (isCorrect ? 'correct-box' : 'incorrect-box');
+  box.innerHTML = `
+    <div class="feedback-title ${isCorrect ? 'correct-text' : 'incorrect-text'}">
+      ${isCorrect ? '✅ Correct!' : '❌ Incorrect.'} ${!isCorrect ? 'The correct answer is ' + LETTERS[item.correct] + '. ' + escapeHtml(item.choices[item.correct]) + '.' : ''}
+    </div>
+    <div class="feedback-exp">${item.exp}</div>
+  `;
+  fb.appendChild(box);
+
+  document.getElementById('submit-btn').classList.add('hidden');
+  document.getElementById('next-btn').classList.remove('hidden');
+  document.getElementById('next-btn').textContent = (currentIndex === QUIZ_LENGTH - 1) ? 'See Results' : 'Next Question';
+
+  document.getElementById('progress-fill').style.width = ((currentIndex + 1) / QUIZ_LENGTH * 100) + '%';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= QUIZ_LENGTH) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  const correctCount = userAnswers.filter(a => a.isCorrect).length;
+  document.getElementById('score-num').textContent = `${correctCount}/${QUIZ_LENGTH}`;
+
+  const pct = Math.round((correctCount / QUIZ_LENGTH) * 100);
+  let msg;
+  if (pct >= 90) { msg = 'Excellent! You are well prepared!'; }
+  else if (pct >= 75) { msg = 'Great job! You are almost an expert.'; }
+  else if (pct >= 50) { msg = 'Good work! Keep studying.'; }
+  else { msg = 'Keep practicing — you can do it!'; }
+  const sub = `You scored ${pct}% on this quiz.`;
+  document.getElementById('score-msg').textContent = msg;
+  document.getElementById('score-sub').textContent = sub;
+
+  const reviewContainer = document.getElementById('review-container');
+  reviewContainer.innerHTML = '';
+
+  const mistakes = userAnswers.filter(a => !a.isCorrect);
+  if (mistakes.length > 0) {
+    const header = document.createElement('div');
+    header.className = 'section-title';
+    header.style.marginTop = '0';
+    header.textContent = `Questions You Missed (${mistakes.length})`;
+    reviewContainer.appendChild(header);
+    mistakes.forEach(a => reviewContainer.appendChild(buildReviewItem(a)));
+
+    const header2 = document.createElement('div');
+    header2.className = 'section-title';
+    header2.textContent = 'Questions You Got Right';
+    reviewContainer.appendChild(header2);
+  } else {
+    const header = document.createElement('div');
+    header.className = 'section-title';
+    header.style.marginTop = '0';
+    header.textContent = 'Perfect Score! Here Are All the Questions';
+    reviewContainer.appendChild(header);
+  }
+
+  userAnswers.filter(a => a.isCorrect).forEach(a => reviewContainer.appendChild(buildReviewItem(a)));
+}
+
+function buildReviewItem(a) {
+  const div = document.createElement('div');
+  div.className = 'review-item ' + (a.isCorrect ? 'right' : 'wrong');
+  let html = '';
+  if (SHOW_TOPIC_TAGS && a.topic) {
+    html += `<span class="topic-tag">${escapeHtml(a.topic)}</span>`;
+  }
+  html += `<div class="review-q">${a.question}</div>`;
+  if (a.img) html += `<img class="review-img" src="${IMAGES[a.img]}" alt="">`;
+  if (!a.isCorrect) {
+    html += `<div class="review-line wrong-answer">Your answer: ${LETTERS[a.chosenIdx]}. ${escapeHtml(a.choices[a.chosenIdx])}</div>`;
+    html += `<div class="review-line right-answer">Correct answer: ${LETTERS[a.correctIdx]}. ${escapeHtml(a.choices[a.correctIdx])}</div>`;
+  } else {
+    html += `<div class="review-line right-answer">✓ Your answer: ${LETTERS[a.chosenIdx]}. ${escapeHtml(a.choices[a.chosenIdx])}</div>`;
+  }
+  html += `<div class="review-exp">${a.exp}</div>`;
+  div.innerHTML = html;
+  return div;
+}
+
+function restartQuiz() {
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

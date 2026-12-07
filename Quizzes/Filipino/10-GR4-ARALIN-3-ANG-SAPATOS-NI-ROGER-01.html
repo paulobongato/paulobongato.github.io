@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagsusulit: Ang Sapatos ni Roger</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .psg{border:2px solid #374151;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#fafafa;font-size:1rem}
+  .sad{position:fixed;inset:0;background:rgba(15,23,42,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;cursor:pointer;animation:fadeIn .2s}
+  .sad .face{font-size:min(46vw,220px);line-height:1;animation:sob .35s ease-in-out infinite alternate;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
+  .sad .txt{color:#fff;font-size:2rem;font-weight:800;margin-top:12px;text-shadow:0 2px 8px #000;animation:sob .35s ease-in-out infinite alternate-reverse}
+  .sad .sub{color:#cbd5e1;font-size:.95rem;margin-top:10px}
+  .tear{position:fixed;font-size:2.2rem;animation:drop 1.1s linear infinite;pointer-events:none;z-index:100}
+  @keyframes sob{from{transform:translateY(0) rotate(-6deg) scale(1)}to{transform:translateY(10px) rotate(6deg) scale(1.06)}}
+  @keyframes drop{from{transform:translateY(0);opacity:1}to{transform:translateY(55vh);opacity:0}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Filipino</span><span class="tag">Grade 4</span><span class="tag">Aralin 3</span><span class="tag">Paglinang</span><span class="tag">Pag-unawa sa Binasa</span>
+    <h1>👟 Pagsusulit: Ang Sapatos ni Roger</h1>
+    <p>Sagutin ang mga tanong tungkol sa kuwentong <b>"Ang Sapatos ni Roger"</b> (Paglinang – <i>Kahel ang Sigasig</i>, pahina 242–243). Alamin natin kung naunawaan mo ang nangyari sa sapatos ni Roger at ang aral ng kuwento.</p>
+    <ul class="info">
+      <li>May <b>10 tanong</b>: pagpipilian (A–D).</li>
+      <li>Isang tanong lamang ang makikita sa bawat pahina.</li>
+      <li>Pumili ng sagot, pagkatapos ay pindutin ang <b>Isumite</b>.</li>
+      <li>Makikita agad kung tama o mali ang iyong sagot at ang paliwanag.</li>
+      <li>🔊 <b>Lakasan ang tunog!</b> Kapag mali ang sagot, may malungkot na mukha at malungkot na tunog. 😭</li>
+      <li>Sa dulo, makikita ang iyong iskor at ang mga tanong na nagkamali ka.</li>
+      <li>Iba-iba ang pagkakasunod ng mga tanong at sagot sa bawat pagsubok.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Simulan ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="psg" class="psg hide"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Isumite</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Susunod ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">Tapos na!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Subukan Muli ↻</button>
+    <button class="btn alt" onclick="goHome()">Bumalik sa Simula</button>
+  </div>
+
+</div>
+
+<div id="sad" class="sad hide" onclick="hideSad()">
+  <div class="face">😭</div>
+  <div class="txt">Ay, mali! Huhuhu…</div>
+  <div class="sub">(pindutin para magpatuloy)</div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {"type": "mc", "q": "Ano ang bagong gamit ni Roger sa kuwento?", "choices": ["Sapatos na goma", "Tsinelas na goma", "Bagong bag", "Bagong uniporme"], "a": 0, "ex": "Sabi sa kuwento: \"May bagong <b>sapatos na goma</b> si Roger. Maganda ang sapatos, at malambot din itong suotin.\""},
+  {"type": "mc", "q": "Sino ang nagbigay kay Roger ng bagong sapatos?", "choices": ["Ang kaniyang ninang", "Ang kaniyang nanay", "Ang kaniyang guro", "Ang kaniyang lolo"], "a": 0, "ex": "\"Bigay ito ng kaniyang <b>ninang</b> noong Pasko.\""},
+  {"type": "mc", "q": "Kailan natanggap ni Roger ang bagong sapatos?", "choices": ["Noong Pasko", "Noong kaarawan niya", "Noong Bagong Taon", "Noong unang araw ng klase"], "a": 0, "ex": "Ibinigay ng ninang ni Roger ang sapatos <b>noong Pasko</b>."},
+  {"type": "mc", "q": "Ano ang <b>hindi</b> ginawa ni Roger sa kaniyang sapatos pag-uwi niya ng bahay?", "choices": ["Hindi niya ito nilinis", "Hindi niya ito hinubad", "Hindi niya ito ipinakita sa ninang", "Hindi niya ito isinukat"], "a": 0, "ex": "\"Hindi niya ito <b>nilinis</b> pag-uwi ng bahay.\" Paulit-ulit itong ginawa ni Roger kaya nasira ang sapatos."},
+  {"type": "mc", "q": "Bakit <b>pinilit</b> ni Roger na isuot muli ang maruming sapatos sa paaralan?", "choices": ["Wala siyang ibang pagpipilian", "Ito ang paborito niyang sapatos", "Utos ito ng kaniyang guro", "Malinis pa raw ito"], "a": 0, "ex": "\"Pinilit niya itong isuot dahil <b>wala siyang ibang pagpipilian</b>.\""},
+  {"type": "mc", "q": "Ano ang ginawa ni Roger sa sapatos nang <b>agaw-pansin</b> na ang amoy nito?", "choices": ["Inihagis niya ito sa tabi ng lumang tsinelas", "Hinugasan niya ito ng sabon", "Ibinigay niya ito sa kaniyang kaibigan", "Itinago niya ito sa kahon"], "a": 0, "ex": "\"Agaw-pansin na ang amoy nito. <b>Inihagis niya ito sa tabi ng kaniyang lumang tsinelas</b>.\""},
+  {"type": "mc", "q": "Ano ang naamoy ng daga sa suwelas ng sapatos?", "choices": ["Kendi na matamis", "Keso", "Tinapay", "Bulaklak"], "a": 0, "ex": "Sabi ng daga: \"Ano kaya 'yong naaamoy kong matamis? Heto pala… may <b>kendi</b> sa suwelas.\""},
+  {"type": "mc", "q": "Ano ang nangyari sa sapatos dahil sa sobrang pagngatngat ng daga?", "choices": ["Nabutas ang sapatos", "Lumiit ang sapatos", "Naging malinis ang sapatos", "Nawala ang sapatos"], "a": 0, "ex": "\"Nginatngat ng daga ang kendi. <b>Nabutas</b> ang sapatos dahil sa sobrang pagngatngat.\""},
+  {"type": "mc", "q": "Bakit <b>umiiyak</b> ang sapatos sa wakas ng kuwento?", "choices": ["Hindi siya nililinis ni Roger at marami na siyang butas", "Gusto niyang makipaglaro sa daga", "Masikip siya sa paa ni Roger", "Napunta siya sa ibang bata"], "a": 0, "ex": "Sabi ng sapatos: \"Hindi na ako nililinis ni Roger… <b>Marami na rin akong butas.</b> Baka bukas magpabili na siya ng bagong sapatos.\""},
+  {"type": "mc", "q": "Ano ang <b>aral</b> na makukuha natin sa kuwentong \"Ang Sapatos ni Roger\"?", "choices": ["Dapat nating ingatan at linisin ang ating mga gamit", "Dapat bumili agad ng bagong gamit kapag may sira", "Dapat itago ang kendi sa loob ng sapatos", "Dapat hayaan ang daga sa loob ng bahay"], "a": 0, "ex": "Kung hindi natin <b>iingatan at lilinisin</b> ang ating mga gamit, madali itong masisira — tulad ng nangyari sa sapatos ni Roger."}
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+
+let actx=null, sadTimer=null, tearEls=[];
+function sadSound(){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const t0=actx.currentTime+0.02;
+    const comp=actx.createDynamicsCompressor();comp.connect(actx.destination);
+    const master=actx.createGain();master.gain.value=0.9;master.connect(comp);
+    // "Wah wah wah waaaah" sad trombone
+    const notes=[[311.1,0,.42],[293.7,.45,.42],[277.2,.9,.42],[261.6,1.35,1.5]];
+    notes.forEach(([f,st,d],k)=>{
+      const o=actx.createOscillator(),o2=actx.createOscillator(),lp=actx.createBiquadFilter(),g=actx.createGain();
+      o.type='sawtooth';o2.type='square';o2.detune.value=-8;
+      o.frequency.setValueAtTime(f,t0+st);o2.frequency.setValueAtTime(f/2,t0+st);
+      if(k===notes.length-1){ // wobbly vibrato, sliding down
+        const lfo=actx.createOscillator(),lg=actx.createGain();lfo.frequency.value=6;lg.gain.value=9;
+        lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);lfo.start(t0+st);lfo.stop(t0+st+d);
+        o.frequency.linearRampToValueAtTime(f*0.82,t0+st+d);o2.frequency.linearRampToValueAtTime(f*0.41,t0+st+d);
+      }
+      lp.type='lowpass';lp.Q.value=8;
+      lp.frequency.setValueAtTime(350,t0+st);lp.frequency.linearRampToValueAtTime(1800,t0+st+0.12);lp.frequency.linearRampToValueAtTime(600,t0+st+d);
+      g.gain.setValueAtTime(0.0001,t0+st);g.gain.exponentialRampToValueAtTime(0.7,t0+st+0.04);
+      g.gain.setValueAtTime(0.7,t0+st+d-0.12);g.gain.exponentialRampToValueAtTime(0.0001,t0+st+d);
+      o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(master);
+      o.start(t0+st);o2.start(t0+st);o.stop(t0+st+d+0.05);o2.stop(t0+st+d+0.05);
+    });
+  }catch(e){}
+}
+function showSad(){
+  $('sad').classList.remove('hide');
+  sadSound();
+  if(navigator.vibrate)navigator.vibrate([200,100,200,100,500]);
+  for(let i=0;i<8;i++){const t=document.createElement('div');t.className='tear';t.textContent='💧';t.style.left=(10+Math.random()*80)+'vw';t.style.top=(5+Math.random()*30)+'vh';t.style.animationDelay=(Math.random()*1)+'s';document.body.appendChild(t);tearEls.push(t);}
+  clearTimeout(sadTimer);sadTimer=setTimeout(hideSad,3200);
+}
+function hideSad(){clearTimeout(sadTimer);$('sad').classList.add('hide');tearEls.forEach(t=>t.remove());tearEls=[];}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'Tama',ok:q.a===true},{t:'Mali',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Tanong ${idx+1} ng ${order.length}`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Pumili ng tamang sagot':current.type==='tf'?'Tama o Mali':'Isulat ang sagot';
+  $('qtext').innerHTML=current.q;
+  $('psg').innerHTML=current.p||'';$('psg').classList.toggle('hide',!current.p);
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Isulat ang numero dito';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({q:current.q+(current.p?'<div class="psg">'+current.p+'</div>':''),you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Tama! Magaling!':'✘ Mali. Ang tamang sagot ay: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'Tingnan ang Resulta ▶':'Susunod ▶';
+  $('nextBtn').focus();
+  if(!ok)showSad();
+}
+
+function nextQ(){hideSad();idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perpekto! Napakagaling mo!':pct>=80?`${pct}% — Mahusay! Ipagpatuloy mo!`:pct>=60?`${pct}% — Magaling! Balikan ang mga nagkamali.`:`${pct}% — Kaya mo 'yan! Basahin muli ang aralin at subukan ulit.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">Wala kang mali. 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Mga tanong na nagkamali ka</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div><div class="you">Iyong sagot: ${w.you}</div><div class="ans">Tamang sagot: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

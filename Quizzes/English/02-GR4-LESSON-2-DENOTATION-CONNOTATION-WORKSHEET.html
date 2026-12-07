@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denotation &amp; Connotation Practice - Grade 4 English</title>
+<style>
+  :root{
+    --bg1:#fff4e6; --bg2:#eefbfb; --card:#fff; --ink:#1e293b; --muted:#64748b;
+    --accent:#6d28d9; --accent2:#db2777; --line:#e2e8f0;
+    --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);
+    background:linear-gradient(135deg,var(--bg1),#fef0f7 50%,var(--bg2));min-height:100vh;padding:16px;}
+  .wrap{max-width:720px;margin:0 auto}
+  header{background:rgba(255,255,255,.85);border-radius:18px;padding:14px 18px;margin-bottom:16px;
+    box-shadow:0 8px 24px -8px rgba(109,40,217,.18);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#ede9fe;color:var(--accent);margin-right:4px}
+  h1{font-size:20px;margin:4px 0 0}
+  .card{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 10px 30px -8px rgba(109,40,217,.15);border:1px solid #f1f5f9}
+  .center{text-align:center}
+  .big{font-size:26px;margin:6px 0 10px}
+  .muted{color:var(--muted)}
+  ul.instr{text-align:left;line-height:1.6;background:#faf5ff;border-radius:14px;padding:14px 14px 14px 34px;margin:16px 0}
+  .defs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;margin:14px 0}
+  .def{border-radius:14px;padding:12px;font-size:15px;line-height:1.45}
+  .def b{display:block;font-size:16px;margin-bottom:2px}
+  .def.d{background:#e0f2fe}.def.c{background:#fce7f3}
+  button{font:inherit;cursor:pointer;border:none}
+  .btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-size:18px;
+    padding:14px 28px;border-radius:14px;box-shadow:0 8px 18px -6px rgba(219,39,119,.5)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+  .btn.sec{background:#f1f5f9;color:var(--ink);box-shadow:none}
+  .progress{height:10px;background:#ede9fe;border-radius:99px;overflow:hidden;margin:6px 0 18px}
+  .bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .3s}
+  .top{display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:var(--muted)}
+  .part{font-size:13px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.05em}
+  .q{font-size:21px;line-height:1.5;margin:8px 0 6px}
+  .q em{font-style:italic;background:#fef3c7;padding:0 4px;border-radius:4px;font-weight:700}
+  .q u{font-weight:800;background:#fef3c7;padding:0 3px;border-radius:4px}
+  .ask{font-size:16px;color:var(--muted);margin-bottom:14px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid var(--line);
+    border-radius:14px;padding:14px;font-size:18px;transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--accent2);background:#fff5fa}
+  .opt .let{flex:0 0 34px;height:34px;border-radius:10px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .opt.sel{border-color:var(--accent);background:#f5f3ff}.opt.sel .let{background:var(--accent);color:#fff}
+  .opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .let{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .let{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:16px;border-radius:14px;padding:14px;font-size:16px;line-height:1.5;display:none}
+  .fb.ok{display:block;background:var(--okbg);border-left:6px solid var(--ok)}
+  .fb.bad{display:block;background:var(--badbg);border-left:6px solid var(--bad)}
+  .fb strong{font-size:18px}
+  .actions{margin-top:18px;display:flex;justify-content:flex-end;gap:10px}
+  .score{font-size:48px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rev{text-align:left;border:1px solid var(--line);border-left:6px solid var(--bad);border-radius:12px;padding:12px;margin:10px 0;font-size:15px;line-height:1.5}
+  .rev .yours{color:var(--bad);font-weight:700}.rev .ans{color:var(--ok);font-weight:700}
+  .hidden{display:none}
+  @media (max-width:520px){.defs{grid-template-columns:1fr}.q{font-size:19px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">D/C</div>
+    <div>
+      <span class="tag">Grade 4</span><span class="tag">English · 2nd Quarter</span><span class="tag">15 Items</span>
+      <h1>Denotation &amp; Connotation Practice</h1>
+    </div>
+  </header>
+
+  <!-- START -->
+  <div id="start" class="card center">
+    <div style="font-size:44px">📖</div>
+    <div class="big"><b>Vocabulary Development</b></div>
+    <p class="muted">Skill: Identifying the denotative meaning and connotative meaning of words</p>
+    <div class="defs">
+      <div class="def d"><b>Denotative (D)</b>The exact, dictionary meaning of a word.<br><i>Example: A <b style="display:inline">snake</b> is a long reptile with no legs.</i></div>
+      <div class="def c"><b>Connotative (C)</b>The feeling or idea a word gives beyond its dictionary meaning.<br><i>Example: He is a <b style="display:inline">snake</b> (he cannot be trusted).</i></div>
+    </div>
+    <ul class="instr">
+      <li><b>Part A:</b> Decide if the sentence uses a <b>denotative</b> or <b>connotative</b> meaning. Look at the highlighted word.</li>
+      <li><b>Part B:</b> Decide if the <u>underlined</u> word has a denotative or connotative meaning.</li>
+      <li>The last item asks for the meaning of a word in the sentence.</li>
+      <li>Pick an answer, then press <b>Submit</b> to check it. Questions are shuffled every attempt.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">▶ Start Quiz</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hidden">
+    <div class="top"><span id="qnum"></span><span id="qscore"></span></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="part" id="part"></div>
+    <div class="q" id="qtext"></div>
+    <div class="ask" id="ask"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div class="actions">
+      <button class="btn" id="submitBtn" onclick="submitAnswer()" disabled>Submit</button>
+      <button class="btn hidden" id="nextBtn" onclick="nextQ()">Next ▶</button>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card center hidden">
+    <div style="font-size:44px" id="emoji">⭐</div>
+    <div class="muted">Your score</div>
+    <div class="score" id="final"></div>
+    <p id="msg" style="font-size:18px;font-weight:700"></p>
+    <div id="review"></div>
+    <div class="actions" style="justify-content:center">
+      <button class="btn" onclick="startQuiz()">🔀 Try Again</button>
+      <button class="btn sec" onclick="goHome()">Home</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const D = "Denotative", C = "Connotative";
+const QUESTIONS = [
+  // Part A
+  {part:"A", n:1, text:"Rafael is a Lasallian <em>gentleman</em>.", ans:D,
+   exp:"<b>Gentleman</b> is used in its dictionary meaning: a polite, well-mannered man. Nothing is being compared."},
+  {part:"A", n:2, text:"His heart is as pure as an <em>angel</em>.", ans:C,
+   exp:"He is not really an angel. <b>Angel</b> gives the idea of someone very good, kind, and pure."},
+  {part:"A", n:3, text:"She recognized the lovely <em>aroma</em> of her mother's cooking.", ans:D,
+   exp:"<b>Aroma</b> means a pleasant smell. The sentence uses its exact, dictionary meaning."},
+  {part:"A", n:4, text:"We call him as the <em>fountain</em> of knowledge.", ans:C,
+   exp:"He is not a real fountain. <b>Fountain of knowledge</b> means he knows a lot and shares it with others."},
+  {part:"A", n:5, text:"The <em>sky</em> is a space of hope.", ans:C,
+   exp:"The dictionary meaning of sky is the space above the earth. Here the <b>sky</b> stands for hope and dreams."},
+  {part:"A", n:6, text:"That woman is a <em>dove</em> at heart.", ans:C,
+   exp:"She is not a bird. A <b>dove</b> is a symbol of peace, so she is peaceful and gentle."},
+  {part:"A", n:7, text:"Ben is <em>adventurous</em>.", ans:D,
+   exp:"<b>Adventurous</b> means willing to try new or exciting things. It is used in its exact meaning."},
+  {part:"A", n:8, text:"Emily moved around the shore and stopped to take <em>rest</em>.", ans:D,
+   exp:"<b>Rest</b> means to stop and relax. It is used in its dictionary meaning."},
+  {part:"A", n:9, text:"There is no place like <em>home</em>.", ans:C,
+   exp:"<b>Home</b> here is more than a house. It gives feelings of love, comfort, safety, and family."},
+  {part:"A", n:10, text:"My <em>mom and dad</em> worked hard to put me through college.", ans:D,
+   exp:"<b>Mom and dad</b> simply means the speaker's mother and father — the exact meaning."},
+  // Part B
+  {part:"B", n:11, text:"Tommy is the <u>boom box</u> in the class. When he speaks, everyone can hear what he says.", ans:C,
+   exp:"Tommy is not a real speaker. <b>Boom box</b> means he has a very loud voice."},
+  {part:"B", n:12, text:"<u>Firecrackers</u> light up the sky. It was such a marvelous sight.", ans:D,
+   exp:"These are real <b>firecrackers</b> lighting up the sky, so the word has its exact meaning."},
+  {part:"B", n:13, text:"I will work hard to achieve all my <u>dreams</u> in life.", ans:C,
+   exp:"These are not dreams you have while sleeping. <b>Dreams</b> here means goals and hopes for the future."},
+  {part:"B", n:14, text:"The <u>wall</u> in the living room stands proud with the different awards, medals and trophies that all of us have achieved in school.", ans:D,
+   exp:"This is a real <b>wall</b> in the house where the awards are displayed — the exact meaning."},
+  // Item 15
+  {part:"B", n:15, text:"Learn to forgive your enemy so that there will be no <u>wall</u> between you and him.",
+   ask:"What is the meaning of <b>wall</b> in this sentence?",
+   choices:[
+     "Bad feelings or anger that keep two people apart",
+     "A structure made of bricks or concrete",
+     "A fence built between two houses",
+     "A place where you hang pictures and awards"
+   ], ans:"Bad feelings or anger that keep two people apart",
+   exp:"This <b>wall</b> is not a real wall. It means the hurt feelings or grudge that separate you from the other person. Forgiving takes that 'wall' away. (This is a <b>connotative</b> meaning.)"}
+];
+
+let order=[], idx=0, score=0, chosen=null, mistakes=[];
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+function startQuiz(){
+  order=shuffle(QUESTIONS); idx=0; score=0; mistakes=[];
+  $("start").classList.add("hidden"); $("end").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  showQ(); window.scrollTo(0,0);
+}
+function goHome(){ $("end").classList.add("hidden"); $("start").classList.remove("hidden"); }
+
+function showQ(){
+  const q=order[idx]; chosen=null;
+  $("qnum").textContent=`Question ${idx+1} of ${order.length}`;
+  $("qscore").textContent=`Score: ${score}`;
+  $("bar").style.width=(idx/order.length*100)+"%";
+  $("part").textContent = q.n===15 ? "Word Meaning" : (q.part==="A" ? "Part A · Sentence Meaning" : "Part B · Underlined Word");
+  $("qtext").innerHTML=q.text;
+  $("ask").innerHTML = q.ask || (q.part==="A"
+      ? "Does this sentence use <b>denotative</b> or <b>connotative</b> meaning?"
+      : "Does the underlined word have a <b>denotative</b> or <b>connotative</b> meaning?");
+  const choices = shuffle(q.choices || [D, C]);
+  const box=$("opts"); box.innerHTML="";
+  choices.forEach((c,i)=>{
+    const b=document.createElement("button"); b.className="opt"; b.dataset.val=c;
+    b.innerHTML=`<span class="let">${"ABCD"[i]}</span><span>${c}</span>`;
+    b.onclick=()=>{ document.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel")); b.classList.add("sel"); chosen=c; $("submitBtn").disabled=false; };
+    box.appendChild(b);
+  });
+  $("fb").className="fb"; $("fb").innerHTML="";
+  $("submitBtn").disabled=true; $("submitBtn").classList.remove("hidden"); $("nextBtn").classList.add("hidden");
+}
+
+function submitAnswer(){
+  if(chosen===null) return;
+  const q=order[idx], ok = chosen===q.ans;
+  document.querySelectorAll(".opt").forEach(o=>{
+    o.disabled=true; o.classList.remove("sel");
+    if(o.dataset.val===q.ans) o.classList.add("right");
+    else if(o.dataset.val===chosen) o.classList.add("wrong");
+  });
+  if(ok) score++; else mistakes.push({q, yours:chosen});
+  $("fb").className="fb "+(ok?"ok":"bad");
+  $("fb").innerHTML=(ok?"<strong>✅ Correct!</strong><br>":`<strong>❌ Not quite.</strong> The correct answer is <b>${q.ans}</b>.<br>`)+q.exp;
+  $("qscore").textContent=`Score: ${score}`;
+  $("submitBtn").classList.add("hidden"); $("nextBtn").classList.remove("hidden");
+  $("nextBtn").textContent = idx===order.length-1 ? "See Results ▶" : "Next ▶";
+}
+
+function nextQ(){ idx++; if(idx<order.length){ showQ(); window.scrollTo(0,0);} else finish(); }
+
+function finish(){
+  $("quiz").classList.add("hidden"); $("end").classList.remove("hidden");
+  const t=order.length, pct=score/t;
+  $("final").textContent=`${score} / ${t}`;
+  $("emoji").textContent = pct===1?"🏆":pct>=.8?"🌟":pct>=.6?"👍":"💪";
+  $("msg").textContent = pct===1?"Perfect score! Excellent work!":pct>=.8?"Great job! You can do it!":pct>=.6?"Good effort! Review your mistakes below.":"Keep practicing — review the answers below and try again!";
+  const r=$("review");
+  if(!mistakes.length){ r.innerHTML="<p class='muted'>No mistakes — every answer was correct! 🎉</p>"; }
+  else{
+    mistakes.sort((a,b)=>a.q.n-b.q.n);
+    r.innerHTML="<h3 style='text-align:left'>Items to review ("+mistakes.length+")</h3>"+mistakes.map(m=>
+      `<div class="rev"><div><b>Item ${m.q.n}.</b> ${m.q.text}</div>
+       ${m.q.ask?`<div class="muted">${m.q.ask}</div>`:""}
+       <div>Your answer: <span class="yours">${m.yours}</span></div>
+       <div>Correct answer: <span class="ans">${m.q.ans}</span></div>
+       <div class="muted">${m.q.exp}</div></div>`).join("");
+  }
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

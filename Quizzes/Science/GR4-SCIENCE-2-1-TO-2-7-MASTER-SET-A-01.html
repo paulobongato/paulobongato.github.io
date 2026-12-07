@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Quiz Set A: Science Lessons 2.1–2.7</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .qtopic{display:inline-block;background:#fff4d6;color:#8a5a00;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Science</span><span class="tag">Grade 4</span><span class="tag">Lessons 2.1–2.7</span><span class="tag">Set A</span>
+    <h1>Master Quiz Set A: Science Lessons 2.1–2.7</h1>
+    <p>A master review of <b>Science Lessons 2.1 to 2.7</b>: the <b>circulatory system</b>, the <b>respiratory system</b>, the <b>plant shoot system</b>, <b>living things and their habitat</b>, the <b>life cycle of animals and humans</b>, <b>forces</b>, and <b>magnetism</b>. There are 5 questions from each lesson, and each question shows which lesson it comes from. Try Set B too — it has completely different questions!</p>
+    <ul class="info">
+      <li>There are <b>40 questions</b>, all multiple choice (A–D).</li>
+      <li>Only one question is shown at a time.</li>
+      <li>Choose your answer, then press <b>Submit</b>.</li>
+      <li>You will <b>not</b> see if your answer is correct while answering. The correct answers and explanations are shown <b>at the end</b> of the quiz.</li>
+      <li>At the end, you will see your score, the questions you got wrong, and the answer key for all questions.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Start ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="qtopic" id="qtopic"></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {"type": "mc", "q": "Which three parts make up the circulatory system?", "choices": ["Heart, blood, and blood vessels", "Lungs, trachea, and alveoli", "Brain, nerves, and spinal cord", "Bones, muscles, and joints"], "a": 0, "ex": "The circulatory (cardiovascular) system is made up of the heart, the blood, and the blood vessels.", "topic": "Lesson 2.1 – Circulatory System"},
+  {"type": "mc", "q": "Which part of the blood is the liquid part and makes up about 55% of blood?", "choices": ["Plasma", "Red blood cells", "White blood cells", "Platelets"], "a": 0, "ex": "Plasma is the liquid part of blood (~55%). It carries blood cells, nutrients, hormones, and wastes.", "topic": "Lesson 2.1 – Circulatory System"},
+  {"type": "mc", "q": "Oxygen-poor (deoxygenated) blood from the body FIRST enters which chamber of the heart?", "choices": ["Right atrium", "Left atrium", "Left ventricle", "Right ventricle"], "a": 0, "ex": "Deoxygenated blood from the body enters the right atrium, then goes to the right ventricle, which pumps it to the lungs.", "topic": "Lesson 2.1 – Circulatory System"},
+  {"type": "mc", "q": "Which blood vessels carry oxygen-rich blood AWAY from the heart?", "choices": ["Arteries", "Veins", "Capillaries", "Bronchi"], "a": 0, "ex": "Arteries carry oxygen-rich blood away from the heart. Veins carry oxygen-poor blood back to the heart.", "topic": "Lesson 2.1 – Circulatory System"},
+  {"type": "mc", "q": "What happens to a person who has hemophilia?", "choices": ["Their blood does not clot properly, so they bleed a lot even from small cuts", "Their heart beats over 100 times per minute", "The wall of an artery balloons out", "Their blood pressure is higher than average"], "a": 0, "ex": "Hemophilia is a condition where blood does not clot properly, causing uncontrolled bleeding even from minor injuries.", "topic": "Lesson 2.1 – Circulatory System"},
+  {"type": "mc", "q": "What is the MAIN entry point for air into the respiratory system?", "choices": ["Nose", "Mouth", "Pharynx", "Larynx"], "a": 0, "ex": "The nose and nasal cavity are the main entry point for air. The mouth is only the alternate entry point.", "topic": "Lesson 2.2 – Respiratory System"},
+  {"type": "mc", "q": "In which part of the lungs does gas exchange (oxygen in, carbon dioxide out) happen?", "choices": ["Alveoli", "Trachea", "Bronchi", "Pharynx"], "a": 0, "ex": "Gas exchange happens in the alveoli — tiny air sacs at the end of the bronchioles.", "topic": "Lesson 2.2 – Respiratory System"},
+  {"type": "mc", "q": "What does the diaphragm do when we breathe IN (inhalation)?", "choices": ["It contracts and moves downward", "It relaxes and moves upward", "It stays still", "It squeezes the lungs smaller"], "a": 0, "ex": "During inhalation, the diaphragm contracts and moves down, so the lungs can expand and fill with air.", "topic": "Lesson 2.2 – Respiratory System"},
+  {"type": "mc", "q": "The larynx is also known as the ____.", "choices": ["voice box", "windpipe", "throat", "air sac"], "a": 0, "ex": "The larynx is the voice box. The trachea is the windpipe, the pharynx is the throat, and the alveoli are air sacs.", "topic": "Lesson 2.2 – Respiratory System"},
+  {"type": "mc", "q": "Which disease causes inflamed airways with a dry cough, wheezing, chest tightness, and shortness of breath?", "choices": ["Asthma", "Tuberculosis", "Lung cancer", "Pleural effusion"], "a": 0, "ex": "Asthma is a common, chronic condition where the airways are inflamed, causing dry cough, wheezing, chest tightness, and shortness of breath.", "topic": "Lesson 2.2 – Respiratory System"},
+  {"type": "mc", "q": "Which parts make up the shoot system of a plant?", "choices": ["Stem, leaves, flowers, and fruits", "Roots only", "Roots and soil", "Roots and seeds underground"], "a": 0, "ex": "The shoot system is all the plant parts that grow ABOVE the ground: stem, leaves, flowers, and fruits.", "topic": "Lesson 2.3 – Plants: Shoot System"},
+  {"type": "mc", "q": "How do woody stems look and feel?", "choices": ["Hard, rigid, and brown", "Soft, flexible, and green", "Hollow so they float on water", "Weak with tendrils that twist"], "a": 0, "ex": "Woody stems are hard, rigid, and brown, like those of trees and shrubs (mango, narra, acacia).", "topic": "Lesson 2.3 – Plants: Shoot System"},
+  {"type": "mc", "q": "What three things does a plant need to make food through photosynthesis?", "choices": ["Sunlight, water, and carbon dioxide", "Oxygen, soil, and darkness", "Sunlight, sugar, and oxygen", "Water, pollen, and seeds"], "a": 0, "ex": "In photosynthesis, plants use sunlight, water, and carbon dioxide to make food, and they release oxygen.", "topic": "Lesson 2.3 – Plants: Shoot System"},
+  {"type": "mc", "q": "Which part of the leaf is the thin stalk that holds the leaf to the stem?", "choices": ["Petiole", "Apex", "Margin", "Blade"], "a": 0, "ex": "The petiole (leaf stalk) attaches the leaf to the stem and carries water, nutrients, and food.", "topic": "Lesson 2.3 – Plants: Shoot System"},
+  {"type": "mc", "q": "Which part of a seed grows into the new plant (the \"baby plant\")?", "choices": ["Embryo", "Cotyledon", "Seed coat", "Petiole"], "a": 0, "ex": "The embryo is the \"baby plant\" inside the seed. The cotyledon feeds it, and the seed coat protects it.", "topic": "Lesson 2.3 – Plants: Shoot System"},
+  {"type": "mc", "q": "Where do arboreal animals live?", "choices": ["In trees", "In water", "In the air", "Under the ground"], "a": 0, "ex": "Arboreal animals live in trees (Arbor = tree), like koalas, monkeys, squirrels, and sloths.", "topic": "Lesson 2.4 – Living Things & Habitat"},
+  {"type": "mc", "q": "What kind of teeth do herbivores have?", "choices": ["Flat, broad teeth for grinding plants", "Sharp canines for tearing meat", "A mix of sharp and flat teeth", "No teeth, only sharp beaks"], "a": 0, "ex": "Herbivores eat only plants, so they have flat, broad teeth for grinding and chewing tough plants.", "topic": "Lesson 2.4 – Living Things & Habitat"},
+  {"type": "mc", "q": "Which of these is an endangered animal of the Philippines?", "choices": ["Tamaraw", "Chicken", "Dog", "Cow"], "a": 0, "ex": "The tamaraw is a Philippine endangered animal, along with the Philippine tarsier, Negros bleeding-heart, and Visayan warty pig.", "topic": "Lesson 2.4 – Living Things & Habitat"},
+  {"type": "mc", "q": "What does it mean when a species is EXTINCT?", "choices": ["It no longer exists and has disappeared forever", "It is at very high risk of disappearing", "It lives only in protected areas", "It eats both plants and animals"], "a": 0, "ex": "Extinct means the species no longer exists. Endangered means it is at very high risk of becoming extinct.", "topic": "Lesson 2.4 – Living Things & Habitat"},
+  {"type": "mc", "q": "Cutting down trees, which destroys the homes of many animals, is called ____.", "choices": ["deforestation", "urbanization", "pollution", "climate change"], "a": 0, "ex": "Deforestation is cutting down trees. Animals may lose their homes, food sources, and safe places to reproduce.", "topic": "Lesson 2.4 – Living Things & Habitat"},
+  {"type": "mc", "q": "Which type of reproduction needs only ONE parent?", "choices": ["Asexual reproduction", "Sexual reproduction", "Fertilization", "Metamorphosis"], "a": 0, "ex": "Asexual reproduction needs only one parent, and the offspring is usually genetically identical to the parent.", "topic": "Lesson 2.5A – Life Cycle of Animals"},
+  {"type": "mc", "q": "Which animal is viviparous (gives birth to live young)?", "choices": ["Dog", "Chicken", "Frog", "Turtle"], "a": 0, "ex": "Dogs are viviparous — the puppies grow inside the mother's body. Chickens, frogs, and turtles lay eggs (oviparous).", "topic": "Lesson 2.5A – Life Cycle of Animals"},
+  {"type": "mc", "q": "In a butterfly's life cycle, what stage comes right AFTER the larva (caterpillar)?", "choices": ["Pupa (chrysalis)", "Egg", "Adult butterfly", "Tadpole"], "a": 0, "ex": "Butterfly life cycle: egg → larva (caterpillar) → pupa (chrysalis) → adult butterfly.", "topic": "Lesson 2.5A – Life Cycle of Animals"},
+  {"type": "mc", "q": "What is metamorphosis?", "choices": ["The process in which an animal changes its body form as it develops", "The joining of a sperm cell and an egg cell", "Giving birth to live young", "Laying eggs in water"], "a": 0, "ex": "Metamorphosis is the process in which an animal changes its body form from one stage to another, like a caterpillar becoming a butterfly.", "topic": "Lesson 2.5A – Life Cycle of Animals"},
+  {"type": "mc", "q": "In which kind of life cycle do the young look like smaller versions of the adults?", "choices": ["Simple life cycle", "Complex life cycle", "Metamorphosis", "Asexual life cycle"], "a": 0, "ex": "In a simple life cycle (like a dog or chicken), the young look similar to the adults, only smaller.", "topic": "Lesson 2.5A – Life Cycle of Animals"},
+  {"type": "mc", "q": "What is the FIRST cell of a new individual, formed by fertilization?", "choices": ["Zygote", "Embryo", "Fetus", "Sperm cell"], "a": 0, "ex": "The zygote is the first cell of a new individual. It develops into an embryo, which becomes a fetus at 10 weeks.", "topic": "Lesson 2.5B – Life Cycle of Humans"},
+  {"type": "mc", "q": "At what age does the embryo become a fetus?", "choices": ["10 weeks", "10 months", "1 year", "3 days"], "a": 0, "ex": "At 10 weeks old, the embryo becomes a fetus.", "topic": "Lesson 2.5B – Life Cycle of Humans"},
+  {"type": "mc", "q": "What is the age range of the TODDLER stage?", "choices": ["1–3 years", "Birth to 1 year", "3–11 years", "12–18 years"], "a": 0, "ex": "The toddler stage is 1–3 years old. The child learns to walk, talk, and eat but still depends on parents.", "topic": "Lesson 2.5B – Life Cycle of Humans"},
+  {"type": "mc", "q": "Adolescence (12–18 years) is known as the age of ____.", "choices": ["puberty", "retirement", "infancy", "old age"], "a": 0, "ex": "Adolescence is the teenage years — the age of puberty, with changes in emotions and the body.", "topic": "Lesson 2.5B – Life Cycle of Humans"},
+  {"type": "mc", "q": "According to Albert Bandura, how do toddlers learn?", "choices": ["Through observation (watching others)", "Through attachment to caregivers", "Through rewards and consequences only", "Only through cognitive stages"], "a": 0, "ex": "Bandura said toddlers learn through observation — by watching and copying others.", "topic": "Lesson 2.5B – Life Cycle of Humans"},
+  {"type": "mc", "q": "Which group lists ONLY non-contact forces?", "choices": ["Gravity, magnetic force, and electrostatic force", "Friction, tension, and applied force", "Friction, gravity, and resistance", "Tension, magnetic force, and applied force"], "a": 0, "ex": "Non-contact forces act without the objects touching: gravity, magnetic force, and electrostatic force.", "topic": "Lesson 2.6 – Forces"},
+  {"type": "mc", "q": "A PULL is a force that ____.", "choices": ["moves an object closer", "moves an object away from oneself", "always makes an object stop", "only works on magnets"], "a": 0, "ex": "A pull moves an object closer to another object. A push moves an object away from oneself.", "topic": "Lesson 2.6 – Forces"},
+  {"type": "mc", "q": "Applying force to make an object curved, like a ruler or a straw, is called ____.", "choices": ["bending", "stretching", "pounding", "squeezing"], "a": 0, "ex": "Bending is applying force to make an object curved.", "topic": "Lesson 2.6 – Forces"},
+  {"type": "mc", "q": "A slow-rolling ball goes faster after a player kicks it. What did the force change?", "choices": ["The speed of the ball", "The color of the ball", "The shape of the ball only", "Nothing at all"], "a": 0, "ex": "Force can change the speed of an object. A kick makes the slow ball move faster.", "topic": "Lesson 2.6 – Forces"},
+  {"type": "mc", "q": "Pressing a stress ball between your hands is an example of ____.", "choices": ["squeezing", "twisting", "stretching", "bending"], "a": 0, "ex": "Squeezing is applying force by pressing an object between two surfaces or hands.", "topic": "Lesson 2.6 – Forces"},
+  {"type": "mc", "q": "Which pair of magnet poles will ATTRACT (pull toward each other)?", "choices": ["North and South", "North and North", "South and South", "Any two poles always repel"], "a": 0, "ex": "Opposites attract: a north pole and a south pole pull toward each other.", "topic": "Lesson 2.7 – Magnetism"},
+  {"type": "mc", "q": "Can magnetic force act through air and some materials?", "choices": ["Yes, magnets can act through air and some materials", "No, magnets must touch an object to work", "Only through water", "Only through wood"], "a": 0, "ex": "Magnetic force can act through air and some materials, without touching the object.", "topic": "Lesson 2.7 – Magnetism"},
+  {"type": "mc", "q": "Which group contains ONLY magnetic materials?", "choices": ["Iron, nickel, and cobalt", "Plastic, wood, and glass", "Aluminum, copper, and wood", "Glass, iron, and plastic"], "a": 0, "ex": "Iron, nickel, and cobalt (and alloys like steel) are magnetic. Plastic, wood, glass, aluminum, and copper are not.", "topic": "Lesson 2.7 – Magnetism"},
+  {"type": "mc", "q": "Why may the natural mineral columbite show weak magnetic properties?", "choices": ["Because it contains iron", "Because it is made of plastic", "Because it is made by people", "Because it contains water"], "a": 0, "ex": "Columbite contains iron, manganese, niobium, and oxygen. It may show weak magnetism because it contains iron.", "topic": "Lesson 2.7 – Magnetism"},
+  {"type": "mc", "q": "A soda can made of aluminum is placed near a magnet. What happens?", "choices": ["Nothing — aluminum is non-magnetic", "It is strongly attracted", "It becomes a permanent magnet", "It repels the magnet"], "a": 0, "ex": "Aluminum is a metal, but it is non-magnetic. It cannot form magnetic domains, so it is not attracted.", "topic": "Lesson 2.7 – Magnetism"},
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer';
+  $('qtopic').textContent=current.topic||'';
+  $('qtext').textContent=current.q;
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Type the number here';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({topic:current.topic||'',q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Review the lesson and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="qtopic">${w.topic}</div><div class="q">${i+1}. ${w.q}</div><div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+<!-- EXAM MODE: answers are hidden until the end of the quiz -->
+<style>
+  .key{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .key.r{border-left:6px solid var(--green)} .key.w{border-left:6px solid var(--red)}
+  .key .q{font-weight:600;margin-bottom:6px}
+  .key .yr{color:var(--green);font-weight:600} .key .yw{color:var(--red);font-weight:600}
+  .key .ans{color:var(--green);font-weight:600} .key .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+</style>
+<script>
+(function(){
+  const FIL=document.documentElement.lang==='fil';
+  const L=FIL?{fin:'Tapusin ✔',key:'Lahat ng tanong at tamang sagot',you:'Iyong sagot',ans:'Tamang sagot',none:'(walang sagot)'}
+             :{fin:'Finish ✔',key:'All questions with the correct answers',you:'Your answer',ans:'Correct answer',none:'(no answer)'};
+  const SUBMIT=$('submitBtn').textContent;
+  let log=[];
+  const _start=startQuiz,_show=showQ,_submit=submitAns,_end=endQuiz;
+  startQuiz=function(){log=[];_start();};
+  showQ=function(){_show();$('pts').textContent='';$('submitBtn').textContent=idx===order.length-1?L.fin:SUBMIT;};
+  submitAns=function(){
+    let you,right,ok;
+    if(current.type==='num'){const v=$('numIn').value;you=v||L.none;right=String(current.a);ok=Number(v.replace(/,/g,''))===current.a;}
+    else{const ri=current.opts.findIndex(o=>o.ok);right=`${LET[ri]}. ${current.opts[ri].t}`;you=`${LET[selected]}. ${current.opts[selected].t}`;ok=current.opts[selected].ok;}
+    log.push({t:current.t,q:current.q,p:current.p,you,right,ok,ex:current.ex});
+    _submit();
+    nextQ();
+  };
+  endQuiz=function(){
+    _end();
+    $('review').innerHTML+=`<h2>${L.key}</h2>`+log.map((w,i)=>`<div class="key ${w.ok?'r':'w'}">${w.t?`<div class="type">${w.t}</div>`:''}<div class="q">${i+1}. ${w.q}</div>${w.p?`<div class="psg">${w.p}</div>`:''}<div class="${w.ok?'yr':'yw'}">${w.ok?'✔':'✘'} ${L.you}: ${w.you}</div>${w.ok?'':`<div class="ans">${L.ans}: ${w.right}</div>`}<div class="ex">${w.ex}</div></div>`).join('');
+  };
+})();
+</script>
+</body>
+</html>

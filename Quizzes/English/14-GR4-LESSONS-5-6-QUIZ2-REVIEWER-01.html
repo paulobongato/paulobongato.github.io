@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Quiz: Reviewer for Quiz #2</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">English</span><span class="tag">Grade 4</span><span class="tag">Reviewer for Quiz #2</span><span class="tag">Second Trimester</span>
+    <h1>English 4: Reviewer for Quiz #2</h1>
+    <p>Direct and indirect objects · active and passive voice · simple tenses of the verb · qualitative and quantitative adjectives · degrees of comparison · royal order of adjectives.</p>
+    <ul class="info">
+      <li>There are <b>20 multiple choice questions</b>.</li>
+      <li>Only one question is shown at a time.</li>
+      <li>Choose your answer, then press <b>Submit</b>.</li>
+      <li>You will see right away if your answer is correct, with an explanation.</li>
+      <li>At the end, you will see your score and the questions you got wrong.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Start ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "type": "mc",
+  "q": "What is the <b>direct object</b> in the sentence below?<br><i>Martin handed his teammates their jerseys.</i>",
+  "choices": [
+   "Martin",
+   "handed",
+   "teammates",
+   "jerseys"
+  ],
+  "a": 3,
+  "ex": "The direct object answers <i>what</i> was handed. Martin handed <b>what</b>? The <b>jerseys</b>. \"Teammates\" is the indirect object (who received them)."
+ },
+ {
+  "type": "mc",
+  "q": "In the sentence, <i>\"Raphael brought us souvenirs from his trip.\"</i> which of the following is correct?",
+  "choices": [
+   "The direct object is \"Raphael\", and the indirect object is \"souvenirs\".",
+   "The direct object is \"souvenirs\", and the indirect object is \"us\".",
+   "The direct object is \"us\", and the indirect object is \"trip\".",
+   "The direct object is \"trip\", and the indirect object is \"us\"."
+  ],
+  "a": 1,
+  "ex": "Raphael brought <b>what</b>? <b>Souvenirs</b> (direct object). He brought them to <b>whom</b>? <b>Us</b> (indirect object). \"Trip\" is part of the phrase \"from his trip\"."
+ },
+ {
+  "type": "mc",
+  "q": "Which of the following sentences is in the <b>active voice</b>?",
+  "choices": [
+   "This crisis is caused by corruption.",
+   "Flooding in the Metro was caused by heavy rains.",
+   "My sister painted a beautiful portrait of our parents.",
+   "The \"Seize the Game\" was initiated by the PE Department."
+  ],
+  "a": 2,
+  "ex": "In the active voice, the subject does the action. <b>My sister</b> (subject) <b>painted</b> (action). The other sentences are passive: the subject receives the action."
+ },
+ {
+  "type": "mc",
+  "q": "Which of the sentences correctly transforms the sentence below into the <b>passive voice</b>?<br><i>\"A 30-seat electric airplane completed a historic test flight in New York.\"</i>",
+  "choices": [
+   "A historic flight has been completed in New York.",
+   "In New York, a 30-seat electric airplane completed a test flight.",
+   "A historic flight of a 30-seat electric airplane was completed in New York.",
+   "A historic test flight was completed by a 30-seat electric airplane in New York."
+  ],
+  "a": 3,
+  "ex": "In the passive voice, the object (<i>a historic test flight</i>) becomes the subject, and the doer comes after \"by\": <i>was completed by a 30-seat electric airplane</i>."
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence correctly transforms the sentence below into the <b>active voice</b>?<br><i>\"The movie was directed by Samuel.\"</i>",
+  "choices": [
+   "Samuel directs the movie.",
+   "Samuel directed the movie.",
+   "Samuel is directing a movie.",
+   "Samuel is the director of the movie."
+  ],
+  "a": 1,
+  "ex": "The original sentence is in the past tense (<i>was directed</i>), so the active voice keeps the past tense: <b>Samuel directed the movie.</b>"
+ },
+ {
+  "type": "mc",
+  "q": "What is the correct form of the verb that will complete the sentence below?<br><i>Our family ___ our 54th family reunion this December.</i>",
+  "choices": [
+   "celebrate",
+   "celebrated",
+   "is celebrating",
+   "will celebrate"
+  ],
+  "a": 3,
+  "ex": "The reunion is <b>this December</b>, which is still ahead. We use the future tense, <b>will celebrate</b>, for something that will happen later."
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence is written in the <b>simple present tense</b>?",
+  "choices": [
+   "Leo is playing video games tomorrow.",
+   "Leo plays his video games every afternoon.",
+   "Leo played his video games yesterday afternoon.",
+   "Leo will play his video games tomorrow afternoon."
+  ],
+  "a": 1,
+  "ex": "The simple present tense tells about habits or things that happen again and again. \"Every afternoon\" is a habit: <b>Leo plays</b> his video games."
+ },
+ {
+  "type": "mc",
+  "q": "Which of the following sentences uses the <b>simple past tense</b>?",
+  "choices": [
+   "Timothy went to his grandparents last summer.",
+   "Gabby happily gives to Kasiyana every Wednesday.",
+   "My friends and I join the fun run every month.",
+   "Michael plays football daily at the field."
+  ],
+  "a": 0,
+  "ex": "The simple past tense tells about something that already happened. \"Last summer\" is in the past, so <b>went</b> is correct. The others are in the present tense."
+ },
+ {
+  "type": "mc",
+  "q": "Which of the following sentences uses the verb tenses correctly and consistently?",
+  "choices": [
+   "He makes his bed and cleared his desk every morning.",
+   "He made his bed and clear his desk every morning.",
+   "He makes his bed and clears his desk every morning.",
+   "He made his bed and cleared his desk every morning."
+  ],
+  "a": 2,
+  "ex": "\"Every morning\" shows a habit, so both verbs must be in the simple present tense: <b>makes</b> and <b>clears</b>. Mixing tenses (makes ... cleared) is not consistent."
+ },
+ {
+  "type": "mc",
+  "q": "Choose the sentence that correctly uses both <b>qualitative and quantitative adjectives</b>.",
+  "choices": [
+   "That elephant is big.",
+   "He is a generous person.",
+   "There are many stalls to visit.",
+   "I received a dozen red roses."
+  ],
+  "a": 3,
+  "ex": "<b>Dozen</b> is quantitative (it tells how many) and <b>red</b> is qualitative (it tells the quality or color). The other sentences have only one kind of adjective."
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence correctly uses the <b>comparative degree of adjective</b>?",
+  "choices": [
+   "The park is clean.",
+   "The park is the cleanest I have seen.",
+   "The park is cleanest than the garden.",
+   "The park is cleaner than the other one."
+  ],
+  "a": 3,
+  "ex": "The comparative degree compares two things and uses <i>-er ... than</i>: <b>cleaner than</b> the other one. \"Clean\" is the positive degree; \"cleanest\" is the superlative."
+ },
+ {
+  "type": "mc",
+  "q": "Which statement best shows the <b>three degrees of comparison of adjectives</b>?",
+  "choices": [
+   "The books are on the high shelves.",
+   "The books on invention are on the highest shelf.",
+   "The cookbooks are on the lower shelves and the invention books on the highest.",
+   "The novels are on the high shelves while the science books are on the higher shelves and the invention books are on the highest."
+  ],
+  "a": 3,
+  "ex": "The three degrees are <b>high</b> (positive), <b>higher</b> (comparative) and <b>highest</b> (superlative). Only the last statement uses all three."
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence correctly uses the <b>superlative degree of adjective</b>?",
+  "choices": [
+   "We gave mom the gift we bought yesterday.",
+   "We buy a gift for mom on her every birthday.",
+   "It feels good to see my mom happy with what we gave.",
+   "My mom said that this year so far is the happiest birthday she had."
+  ],
+  "a": 3,
+  "ex": "The superlative degree shows the most of something, using <i>the ... -est</i>: <b>the happiest</b> birthday. The other sentences have no comparison."
+ },
+ {
+  "type": "mc",
+  "q": "Which word or phrase best completes the sentence below to correctly follow the degrees of comparison of adjectives?<br><i>We defeated our rival school in basketball because we were ____ than them.</i>",
+  "choices": [
+   "prepare",
+   "prepared",
+   "more prepared",
+   "most prepared"
+  ],
+  "a": 2,
+  "ex": "The word <b>than</b> shows we are comparing two teams, so we need the comparative degree. For long adjectives like \"prepared\" we add <b>more</b>: <i>more prepared than them</i>."
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence uses the correct <b>order of adjectives</b>?",
+  "choices": [
+   "The museum displayed several priceless antique Egyptian stone statues.",
+   "The museum displayed several antique priceless stone Egyptian statues.",
+   "The museum displayed antique several priceless Egyptian stone statues.",
+   "The museum displayed several priceless antique stone Egyptian statues."
+  ],
+  "a": 0,
+  "ex": "The royal order is: quantity (<i>several</i>), opinion (<i>priceless</i>), age (<i>antique</i>), origin (<i>Egyptian</i>), material (<i>stone</i>), then the noun."
+ },
+ {
+  "type": "mc",
+  "q": "What is the <b>indirect object</b> in the sentence below?<br><i>Maria gave her brother a birthday card.</i>",
+  "choices": [
+   "Maria",
+   "gave",
+   "brother",
+   "card"
+  ],
+  "a": 2,
+  "ex": "The indirect object tells <i>to whom</i> the action was done. Maria gave a card to <b>whom</b>? To her <b>brother</b>. The direct object is \"card\"."
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence is written in the <b>passive voice</b>?",
+  "choices": [
+   "The students cleaned the room.",
+   "The room was cleaned by the students.",
+   "Our teacher reads us a story.",
+   "Dad cooks dinner every night."
+  ],
+  "a": 1,
+  "ex": "In the passive voice, the subject receives the action: <b>The room</b> <i>was cleaned</i> by the students. In the other sentences the subject does the action (active voice)."
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence uses the <b>simple future tense</b>?",
+  "choices": [
+   "We visit our lola every Sunday.",
+   "We visited our lola last Sunday.",
+   "We will visit our lola next Sunday.",
+   "We are visiting our lola now."
+  ],
+  "a": 2,
+  "ex": "The simple future tense tells about something that will happen later and uses <b>will</b> + the base verb. \"Next Sunday\" is still ahead: <b>will visit</b>."
+ },
+ {
+  "type": "mc",
+  "q": "In the sentence below, which word is a <b>quantitative adjective</b>?<br><i>Ana picked five ripe mangoes.</i>",
+  "choices": [
+   "Ana",
+   "picked",
+   "five",
+   "ripe"
+  ],
+  "a": 2,
+  "ex": "A quantitative adjective tells <i>how many</i> or <i>how much</i>. <b>Five</b> tells how many mangoes. \"Ripe\" is a qualitative adjective (it tells what kind)."
+ },
+ {
+  "type": "mc",
+  "q": "Which word correctly completes the sentence?<br><i>Mount Apo is the ____ mountain in the Philippines.</i>",
+  "choices": [
+   "high",
+   "higher",
+   "highest",
+   "more high"
+  ],
+  "a": 2,
+  "ex": "Mount Apo is compared with all other mountains in the country, so we need the superlative degree: <b>the highest</b>."
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer';
+  $('qtext').innerHTML=current.q;
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Type the number here';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Review the lesson and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div><div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviewer for Periodical Exam – English 4 (Lessons 1–11)</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .psg{font-weight:400;font-size:1rem;line-height:1.5;background:#f4f6fb;border-left:4px solid var(--blue);padding:10px 14px;margin:10px 0;border-radius:8px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">English</span><span class="tag">Grade 4</span><span class="tag">Lessons 1–11</span><span class="tag">Periodical Exam</span>
+    <h1>Reviewer for Periodical Exam</h1>
+    <p style="font-size:1.1rem;font-weight:600;margin-top:-4px">English 4 · 2nd Trimester (Lessons 1–11)</p>
+    <p>Practice for the <b>2nd Trimester Periodical Exam</b>. These are the 50 questions from the official English 4 reviewer, covering all 11 lessons. Each question shows which lesson it comes from.</p>
+    <ul class="info">
+      <li>There are <b>50 questions</b> (multiple choice, A–D).</li>
+      <li>Only one question is shown at a time.</li>
+      <li>Choose your answer, then press <b>Submit</b>.</li>
+      <li>You will <b>not</b> see if your answer is correct while answering. The correct answers and explanations are shown <b>at the end</b> of the quiz.</li>
+      <li>At the end, you will see your score, the questions you got wrong, and the answer key for all questions.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Start ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "type": "mc",
+  "q": "During the school gardening activity, the pupils planted vegetables in the backyard. Which word in the sentence is a <b>compound word</b>?",
+  "choices": [
+   "Gardening",
+   "Vegetables",
+   "Backyard",
+   "Pupils"
+  ],
+  "a": 2,
+  "ex": "<b>Backyard</b> = back + yard, two words joined to make one word.",
+  "t": "Lesson 1 – Compound Words"
+ },
+ {
+  "type": "mc",
+  "q": "Choose the compound word that BEST completes the sentence.<div class=\"psg\">After receiving positive feedback from her teacher, Mia developed greater __________ and became more comfortable speaking in front of the class.</div>",
+  "choices": [
+   "self-doubt",
+   "self-confidence",
+   "self-control",
+   "self-respect"
+  ],
+  "a": 1,
+  "ex": "<b>Self-confidence</b> means believing in yourself — that is why Mia became comfortable speaking in front of the class.",
+  "t": "Lesson 1 – Compound Words"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence uses a compound word correctly to express its meaning?",
+  "choices": [
+   "The firefighter used a flashlight to search the dark room.",
+   "The firefighter used a firelight to search the dark room.",
+   "The firefighter used a lightfire to search the dark room.",
+   "The firefighter used a roomlight to search the dark room."
+  ],
+  "a": 0,
+  "ex": "A <b>flashlight</b> (flash + light) is a small light you carry to see in the dark. The other words are not the right tool.",
+  "t": "Lesson 1 – Compound Words"
+ },
+ {
+  "type": "mc",
+  "q": "Which pair of words can be combined to form a compound word that means <b>a person who takes care of books</b>?",
+  "choices": [
+   "Book + shelf",
+   "Book + mark",
+   "Book + store",
+   "Book + keeper"
+  ],
+  "a": 3,
+  "ex": "A <b>keeper</b> is a person who takes care of something, so <b>book + keeper</b> names a person. Bookshelf, bookmark and bookstore are things or places, not people.",
+  "t": "Lesson 1 – Compound Words"
+ },
+ {
+  "type": "mc",
+  "q": "Read the sentence.<div class=\"psg\">\"The hikers were <b>exhausted</b> after climbing the steep mountain trail.\"</div>What does the word <b>exhausted</b> mean as used in the sentence?",
+  "choices": [
+   "Extremely tired",
+   "Slightly worried",
+   "Very excited",
+   "Completely confused"
+  ],
+  "a": 0,
+  "ex": "<b>Exhausted</b> means extremely tired — climbing a steep trail uses a lot of energy.",
+  "t": "Lesson 2 – Denotation & Connotation"
+ },
+ {
+  "type": "mc",
+  "q": "Read the statements.<div class=\"psg\">Student A: \"The old house stood quietly at the end of the street.\"<br>Student B: \"The abandoned house looked gloomy and frightening at the end of the street.\"</div>Why is Student B's description more effective in creating a particular feeling?",
+  "choices": [
+   "It uses words that describe the house's exact size.",
+   "It uses words that create a scary and unpleasant impression.",
+   "It uses words that explain the materials used to build the house.",
+   "It uses words that show how many people live inside the house."
+  ],
+  "a": 1,
+  "ex": "Words like <i>abandoned, gloomy</i> and <i>frightening</i> have a negative <b>connotation</b> — they create a scary feeling.",
+  "t": "Lesson 2 – Denotation & Connotation"
+ },
+ {
+  "type": "mc",
+  "q": "Read the sentence.<div class=\"psg\">\"During the spelling competition, Andrea was a <b>shining star</b> among the participants.\"</div>What does the expression <b>shining star</b> suggest about Andrea?",
+  "choices": [
+   "She was standing under a bright light.",
+   "She was wearing a star-shaped accessory.",
+   "She performed exceptionally well and stood out from the others.",
+   "She was looking at the stars while participating in the competition."
+  ],
+  "a": 2,
+  "ex": "<b>Shining star</b> is not meant literally. Its connotation is someone who does very well and stands out.",
+  "t": "Lesson 2 – Denotation & Connotation"
+ },
+ {
+  "type": "mc",
+  "q": "Two students described the effects of a strong typhoon.<div class=\"psg\">Student A: \"The strong winds damaged several houses.\"<br>Student B: \"The fierce winds violently attacked the houses and tore off their roofs.\"</div>Which statement BEST evaluates Student B's choice of words?",
+  "choices": [
+   "It is effective because the words emphasize the strength and destructive effects of the winds.",
+   "It is incorrect because winds cannot cause damage to houses.",
+   "It is confusing because the words do not describe the weather.",
+   "It is ineffective because it uses words that describe a peaceful environment."
+  ],
+  "a": 0,
+  "ex": "<i>Fierce, violently attacked</i> and <i>tore off</i> are strong words that show how powerful and destructive the winds were.",
+  "t": "Lesson 2 – Denotation & Connotation"
+ },
+ {
+  "type": "mc",
+  "q": "Which situation would MOST likely happen in a <b>fantasy</b> story?",
+  "choices": [
+   "A student receives an award for winning a writing contest.",
+   "A family prepares emergency supplies before a typhoon.",
+   "A young girl discovers a magical necklace that allows her to speak with animals.",
+   "A scientist conducts an experiment to study the effects of pollution."
+  ],
+  "a": 2,
+  "ex": "A <b>magical necklace</b> and <b>talking with animals</b> cannot happen in real life, so it is fantasy.",
+  "t": "Lesson 3 – Reality & Fantasy"
+ },
+ {
+  "type": "mc",
+  "q": "Your teacher asks you to write a <b>realistic</b> story about helping your community after a flood. Which setting would be MOST appropriate?",
+  "choices": [
+   "A village where the trees can talk and predict the weather.",
+   "A community center where volunteers distribute food and drinking water.",
+   "A floating kingdom where mermaids rescue people from magical waves.",
+   "A secret island where animals build houses for humans."
+  ],
+  "a": 1,
+  "ex": "A <b>community center with volunteers</b> is a real place that could exist. The others have magic or talking trees and animals.",
+  "t": "Lesson 3 – Reality & Fantasy"
+ },
+ {
+  "type": "mc",
+  "q": "Read the situations.<div class=\"psg\">I. A boy travels to another country with his family.<br>II. A girl rides a flying carpet and visits a kingdom in the clouds.<br>III. A group of students participates in a school science fair.<br>IV. A talking turtle teaches a young prince how to become a good leader.</div>Which pair contains situations that belong to <b>fantasy</b>?",
+  "choices": [
+   "I and II",
+   "I and III",
+   "II and IV",
+   "III and IV"
+  ],
+  "a": 2,
+  "ex": "A <b>flying carpet</b> (II) and a <b>talking turtle</b> (IV) are impossible in real life. I and III can really happen.",
+  "t": "Lesson 3 – Reality & Fantasy"
+ },
+ {
+  "type": "mc",
+  "q": "Which statement BEST explains the difference between reality and fantasy in a story?",
+  "choices": [
+   "Reality includes events that can happen in everyday life, while fantasy includes magical or impossible elements.",
+   "Reality always contains animals, while fantasy only contains people.",
+   "Reality is always boring, while fantasy is always exciting.",
+   "Reality contains short stories, while fantasy contains long stories."
+  ],
+  "a": 0,
+  "ex": "<b>Reality</b> = things that can really happen. <b>Fantasy</b> = magical or impossible things.",
+  "t": "Lesson 3 – Reality & Fantasy"
+ },
+ {
+  "type": "mc",
+  "q": "Read the sentence.<div class=\"psg\">\"Her voice was music to the ears of everyone in the room.\"</div>Which figure of speech is used?",
+  "choices": [
+   "Simile",
+   "Metaphor",
+   "Onomatopoeia",
+   "Alliteration"
+  ],
+  "a": 1,
+  "ex": "It compares her voice to music <b>without</b> using <i>like</i> or <i>as</i>, so it is a <b>metaphor</b>.",
+  "t": "Lesson 4 – Figures of Speech & Sound Devices"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence uses <b>onomatopoeia</b> to describe the sound of a heavy object falling?",
+  "choices": [
+   "The heavy box landed softly on the floor.",
+   "The heavy box was as large as a refrigerator.",
+   "The heavy box crashed onto the floor with a loud THUD!",
+   "The heavy box was a mountain in the middle of the room."
+  ],
+  "a": 2,
+  "ex": "<b>THUD</b> (and <i>crash</i>) are words that imitate a sound — that is onomatopoeia.",
+  "t": "Lesson 4 – Figures of Speech & Sound Devices"
+ },
+ {
+  "type": "mc",
+  "q": "Your class is writing a poem about a beautiful garden. Which sentence BEST uses a <b>simile</b>?",
+  "choices": [
+   "The flowers are beautiful and colorful.",
+   "The flowers are colorful butterflies dancing in the garden.",
+   "The flowers smell like sweet perfume in the morning.",
+   "The flowers bloom beautifully beside the garden wall."
+  ],
+  "a": 2,
+  "ex": "A simile compares using <b>like</b> or <b>as</b>: the flowers smell <b>like</b> sweet perfume. (B is a metaphor.)",
+  "t": "Lesson 4 – Figures of Speech & Sound Devices"
+ },
+ {
+  "type": "mc",
+  "q": "Read the sentence.<div class=\"psg\">\"<b>P</b>eter <b>p</b>icked <b>p</b>urple <b>p</b>lums and <b>p</b>laced them in a <b>p</b>aper bag.\"</div>What sound device is used in the sentence?",
+  "choices": [
+   "Metaphor",
+   "Simile",
+   "Onomatopoeia",
+   "Alliteration"
+  ],
+  "a": 3,
+  "ex": "Many words start with the same sound (<b>p</b>), so it is <b>alliteration</b>.",
+  "t": "Lesson 4 – Figures of Speech & Sound Devices"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence is written in the <b>passive voice</b>?",
+  "choices": [
+   "The students cleaned their classroom after the activity.",
+   "The principal congratulated the winning athletes.",
+   "The school garden was decorated by the Grade 4 pupils.",
+   "The teachers prepared the materials for the presentation."
+  ],
+  "a": 2,
+  "ex": "In passive voice the subject <b>receives</b> the action: the garden <b>was decorated by</b> the pupils.",
+  "t": "Lesson 5 – Active & Passive Voice"
+ },
+ {
+  "type": "mc",
+  "q": "Choose the correct passive voice form of the sentence.<div class=\"psg\">\"The volunteers collected the plastic bottles after the school event.\"</div>",
+  "choices": [
+   "The plastic bottles collected the volunteers after the school event.",
+   "The plastic bottles were collected by the volunteers after the school event.",
+   "The volunteers were collected by the plastic bottles after the school event.",
+   "The plastic bottles are collecting the volunteers after the school event."
+  ],
+  "a": 1,
+  "ex": "The object (<i>plastic bottles</i>) becomes the subject, and the verb becomes <b>were collected by</b>.",
+  "t": "Lesson 5 – Active & Passive Voice"
+ },
+ {
+  "type": "mc",
+  "q": "Why is the sentence below written in the <b>active voice</b>?<div class=\"psg\">\"The rescue team delivered food packs to the affected families.\"</div>",
+  "choices": [
+   "The subject receives the action of the verb.",
+   "The sentence does not contain an action verb.",
+   "The subject performs the action expressed by the verb.",
+   "The object performs the action expressed by the verb."
+  ],
+  "a": 2,
+  "ex": "The subject (<i>the rescue team</i>) <b>does</b> the action (<i>delivered</i>), so it is active voice.",
+  "t": "Lesson 5 – Active & Passive Voice"
+ },
+ {
+  "type": "mc",
+  "q": "Read the two sentences.<div class=\"psg\">I. The teacher checked the students' notebooks.<br>II. The students' notebooks were checked by the teacher.</div>Which statement BEST describes the two sentences?",
+  "choices": [
+   "Both sentences are in active voice because they describe the same event.",
+   "Sentence I is active, while Sentence II is passive.",
+   "Sentence I is passive, while Sentence II is active.",
+   "Both sentences are in passive voice because the notebooks are mentioned."
+  ],
+  "a": 1,
+  "ex": "In I the teacher <b>does</b> the checking (active). In II the notebooks <b>receive</b> the action — <i>were checked by</i> (passive).",
+  "t": "Lesson 5 – Active & Passive Voice"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence correctly changes the passive voice into active voice?<div class=\"psg\">\"The classroom decorations were prepared by the pupils.\"</div>",
+  "choices": [
+   "The classroom decorations prepared the pupils.",
+   "The pupils were prepared by the classroom decorations.",
+   "The pupils prepared the classroom decorations.",
+   "The pupils are preparing by the classroom decorations."
+  ],
+  "a": 2,
+  "ex": "The doer (<i>the pupils</i>) becomes the subject: <b>The pupils prepared the classroom decorations.</b>",
+  "t": "Lesson 5 – Active & Passive Voice"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence contains a <b>qualitative adjective</b> that describes the physical quality of an object?",
+  "choices": [
+   "The children brought several books to school.",
+   "My sister bought five notebooks yesterday.",
+   "The artist painted a smooth wooden sculpture.",
+   "There is enough water in the container."
+  ],
+  "a": 2,
+  "ex": "<b>Smooth</b> and <b>wooden</b> describe what the sculpture is like (quality). <i>Several, five, enough</i> tell quantity.",
+  "t": "Lesson 6 – Adjectives"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence contains BOTH a qualitative adjective and a quantitative adjective?",
+  "choices": [
+   "The children visited the museum yesterday.",
+   "Several talented students joined the exciting competition.",
+   "The teacher prepared the classroom for the activity.",
+   "Three pupils brought their notebooks to school."
+  ],
+  "a": 1,
+  "ex": "<b>Several</b> = quantitative (how many). <b>Talented</b> and <b>exciting</b> = qualitative (what kind).",
+  "t": "Lesson 6 – Adjectives"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence follows the correct <b>order of adjectives</b>?",
+  "choices": [
+   "The shop displayed a beautiful small round wooden table.",
+   "The shop displayed a wooden round small beautiful table.",
+   "The shop displayed a round beautiful wooden small table.",
+   "The shop displayed a small wooden beautiful round table."
+  ],
+  "a": 0,
+  "ex": "Royal order: <b>opinion</b> (beautiful) → <b>size</b> (small) → <b>shape</b> (round) → <b>material</b> (wooden).",
+  "t": "Lesson 6 – Adjectives"
+ },
+ {
+  "type": "mc",
+  "q": "Read the sentence.<div class=\"psg\">\"Among all the contestants, Bianca delivered the <b>most impressive</b> speech.\"</div>Why is <b>most impressive</b> appropriate in the sentence?",
+  "choices": [
+   "It shows that Bianca's speech was compared with only one other speech.",
+   "It describes the exact number of speeches delivered.",
+   "It shows the highest degree of quality among three or more contestants.",
+   "It tells how many words Bianca used in her speech."
+  ],
+  "a": 2,
+  "ex": "<b>Most</b> is the superlative degree — used when comparing <b>three or more</b>.",
+  "t": "Lesson 6 – Adjectives"
+ },
+ {
+  "type": "mc",
+  "q": "Choose the correct words to complete the sentence.<div class=\"psg\">\"Of the three environmental posters, Carlo's design was the __________, and he explained his ideas __________.\"</div>",
+  "choices": [
+   "more creative; clearly",
+   "most creative; more clearly",
+   "most creative; most clearly",
+   "creative; clearest"
+  ],
+  "a": 2,
+  "ex": "There are <b>three</b> posters, so use the superlative: <b>most creative</b>, and <b>most clearly</b> to match.",
+  "t": "Lesson 6 – Adjectives"
+ },
+ {
+  "type": "mc",
+  "q": "Choose the conjunction that BEST completes the sentence.<div class=\"psg\">\"The students wanted to continue their outdoor activity, __________ the heavy rain forced them to stay inside.\"</div>",
+  "choices": [
+   "and",
+   "but",
+   "so",
+   "for"
+  ],
+  "a": 1,
+  "ex": "The two ideas <b>contrast</b> (they wanted to play outside, but had to stay inside), so use <b>but</b>.",
+  "t": "Lesson 7 – Conjunctions"
+ },
+ {
+  "type": "mc",
+  "q": "Which conjunction is used <b>INCORRECTLY</b> in the paragraph?<div class=\"psg\">\"Joshua studied his lessons carefully, because he wanted to do well in the examination. He reviewed his notes, and answered practice questions. He wanted to improve his score, so he asked his teacher for help. He practiced every day, but he became more confident.\"</div>",
+  "choices": [
+   "because",
+   "and",
+   "so",
+   "but"
+  ],
+  "a": 3,
+  "ex": "<b>But</b> shows contrast, yet practicing every day and becoming more confident do not contrast — the second is the <b>result</b> of the first. It should be <b>so</b>: <i>He practiced every day, so he became more confident.</i> (Note: the reviewer's answer key says B, <i>and</i>, likely because of the extra comma before \"and\" — but <i>but</i> is the conjunction with the wrong meaning. Ask your teacher if this appears on the exam.)",
+  "t": "Lesson 7 – Conjunctions"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence uses the conjunction <b>for</b> correctly?",
+  "choices": [
+   "The children stayed indoors, for the weather was becoming dangerous.",
+   "The children stayed indoors, for they wanted to play outside.",
+   "The children stayed indoors, for they went swimming.",
+   "The children stayed indoors, for they were already outside."
+  ],
+  "a": 0,
+  "ex": "<b>For</b> means <i>because</i>. They stayed indoors <b>because</b> the weather was becoming dangerous — that makes sense.",
+  "t": "Lesson 7 – Conjunctions"
+ },
+ {
+  "type": "mc",
+  "q": "Choose the BEST conjunction to complete the sentence.<div class=\"psg\">\"Neither the class president __________ the vice president forgot to bring the attendance sheet.\"</div>",
+  "choices": [
+   "but",
+   "or",
+   "nor",
+   "so"
+  ],
+  "a": 2,
+  "ex": "<b>Neither</b> always goes with <b>nor</b>.",
+  "t": "Lesson 7 – Conjunctions"
+ },
+ {
+  "type": "mc",
+  "q": "Which of the following is an <b>independent clause</b>?",
+  "choices": [
+   "Although the rain continued throughout the afternoon",
+   "When the students arrived at school",
+   "The rescue workers distributed food and water.",
+   "Because the roads were covered with floodwater"
+  ],
+  "a": 2,
+  "ex": "It has a subject and verb and expresses a <b>complete thought</b>, so it can stand alone. The others start with <i>although, when, because</i> and are incomplete.",
+  "t": "Lesson 8 – Dependent & Independent Clauses"
+ },
+ {
+  "type": "mc",
+  "q": "Read the sentence.<div class=\"psg\">\"Although the weather was gloomy, the pupils continued their gardening activity.\"</div>Which part is the <b>dependent clause</b>?",
+  "choices": [
+   "The pupils continued their gardening activity.",
+   "Although the weather was gloomy",
+   "The gardening activity",
+   "The pupils continued"
+  ],
+  "a": 1,
+  "ex": "<b>Although the weather was gloomy</b> cannot stand alone — it needs the rest of the sentence.",
+  "t": "Lesson 8 – Dependent & Independent Clauses"
+ },
+ {
+  "type": "mc",
+  "q": "Read the paragraph.<div class=\"psg\">\"When the school bell rang, the students returned to their classrooms. They immediately prepared their notebooks because their teacher was about to begin the lesson.\"</div>Which pair consists of <b>independent clauses</b>?",
+  "choices": [
+   "When the school bell rang; because their teacher was about to begin the lesson",
+   "The students returned to their classrooms; They immediately prepared their notebooks",
+   "When the school bell rang; They immediately prepared their notebooks",
+   "Because their teacher was about to begin the lesson; the students returned to their classrooms"
+  ],
+  "a": 1,
+  "ex": "Both parts in B are complete thoughts. Clauses starting with <i>when</i> and <i>because</i> are dependent.",
+  "t": "Lesson 8 – Dependent & Independent Clauses"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence contains an <b>independent clause followed by a dependent clause</b>?",
+  "choices": [
+   "Before the program started, the guests arrived at the auditorium.",
+   "The guests arrived at the auditorium before the program started.",
+   "Because the program was exciting and enjoyable.",
+   "Although the guests arrived early."
+  ],
+  "a": 1,
+  "ex": "<b>The guests arrived at the auditorium</b> (independent) comes first, then <b>before the program started</b> (dependent). A has them in the opposite order.",
+  "t": "Lesson 8 – Dependent & Independent Clauses"
+ },
+ {
+  "type": "mc",
+  "q": "Why is the following group of words a <b>dependent clause</b>?<div class=\"psg\">\"Because the students worked together\"</div>",
+  "choices": [
+   "It expresses a complete thought and can stand alone.",
+   "It contains no subject and no verb.",
+   "It expresses an incomplete thought and needs an independent clause to complete its meaning.",
+   "It contains two independent clauses joined by a conjunction."
+  ],
+  "a": 2,
+  "ex": "It has a subject (<i>students</i>) and verb (<i>worked</i>), but the thought is <b>incomplete</b> — because they worked together, what happened?",
+  "t": "Lesson 8 – Dependent & Independent Clauses"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence is a <b>simple sentence</b>?",
+  "choices": [
+   "The students prepared their costumes, and they practiced their presentation.",
+   "Although the students were tired, they continued practicing.",
+   "The Grade 4 pupils decorated the classroom with colorful balloons.",
+   "The program ended early, so everyone went home."
+  ],
+  "a": 2,
+  "ex": "A simple sentence has only <b>one independent clause</b>. C has one subject–verb pair: <i>pupils decorated</i>.",
+  "t": "Lesson 9 – Simple & Compound Sentences"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence is a <b>compound sentence</b>?",
+  "choices": [
+   "My younger brother enjoys reading adventure books.",
+   "The pupils cleaned the classroom, and the teacher arranged the chairs.",
+   "Before the activity started, everyone prepared their materials.",
+   "The children played happily in the school playground."
+  ],
+  "a": 1,
+  "ex": "Two independent clauses (<i>The pupils cleaned…</i> / <i>the teacher arranged…</i>) joined by <b>, and</b>.",
+  "t": "Lesson 9 – Simple & Compound Sentences"
+ },
+ {
+  "type": "mc",
+  "q": "Read the sentences.<div class=\"psg\">I. The birds chirped loudly in the morning.<br>II. The sun rose, and the farmers prepared their fields.<br>III. Because the rain stopped, the children went outside.<br>IV. My mother and father cooked a delicious meal.</div>Which sentence is <b>compound</b>?",
+  "choices": [
+   "Sentence I",
+   "Sentence II",
+   "Sentence III",
+   "Sentence IV"
+  ],
+  "a": 1,
+  "ex": "Sentence II joins two independent clauses with <b>, and</b>. IV has two subjects but only one clause, so it is still simple.",
+  "t": "Lesson 9 – Simple & Compound Sentences"
+ },
+ {
+  "type": "mc",
+  "q": "Which sentence correctly combines the two independent clauses using an appropriate coordinating conjunction?<div class=\"psg\">\"The students wanted to join the contest. They practiced every afternoon.\"</div>",
+  "choices": [
+   "The students wanted to join the contest, but they practiced every afternoon.",
+   "The students wanted to join the contest, or they practiced every afternoon.",
+   "The students wanted to join the contest, so they practiced every afternoon.",
+   "The students wanted to join the contest, nor they practiced every afternoon."
+  ],
+  "a": 2,
+  "ex": "Practicing is the <b>result</b> of wanting to join, so use <b>so</b>.",
+  "t": "Lesson 9 – Simple & Compound Sentences"
+ },
+ {
+  "type": "mc",
+  "q": "Which statement BEST explains the difference between simple and compound sentences?",
+  "choices": [
+   "A simple sentence has one independent clause, while a compound sentence has two or more independent clauses joined appropriately.",
+   "A simple sentence has no verb, while a compound sentence has two verbs.",
+   "A simple sentence always contains fewer than five words, while a compound sentence contains more than five words.",
+   "A simple sentence contains only one subject, while a compound sentence always contains two subjects."
+  ],
+  "a": 0,
+  "ex": "Simple = <b>one</b> independent clause. Compound = <b>two or more</b> independent clauses joined by a comma + conjunction.",
+  "t": "Lesson 9 – Simple & Compound Sentences"
+ },
+ {
+  "type": "mc",
+  "q": "Read the passage.<div class=\"psg\">\"Last Saturday, our family visited the National Museum. We explored the different galleries, observed historical artifacts, and learned about the country's rich history. Before going home, we took pictures near the entrance.\"</div>Why is this passage considered a <b>recount</b> text?",
+  "choices": [
+   "It describes imaginary characters and magical events.",
+   "It retells a real experience in chronological order.",
+   "It explains how to make a museum model.",
+   "It tells a story about a talking historical artifact."
+  ],
+  "a": 1,
+  "ex": "A recount <b>retells a real experience</b> in the order it happened.",
+  "t": "Lesson 10 – Recount vs Narrative"
+ },
+ {
+  "type": "mc",
+  "q": "Which passage BEST demonstrates a <b>narrative</b> text?",
+  "choices": [
+   "Yesterday, I visited my grandmother and helped her prepare lunch.",
+   "Last month, our class joined a coastal cleanup activity.",
+   "A young prince discovered a golden key that could open a secret kingdom hidden beneath the sea.",
+   "During our field trip, we visited a science center and observed different experiments."
+  ],
+  "a": 2,
+  "ex": "A narrative tells a <b>story</b> with characters that may be made up. The others retell real experiences (recounts).",
+  "t": "Lesson 10 – Recount vs Narrative"
+ },
+ {
+  "type": "mc",
+  "q": "A student wrote the following paragraph:<div class=\"psg\">\"During our school outreach program, we visited a nearby community. First, we distributed food packs to the families. Next, we played games with the children. Finally, we helped clean the surrounding area. It was a meaningful experience because we learned the value of serving others.\"</div>Which element MOST clearly shows that the paragraph is a recount?",
+  "choices": [
+   "It includes magical characters.",
+   "It explains the steps in making food packs.",
+   "It presents events in the order they happened.",
+   "It describes a fictional adventure."
+  ],
+  "a": 2,
+  "ex": "<i>First, Next, Finally</i> show the events in <b>chronological order</b> — a key feature of a recount.",
+  "t": "Lesson 10 – Recount vs Narrative"
+ },
+ {
+  "type": "mc",
+  "q": "A classmate says, \"A recount and a narrative are exactly the same because both contain characters and events.\" Which response BEST evaluates the statement?",
+  "choices": [
+   "The statement is correct because both texts always describe imaginary situations.",
+   "The statement is incorrect because a recount retells real experiences, while a narrative tells a story that may include fictional events and characters.",
+   "The statement is correct because both texts always contain magical elements.",
+   "The statement is incorrect because a narrative never contains events or characters."
+  ],
+  "a": 1,
+  "ex": "Recount = <b>real</b> experience. Narrative = a story that <b>may be fictional</b>.",
+  "t": "Lesson 10 – Recount vs Narrative"
+ },
+ {
+  "type": "mc",
+  "q": "Your teacher asks you to write a <b>recount</b> about your most memorable holiday celebration. Which detail would be MOST appropriate to include?",
+  "choices": [
+   "A magical creature suddenly appeared and granted your family three wishes.",
+   "Your family traveled to a secret kingdom where everyone could fly.",
+   "Your family prepared traditional food, welcomed relatives, and shared gifts during the celebration.",
+   "A talking Christmas tree invited your family to live inside its branches."
+  ],
+  "a": 2,
+  "ex": "A recount includes only <b>real events</b> that happened. The others are magical.",
+  "t": "Lesson 10 – Recount vs Narrative"
+ },
+ {
+  "type": "mc",
+  "q": "Your class is creating a poster about proper waste disposal. Which image would be the MOST appropriate <b>factual</b> image?",
+  "choices": [
+   "A cartoon character throwing garbage into a magical volcano.",
+   "A real photograph showing people separating biodegradable and non-biodegradable waste into labeled bins.",
+   "An imaginary creature eating all the garbage in a neighborhood.",
+   "A drawing of a flying garbage truck collecting waste from the clouds."
+  ],
+  "a": 1,
+  "ex": "A <b>real photograph</b> of people actually segregating waste is a factual image.",
+  "t": "Lesson 11 – Visual Elements: Fact & Non-Fact Images"
+ },
+ {
+  "type": "mc",
+  "q": "A poster shows a real photograph of a polluted river filled with plastic bottles and garbage. What message does the image MOST effectively communicate?",
+  "choices": [
+   "Rivers are the best places to throw unwanted materials.",
+   "Plastic waste makes rivers cleaner and safer.",
+   "Improper waste disposal can pollute bodies of water and harm the environment.",
+   "Garbage naturally disappears when thrown into rivers."
+  ],
+  "a": 2,
+  "ex": "The photo shows the real effect of throwing garbage in rivers: <b>pollution and harm to the environment</b>.",
+  "t": "Lesson 11 – Visual Elements: Fact & Non-Fact Images"
+ },
+ {
+  "type": "mc",
+  "q": "Your group is creating an awareness poster about saving trees. Which image would BEST communicate a <b>factual</b> message?",
+  "choices": [
+   "A photograph of people planting seedlings in a community garden.",
+   "An illustration of a tree granting wishes to children.",
+   "A drawing of a tree walking around the neighborhood.",
+   "An imaginary forest where trees can speak and dance."
+  ],
+  "a": 0,
+  "ex": "A <b>photograph</b> of real people planting seedlings shows something that really happens.",
+  "t": "Lesson 11 – Visual Elements: Fact & Non-Fact Images"
+ },
+ {
+  "type": "mc",
+  "q": "Study the description of two images.<div class=\"psg\">Image A: a real photograph of a polar bear standing on a small piece of melting ice.<br>Image B: a cartoon Earth sweating under the hot sun.</div>Which statement BEST explains the difference between the two images?",
+  "choices": [
+   "Both images are factual because they show the exact temperature of the Earth.",
+   "Image A presents a realistic situation, while Image B uses an imaginative illustration to communicate a message about global warming.",
+   "Image A is fantasy because polar bears cannot live in cold places.",
+   "Image B is factual because the Earth can actually sweat like a human being."
+  ],
+  "a": 1,
+  "ex": "Image A is a <b>real photo</b> (factual). Image B is a <b>cartoon</b> (non-factual) but still sends a message about global warming.",
+  "t": "Lesson 11 – Visual Elements: Fact & Non-Fact Images"
+ },
+ {
+  "type": "mc",
+  "q": "A student examines two images showing a melting iceberg and a polar bear standing on a small piece of ice. Which conclusion is BEST supported by the images?",
+  "choices": [
+   "Polar bears can easily survive without their natural habitat.",
+   "Rising temperatures contribute to the melting of ice, which threatens the habitat of polar bears.",
+   "Polar bears are responsible for the melting of icebergs.",
+   "Global warming affects only animals living in cold environments."
+  ],
+  "a": 1,
+  "ex": "The melting ice shows that <b>rising temperatures</b> are destroying the polar bear's home.",
+  "t": "Lesson 11 – Visual Elements: Fact & Non-Fact Images"
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=(current.t?current.t+' · ':'')+(current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer');
+  $('qtext').innerHTML=current.q;
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Type the number here';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({t:current.t,q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Review the lesson and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev">${w.t?`<div class="type">${w.t}</div>`:''}<div class="q">${i+1}. ${w.q}</div><div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+<!-- EXAM MODE: answers are hidden until the end of the quiz -->
+<style>
+  .key{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .key.r{border-left:6px solid var(--green)} .key.w{border-left:6px solid var(--red)}
+  .key .q{font-weight:600;margin-bottom:6px}
+  .key .yr{color:var(--green);font-weight:600} .key .yw{color:var(--red);font-weight:600}
+  .key .ans{color:var(--green);font-weight:600} .key .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+</style>
+<script>
+(function(){
+  const FIL=document.documentElement.lang==='fil';
+  const L=FIL?{fin:'Tapusin ✔',key:'Lahat ng tanong at tamang sagot',you:'Iyong sagot',ans:'Tamang sagot',none:'(walang sagot)'}
+             :{fin:'Finish ✔',key:'All questions with the correct answers',you:'Your answer',ans:'Correct answer',none:'(no answer)'};
+  const SUBMIT=$('submitBtn').textContent;
+  let log=[];
+  const _start=startQuiz,_show=showQ,_submit=submitAns,_end=endQuiz;
+  startQuiz=function(){log=[];_start();};
+  showQ=function(){_show();$('pts').textContent='';$('submitBtn').textContent=idx===order.length-1?L.fin:SUBMIT;};
+  submitAns=function(){
+    let you,right,ok;
+    if(current.type==='num'){const v=$('numIn').value;you=v||L.none;right=String(current.a);ok=Number(v.replace(/,/g,''))===current.a;}
+    else{const ri=current.opts.findIndex(o=>o.ok);right=`${LET[ri]}. ${current.opts[ri].t}`;you=`${LET[selected]}. ${current.opts[selected].t}`;ok=current.opts[selected].ok;}
+    log.push({t:current.t,q:current.q,p:current.p,you,right,ok,ex:current.ex});
+    _submit();
+    nextQ();
+  };
+  endQuiz=function(){
+    _end();
+    $('review').innerHTML+=`<h2>${L.key}</h2>`+log.map((w,i)=>`<div class="key ${w.ok?'r':'w'}">${w.t?`<div class="type">${w.t}</div>`:''}<div class="q">${i+1}. ${w.q}</div>${w.p?`<div class="psg">${w.p}</div>`:''}<div class="${w.ok?'yr':'yw'}">${w.ok?'✔':'✘'} ${L.you}: ${w.you}</div>${w.ok?'':`<div class="ans">${L.ans}: ${w.right}</div>`}<div class="ex">${w.ex}</div></div>`).join('');
+  };
+})();
+</script>
+</body>
+</html>

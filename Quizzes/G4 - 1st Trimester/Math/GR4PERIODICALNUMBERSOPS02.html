@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Quiz: Numbers & Operations (Full Periodical Set)</title>
+<style>
+  :root {
+    --blue: #2E74B5;
+    --blue-dark: #1F4E79;
+    --green: #2e7d32;
+    --green-bg: #e8f5e9;
+    --red: #c62828;
+    --red-bg: #fdecea;
+    --gray-bg: #f4f6f8;
+    --border: #d7dee5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--gray-bg);
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 12px 60px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 640px;
+    padding: 28px 24px 32px;
+  }
+  h1 {
+    color: var(--blue-dark);
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+    text-align: center;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--blue);
+    font-weight: 600;
+    margin: 0 0 20px;
+    font-size: 1.05rem;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    background: var(--gray-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+  }
+  .meta-grid div span.label {
+    display: block;
+    color: #667;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .meta-grid div span.value {
+    font-weight: 600;
+    color: #222;
+  }
+  ul.instructions {
+    padding-left: 22px;
+    margin: 0 0 22px;
+    line-height: 1.6;
+  }
+  ul.instructions li { margin-bottom: 6px; }
+  .topics-covered {
+    background: #eaf2fa;
+    border: 1px solid #cfe0f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 0 0 22px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--blue-dark);
+  }
+  .topics-covered strong { color: #1a1a1a; }
+  .btn {
+    display: inline-block;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 26px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.06s ease, box-shadow 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(46,116,181,0.35);
+  }
+  .btn-primary:hover { background: var(--blue-dark); }
+  .btn-primary:disabled {
+    background: #a9c3d9;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .btn-secondary {
+    background: #fff;
+    color: var(--blue);
+    border: 2px solid var(--blue);
+  }
+  .btn-row { text-align: center; margin-top: 8px; }
+
+  /* Progress bar */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 10px;
+    background: var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 6px;
+    transition: width 0.25s ease;
+  }
+  .progress-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    white-space: nowrap;
+  }
+  .score-live {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--green);
+    white-space: nowrap;
+  }
+  .topic-tag {
+    display: inline-block;
+    background: #eaf2fa;
+    color: var(--blue-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .question-text {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0 0 18px;
+    color: #1a1a1a;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    font-size: 0.98rem;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .option:hover:not(.locked) { border-color: var(--blue); background: #f5faff; }
+  .option.selected { border-color: var(--blue); background: #eaf2fa; }
+  .option-letter {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gray-bg);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #556;
+  }
+  .option.selected .option-letter { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .option.correct { border-color: var(--green); background: var(--green-bg); }
+  .option.correct .option-letter { background: var(--green); border-color: var(--green); color: #fff; }
+  .option.incorrect { border-color: var(--red); background: var(--red-bg); }
+  .option.incorrect .option-letter { background: var(--red); border-color: var(--red); color: #fff; }
+  .option.locked { cursor: default; }
+
+  .feedback {
+    display: none;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: var(--green-bg); border: 1px solid #b7dfb9; color: #1b4d20; }
+  .feedback.incorrect-fb { background: var(--red-bg); border: 1px solid #f3b8b3; color: #7a1d1d; }
+  .feedback .fb-title { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+  /* Results */
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 8px solid var(--blue);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .score-circle .num { font-size: 2rem; font-weight: 800; color: var(--blue-dark); line-height: 1; }
+  .score-circle .den { font-size: 0.85rem; color: #667; margin-top: 2px; }
+  .score-msg {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: #333;
+  }
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .review-item .rtopic {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .review-item .rq { font-weight: 600; margin-bottom: 8px; }
+  .review-item .rline { font-size: 0.9rem; margin-bottom: 3px; }
+  .review-item .rline.wrong { color: var(--red); }
+  .review-item .rline.right { color: var(--green); }
+  .review-item .rexpl { font-size: 0.85rem; color: #556; margin-top: 6px; font-style: italic; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 480px) {
+    .card { padding: 20px 16px 26px; border-radius: 12px; }
+    .meta-grid { grid-template-columns: 1fr; }
+    .score-circle { width: 110px; height: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="app">
+
+  <!-- ============ START SCREEN ============ -->
+  <div id="start-screen">
+    <h1>Math Quiz</h1>
+    <p class="subtitle">Full Periodical Set: Numbers &amp; Operations</p>
+
+    <div class="meta-grid">
+      <div><span class="label">Subject</span><span class="value">Mathematics</span></div>
+      <div><span class="label">Grade Level</span><span class="value">Grade 4</span></div>
+      <div><span class="label">Coverage</span><span class="value">Periodical Exam Review</span></div>
+      <div><span class="label">Questions</span><span class="value">All 90 (10 per topic, no question bank)</span></div>
+    </div>
+
+    <ul class="instructions">
+      <li>This quiz has <strong>90 questions</strong> — all 10 questions from every one of the 9 topics below, every time (no random subset).</li>
+      <li>Topics appear in order (Reading &amp; Writing Numbers first, Word Problems last), but the 10 questions within each topic are shuffled every attempt.</li>
+      <li>Each question is <strong>multiple choice</strong> with 4 answer choices (A–D), also shuffled every attempt.</li>
+      <li>Answer one question at a time, then press <strong>Submit</strong> to check your answer.</li>
+      <li>You'll see right away whether you got it correct, along with a short explanation.</li>
+      <li>At the end, you'll get your final score and a review of any questions you missed.</li>
+      <li>Take your time — this is the full set. Good luck! 🧮</li>
+    </ul>
+
+    <div class="topics-covered">
+      <strong>Topics covered (10 questions each):</strong> Reading &amp; writing numbers up to 1,000,000 (standard, word, expanded form) · Place value &amp; value of digits under 10,000 · Comparing &amp; ordering numbers under 10,000 · Rounding off numbers under 10,000 · Addition &amp; subtraction of whole numbers under 10,000 · Estimating sums, differences, products, and quotients under 10,000 · Multiplication of whole numbers (products under 10,000) · Division of whole numbers (dividends under 10,000) · Word problems involving addition, subtraction, multiplication, and division, all under 10,000.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="start-btn" style="width:100%;">Start Quiz</button>
+    </div>
+  </div>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div id="quiz-screen" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">Q1 / 90</div>
+      <div class="score-live" id="score-live">Score: 0</div>
+    </div>
+    <div class="topic-tag" id="topic-tag">Topic</div>
+    <p class="question-text" id="question-text">Question text</p>
+    <div class="options" id="options-list"></div>
+    <div class="feedback" id="feedback">
+      <div class="fb-title" id="fb-title"></div>
+      <div id="fb-explanation"></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="action-btn" style="width:100%;" disabled>Submit</button>
+    </div>
+  </div>
+
+  <!-- ============ RESULTS SCREEN ============ -->
+  <div id="results-screen" class="hidden">
+    <h1>Quiz Complete!</h1>
+    <div class="score-circle">
+      <div class="num" id="score-num">0/90</div>
+      <div class="den">correct</div>
+    </div>
+    <p class="score-msg" id="score-msg"></p>
+    <div id="review-section"></div>
+    <div class="btn-row" style="margin-top:20px;">
+      <button class="btn btn-primary" id="retake-btn" style="width:100%;">Retake Quiz</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ======================================================================
+// QUESTION LIST: all 90 questions used every attempt (no question bank).
+// Grouped by topic in a fixed order (A -> J); shuffled WITHIN each topic
+// group, and answer options shuffled, on every attempt.
+// options[0] is ALWAYS the correct answer in source; shuffled at render time.
+// ======================================================================
+const QUESTION_LIST = [
+
+  // ===================== READING & WRITING NUMBERS (10) =====================
+  { topic: 'Reading & Writing Numbers', q: 'What is the word form of 452,918?',
+    options: ['four hundred fifty-two thousand nine hundred eighteen', 'four hundred fifty-two thousand nine hundred eighty', 'four hundred fifty-five thousand nine hundred eighteen', 'four hundred fifty-two thousand nine hundred eleven'],
+    explanation: '452,918 is read group by group, from left to right: four hundred fifty-two thousand nine hundred eighteen.' },
+  { topic: 'Reading & Writing Numbers', q: 'What is the word form of 800,050?',
+    options: ['eight hundred thousand fifty', 'eight hundred thousand five hundred', 'eight hundred thousand fifteen', 'eighty thousand fifty'],
+    explanation: '800,050 is read group by group, from left to right: eight hundred thousand fifty.' },
+  { topic: 'Reading & Writing Numbers', q: 'Which number is written as "three hundred twenty-six thousand fourteen" in standard form?',
+    options: ['326,014', '326,140', '320,614', '326,004'],
+    explanation: '"three hundred twenty-six thousand fourteen" is 326,014 in standard form: 300,000 + 20,000 + 6,000 + 14 = 326,014.' },
+  { topic: 'Reading & Writing Numbers', q: 'Which number is written as "seven hundred thousand nine hundred" in standard form?',
+    options: ['700,900', '790,000', '700,090', '709,000'],
+    explanation: '"seven hundred thousand nine hundred" is 700,900 in standard form: 700,000 + 900 = 700,900.' },
+  { topic: 'Reading & Writing Numbers', q: 'What is the expanded form of 519,340?',
+    options: ['500,000 + 10,000 + 9,000 + 300 + 40', '500,000 + 10,000 + 9,000 + 300 + 4', '500,000 + 19,000 + 300 + 40', '500,000 + 10,000 + 9,000 + 340'],
+    explanation: 'Write each non-zero digit as digit × place value: 500,000 + 10,000 + 9,000 + 300 + 40.' },
+  { topic: 'Reading & Writing Numbers', q: 'Which number in standard form equals 600,000 + 70,000 + 900 + 8?',
+    options: ['670,908', '670,980', '607,908', '670,918'],
+    explanation: 'Add the values: 600,000 + 70,000 + 900 + 8 = 670,908.' },
+  { topic: 'Reading & Writing Numbers', q: 'What is the word form of 1,000,000?',
+    options: ['one million', 'one million one', 'ten hundred thousand', 'one hundred thousand'],
+    explanation: '1,000,000 is read group by group, from left to right: one million.' },
+  { topic: 'Reading & Writing Numbers', q: 'Which number is written as "two hundred eighteen thousand six hundred five" in standard form?',
+    options: ['218,605', '218,065', '281,605', '218,650'],
+    explanation: '"two hundred eighteen thousand six hundred five" is 218,605 in standard form: 200,000 + 18,000 + 600 + 5 = 218,605.' },
+  { topic: 'Reading & Writing Numbers', q: 'What is the expanded form of 905,020?',
+    options: ['900,000 + 5,000 + 20', '900,000 + 5,000 + 200', '900,000 + 50,000 + 20', '90,000 + 5,000 + 20'],
+    explanation: 'Write each non-zero digit as digit × place value: 900,000 + 5,000 + 20.' },
+  { topic: 'Reading & Writing Numbers', q: 'Which number is written as "nine hundred thousand seven hundred" in standard form?',
+    options: ['900,700', '907,000', '900,070', '909,700'],
+    explanation: '"nine hundred thousand seven hundred" is 900,700 in standard form: 900,000 + 700 = 900,700.' },
+
+  // ===================== PLACE VALUE & VALUE OF DIGITS (10) =====================
+  { topic: 'Place Value & Value of Digits', q: 'What is the PLACE VALUE of the digit 7 in 3,517?',
+    options: ['ones', 'tens', 'hundreds', 'thousands'],
+    explanation: 'In 3,517, the digit 7 sits in the ones place.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the PLACE VALUE of the digit 6 in 8,362?',
+    options: ['tens', 'ones', 'hundreds', 'thousands'],
+    explanation: 'In 8,362, the digit 6 sits in the tens place.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the PLACE VALUE of the digit 4 in 6,417?',
+    options: ['hundreds', 'tens', 'thousands', 'ones'],
+    explanation: 'In 6,417, the digit 4 sits in the hundreds place.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the PLACE VALUE of the digit 9 in 9,214?',
+    options: ['thousands', 'hundreds', 'tens', 'ones'],
+    explanation: 'In 9,214, the digit 9 sits in the thousands place.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the PLACE VALUE of the digit 8 in 5,183?',
+    options: ['tens', 'hundreds', 'ones', 'thousands'],
+    explanation: 'In 5,183, the digit 8 sits in the tens place.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the VALUE of the digit 5 in 2,835?',
+    options: ['5', '50', '500', '5,000'],
+    explanation: 'The digit 5 in 2,835 is in the ones place, so its value is 5.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the VALUE of the digit 7 in 4,271?',
+    options: ['70', '7', '700', '7,000'],
+    explanation: 'The digit 7 in 4,271 is in the tens place, so its value is 7 × 10 = 70.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the VALUE of the digit 6 in 1,634?',
+    options: ['600', '60', '6,000', '6'],
+    explanation: 'The digit 6 in 1,634 is in the hundreds place, so its value is 6 × 100 = 600.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the VALUE of the digit 3 in 3,891?',
+    options: ['3,000', '300', '30', '3'],
+    explanation: 'The digit 3 in 3,891 is in the thousands place, so its value is 3 × 1,000 = 3,000.' },
+  { topic: 'Place Value & Value of Digits', q: 'What is the VALUE of the digit 9 in 6,594?',
+    options: ['900', '90', '9,000', '9'],
+    explanation: 'The digit 9 in 6,594 is in the hundreds place, so its value is 9 × 100 = 900.' },
+
+  // ===================== COMPARING & ORDERING NUMBERS (10) =====================
+  { topic: 'Comparing & Ordering Numbers', q: 'Which symbol correctly compares 2,568 ___ 2,586?',
+    options: ['<', '>', '=', '≠'],
+    explanation: '2,568 is less than 2,586, so the correct symbol is <.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Which symbol correctly compares 7,058 ___ 7,580?',
+    options: ['<', '>', '=', '≠'],
+    explanation: '7,058 is less than 7,580, so the correct symbol is <.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Which symbol correctly compares 8,431 ___ 843?',
+    options: ['>', '<', '=', '≠'],
+    explanation: '8,431 is greater than 843, so the correct symbol is >.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Which symbol correctly compares 9,000 ___ 8,998?',
+    options: ['>', '<', '=', '≠'],
+    explanation: '9,000 is greater than 8,998, so the correct symbol is >.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Which of these numbers is the GREATEST: 6,283, 6,238, 6,823, 6,328?',
+    options: ['6,823', '6,283', '6,238', '6,328'],
+    explanation: 'Compare digit by digit from the left. 6,823 has the largest value when compared place by place, making it the greatest.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Which of these numbers is the LEAST: 3,975, 3,957, 3,795, 3,759?',
+    options: ['3,759', '3,975', '3,957', '3,795'],
+    explanation: 'Compare digit by digit from the left. 3,759 has the smallest value when compared place by place, making it the least.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Which list shows 6,283, 2,683, 8,263, 2,863 arranged from LEAST to GREATEST (ascending order)?',
+    options: ['2,683, 2,863, 6,283, 8,263', '8,263, 6,283, 2,863, 2,683', '8,263, 2,863, 2,683, 6,283', '2,863, 2,683, 6,283, 8,263'],
+    explanation: 'Arranged from least to greatest: 2,683, 2,863, 6,283, 8,263.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Which list shows 1,584, 1,845, 1,458, 1,548 arranged from GREATEST to LEAST (descending order)?',
+    options: ['1,845, 1,584, 1,548, 1,458', '1,845, 1,548, 1,584, 1,458', '1,584, 1,845, 1,548, 1,458', '1,584, 1,548, 1,845, 1,458'],
+    explanation: 'Arranged from greatest to least: 1,845, 1,584, 1,548, 1,458.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Which is TRUE about 764 and 1,200?',
+    options: ['764 < 1,200', '764 > 1,200', '764 = 1,200', '1,200 < 764'],
+    explanation: '1,200 has 4 digits while 764 has only 3 digits, so 1,200 is greater: 764 < 1,200.' },
+  { topic: 'Comparing & Ordering Numbers', q: 'Zita is ordering four numbers from least to greatest. What should she compare first?',
+    options: ['The digits in the highest place value (leftmost digit) of each number', 'The digits in the ones place of each number', 'How many even digits each number has', 'The last digit written in each number'],
+    explanation: 'To compare multi-digit numbers, always start by comparing the digits in the highest (leftmost) place value first, then move right only if there\'s a tie.' },
+
+  // ===================== ROUNDING OFF NUMBERS (10) =====================
+  { topic: 'Rounding Off Numbers', q: 'Round 4,382 to the nearest ten.',
+    options: ['4,380', '4,390', '4,400', '4,370'],
+    explanation: 'Look at the digit to the right of the tens place. Since it is less than 5, 4,382 rounds to 4,380.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 7,650 to the nearest hundred.',
+    options: ['7,700', '7,600', '7,750', '7,800'],
+    explanation: 'Look at the digit to the right of the hundreds place. Since it is 5 or more, 7,650 rounds to 7,700.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 3,148 to the nearest thousand.',
+    options: ['3,000', '4,000', '3,100', '3,200'],
+    explanation: 'Look at the digit to the right of the thousands place. Since it is less than 5, 3,148 rounds to 3,000.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 6,725 to the nearest ten.',
+    options: ['6,730', '6,720', '6,700', '6,740'],
+    explanation: 'Look at the digit to the right of the tens place. Since it is 5 or more, 6,725 rounds to 6,730.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 2,839 to the nearest hundred.',
+    options: ['2,800', '2,900', '2,840', '2,700'],
+    explanation: 'Look at the digit to the right of the hundreds place. Since it is less than 5, 2,839 rounds to 2,800.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 5,500 to the nearest thousand.',
+    options: ['6,000', '5,000', '5,600', '4,000'],
+    explanation: 'Look at the digit to the right of the thousands place. Since it is 5 or more, 5,500 rounds to 6,000.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 8,047 to the nearest ten.',
+    options: ['8,050', '8,040', '8,100', '8,000'],
+    explanation: 'Look at the digit to the right of the tens place. Since it is 5 or more, 8,047 rounds to 8,050.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 1,962 to the nearest hundred.',
+    options: ['2,000', '1,900', '1,960', '2,100'],
+    explanation: 'Look at the digit to the right of the hundreds place. Since it is 5 or more, 1,962 rounds to 2,000.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 9,204 to the nearest thousand.',
+    options: ['9,000', '9,300', '9,200', '8,000'],
+    explanation: 'Look at the digit to the right of the thousands place. Since it is less than 5, 9,204 rounds to 9,000.' },
+  { topic: 'Rounding Off Numbers', q: 'Round 4,275 to the nearest ten.',
+    options: ['4,280', '4,270', '4,300', '4,200'],
+    explanation: 'Look at the digit to the right of the tens place. Since it is 5 or more, 4,275 rounds to 4,280.' },
+
+  // ===================== ADDITION & SUBTRACTION (10) =====================
+  { topic: 'Addition & Subtraction', q: 'Add: 3,215 + 2,847 = ?',
+    options: ['6,062', '5,962', '6,162', '6,052'],
+    explanation: '3,215 + 2,847 = 6,062.' },
+  { topic: 'Addition & Subtraction', q: 'Add: 1,678 + 2,893 = ?',
+    options: ['4,571', '4,471', '4,671', '4,561'],
+    explanation: '1,678 + 2,893 = 4,571.' },
+  { topic: 'Addition & Subtraction', q: 'Add: 2,940 + 3,157 = ?',
+    options: ['6,097', '5,997', '6,197', '6,087'],
+    explanation: '2,940 + 3,157 = 6,097.' },
+  { topic: 'Addition & Subtraction', q: 'Add: 4,372 + 1,456 = ?',
+    options: ['5,828', '5,728', '5,928', '5,818'],
+    explanation: '4,372 + 1,456 = 5,828.' },
+  { topic: 'Addition & Subtraction', q: 'Add: 753 + 924 = ?',
+    options: ['1,677', '1,577', '1,777', '1,667'],
+    explanation: '753 + 924 = 1,677.' },
+  { topic: 'Addition & Subtraction', q: 'Subtract: 8,000 − 3,719 = ?',
+    options: ['4,281', '4,271', '4,291', '4,181'],
+    explanation: '8,000 − 3,719 = 4,281.' },
+  { topic: 'Addition & Subtraction', q: 'Subtract: 6,213 − 2,847 = ?',
+    options: ['3,366', '3,356', '3,376', '3,466'],
+    explanation: '6,213 − 2,847 = 3,366.' },
+  { topic: 'Addition & Subtraction', q: 'Subtract: 9,128 − 4,597 = ?',
+    options: ['4,531', '4,521', '4,541', '4,431'],
+    explanation: '9,128 − 4,597 = 4,531.' },
+  { topic: 'Addition & Subtraction', q: 'Subtract: 7,000 − 2,431 = ?',
+    options: ['4,569', '4,559', '4,579', '4,669'],
+    explanation: '7,000 − 2,431 = 4,569.' },
+  { topic: 'Addition & Subtraction', q: 'Subtract: 5,394 − 1,793 = ?',
+    options: ['3,601', '3,591', '3,611', '3,701'],
+    explanation: '5,394 − 1,793 = 3,601.' },
+
+  // ===================== ESTIMATING SUM, DIFFERENCE, PRODUCT, QUOTIENT (10) =====================
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the sum of 2,371 + 1,634 by rounding each number to its highest place value.',
+    options: ['4,000', '3,000', '5,000', '6,000'],
+    explanation: 'Round 2,371 to 2,000 and 1,634 to 2,000. Estimated sum = 2,000 + 2,000 = 4,000.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the sum of 3,268 + 4,542 by rounding each number to its highest place value.',
+    options: ['8,000', '7,000', '9,000', '6,000'],
+    explanation: 'Round 3,268 to 3,000 and 4,542 to 5,000. Estimated sum = 3,000 + 5,000 = 8,000.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the difference of 8,192 − 3,486 by rounding each number to its highest place value.',
+    options: ['5,000', '6,000', '4,000', '3,000'],
+    explanation: 'Round 8,192 to 8,000 and 3,486 to 3,000. Estimated difference = 8,000 − 3,000 = 5,000.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the difference of 7,249 − 2,175 by rounding each number to its highest place value.',
+    options: ['5,000', '4,000', '6,000', '3,000'],
+    explanation: 'Round 7,249 to 7,000 and 2,175 to 2,000. Estimated difference = 7,000 − 2,000 = 5,000.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the product of 312 × 24 by rounding each factor to its highest place value.',
+    options: ['6,000', '7,000', '5,000', '8,000'],
+    explanation: 'Round 312 to 300 and 24 to 20. Estimated product = 300 × 20 = 6,000.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the product of 216 × 43 by rounding each factor to its highest place value.',
+    options: ['8,000', '9,000', '7,000', '6,000'],
+    explanation: 'Round 216 to 200 and 43 to 40. Estimated product = 200 × 40 = 8,000.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the product of 1,102 × 8 by rounding the larger factor to its highest place value.',
+    options: ['8,000', '9,000', '7,000', '6,000'],
+    explanation: 'Round 1,102 to 1,000. Estimated product = 1,000 × 8 = 8,000.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the quotient of 2,100 ÷ 68 using compatible numbers (round the divisor to its highest place value first).',
+    options: ['30', '300', '35', '25'],
+    explanation: 'Round 68 to 70. Since 2,100 already divides evenly by 70, the estimated quotient = 2,100 ÷ 70 = 30.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the quotient of 7,200 ÷ 79 using compatible numbers (round the divisor to its highest place value first).',
+    options: ['90', '900', '95', '85'],
+    explanation: 'Round 79 to 80. Since 7,200 already divides evenly by 80, the estimated quotient = 7,200 ÷ 80 = 90.' },
+  { topic: 'Estimating Sum, Difference, Product, Quotient', q: 'Estimate the quotient of 5,600 ÷ 74 using compatible numbers (round the divisor to its highest place value first).',
+    options: ['80', '800', '85', '75'],
+    explanation: 'Round 74 to 70. Since 5,600 already divides evenly by 70, the estimated quotient = 5,600 ÷ 70 = 80.' },
+
+  // ===================== MULTIPLICATION OF WHOLE NUMBERS (10) =====================
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 312 × 6 = ?',
+    options: ['1,872', '1,862', '1,772', '1,882'],
+    explanation: '312 × 6 = 1,872.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 128 × 7 = ?',
+    options: ['896', '886', '906', '796'],
+    explanation: '128 × 7 = 896.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 45 × 84 = ?',
+    options: ['3,780', '3,770', '3,880', '3,680'],
+    explanation: '45 × 84 = 3,780.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 263 × 15 = ?',
+    options: ['3,945', '3,935', '3,845', '4,045'],
+    explanation: '263 × 15 = 3,945.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 37 × 96 = ?',
+    options: ['3,552', '3,542', '3,452', '3,652'],
+    explanation: '37 × 96 = 3,552.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 52 × 63 = ?',
+    options: ['3,276', '3,266', '3,176', '3,376'],
+    explanation: '52 × 63 = 3,276.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 184 × 24 = ?',
+    options: ['4,416', '4,406', '4,316', '4,516'],
+    explanation: '184 × 24 = 4,416.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 612 × 9 = ?',
+    options: ['5,508', '5,498', '5,408', '5,608'],
+    explanation: '612 × 9 = 5,508.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 73 × 45 = ?',
+    options: ['3,285', '3,275', '3,185', '3,385'],
+    explanation: '73 × 45 = 3,285.' },
+  { topic: 'Multiplication of Whole Numbers', q: 'Multiply: 908 × 6 = ?',
+    options: ['5,448', '5,438', '5,348', '5,548'],
+    explanation: '908 × 6 = 5,448.' },
+
+  // ===================== DIVISION OF WHOLE NUMBERS (10) =====================
+  { topic: 'Division of Whole Numbers', q: 'Divide: 896 ÷ 4 = ?',
+    options: ['224', '223', '225', '214'],
+    explanation: '896 ÷ 4 = 224 exactly, since 4 × 224 = 896.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 975 ÷ 5 = ?',
+    options: ['195', '196', '185', '194'],
+    explanation: '975 ÷ 5 = 195 exactly, since 5 × 195 = 975.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 627 ÷ 8 = ?',
+    options: ['78 remainder 3', '77 remainder 3', '78 remainder 4', '79 remainder 3'],
+    explanation: '8 × 78 = 624, and 627 − 624 = 3. So 627 ÷ 8 = 78 remainder 3.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 2,192 ÷ 8 = ?',
+    options: ['274', '273', '284', '264'],
+    explanation: '2,192 ÷ 8 = 274 exactly, since 8 × 274 = 2,192.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 825 ÷ 15 = ?',
+    options: ['55', '56', '54', '65'],
+    explanation: '825 ÷ 15 = 55 exactly, since 15 × 55 = 825.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 3,758 ÷ 6 = ?',
+    options: ['626 remainder 2', '627 remainder 2', '625 remainder 2', '626 remainder 3'],
+    explanation: '6 × 626 = 3,756, and 3,758 − 3,756 = 2. So 3,758 ÷ 6 = 626 remainder 2.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 4,328 ÷ 9 = ?',
+    options: ['480 remainder 8', '481 remainder 8', '480 remainder 7', '479 remainder 8'],
+    explanation: '9 × 480 = 4,320, and 4,328 − 4,320 = 8. So 4,328 ÷ 9 = 480 remainder 8.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 3,824 ÷ 24 = ?',
+    options: ['159 remainder 8', '158 remainder 8', '159 remainder 7', '160 remainder 8'],
+    explanation: '24 × 159 = 3,816, and 3,824 − 3,816 = 8. So 3,824 ÷ 24 = 159 remainder 8.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 9,350 ÷ 5 = ?',
+    options: ['1,870', '1,875', '1,860', '1,871'],
+    explanation: '9,350 ÷ 5 = 1,870 exactly, since 5 × 1,870 = 9,350.' },
+  { topic: 'Division of Whole Numbers', q: 'Divide: 4,173 ÷ 7 = ?',
+    options: ['596 remainder 1', '595 remainder 1', '596 remainder 2', '597 remainder 1'],
+    explanation: '7 × 596 = 4,172, and 4,173 − 4,172 = 1. So 4,173 ÷ 7 = 596 remainder 1.' },
+
+  // ===================== WORD PROBLEMS (10) =====================
+  { topic: 'Word Problems', q: 'A basketball league had 2,146 ticket sales for the morning games and 1,589 for the afternoon games. How many tickets were sold in all?',
+    options: ['3,735', '3,725', '3,835', '3,635'],
+    explanation: 'Total tickets sold = 2,146 + 1,589 = 3,735.' },
+  { topic: 'Word Problems', q: 'A school collected 1,763 kilograms of used paper in week 1, 2,084 kilograms in week 2, and 1,419 kilograms in week 3. How many kilograms were collected in all three weeks?',
+    options: ['5,266', '5,166', '5,366', '5,256'],
+    explanation: 'Total paper collected = 1,763 + 2,084 + 1,419 = 5,266.' },
+  { topic: 'Word Problems', q: 'A town fiesta expects 3,600 guests. So far, 1,783 guests have arrived. How many guests have NOT yet arrived?',
+    options: ['1,817', '1,917', '1,717', '1,827'],
+    explanation: 'Guests who have not yet arrived = 3,600 − 1,783 = 1,817.' },
+  { topic: 'Word Problems', q: 'A classroom fund started with ₱4,800. So far, ₱2,623 has been spent on supplies. How much of the fund is left?',
+    options: ['2,177', '2,277', '2,077', '2,187'],
+    explanation: 'Fund remaining = ₱4,800 − ₱2,623 = ₱2,177.' },
+  { topic: 'Word Problems', q: 'A grocery store received 38 crates of bottled water. Each crate holds 45 bottles. How many bottles are there in all?',
+    options: ['1,710', '1,700', '1,610', '1,715'],
+    explanation: 'Total bottles = 38 × 45 = 1,710.' },
+  { topic: 'Word Problems', q: 'A printing press produces 145 storybooks every week. How many storybooks does it produce in 36 weeks?',
+    options: ['5,220', '5,120', '5,300', '5,210'],
+    explanation: 'Total storybooks = 145 × 36 = 5,220.' },
+  { topic: 'Word Problems', q: 'A total of 9,576 school supplies will be divided equally among 36 classrooms. How many supplies will each classroom receive?',
+    options: ['266', '267', '265', '276'],
+    explanation: 'Supplies per classroom = 9,576 ÷ 36 = 266.' },
+  { topic: 'Word Problems', q: 'A supplier has 6,248 pencils to pack equally into 18 boxes. How many pencils go in each box, and how many pencils are left over?',
+    options: ['347 pencils each, with 2 pencils left over', '348 pencils each, with 2 pencils left over', '347 pencils each, with 3 pencils left over', '346 pencils each, with 2 pencils left over'],
+    explanation: '6,248 ÷ 18 = 347 remainder 2. Each box gets 347 pencils, and 2 pencils are left over.' },
+  { topic: 'Word Problems', q: 'A vegetable vendor has 28 sacks of onions with 65 onions in each sack, plus 213 loose onions. How many onions does the vendor have in all?',
+    options: ['2,033', '1,820', '2,098', '1,968'],
+    explanation: 'Onions in sacks = 28 × 65 = 1,820. Add the loose onions: 1,820 + 213 = 2,033.' },
+  { topic: 'Word Problems', q: 'A canteen earned ₱2,480 on Friday and ₱1,920 on Saturday. If it wants to spread this two-day total evenly across 4 days for its weekly report, what would the average daily amount be?',
+    options: ['1,100', '1,110', '1,090', '1,200'],
+    explanation: 'Two-day total = ₱2,480 + ₱1,920 = ₱4,400. Average per day = ₱4,400 ÷ 4 = ₱1,100.' },
+];
+
+const TOPIC_ORDER = [
+  "Reading & Writing Numbers",
+  "Place Value & Value of Digits",
+  "Comparing & Ordering Numbers",
+  "Rounding Off Numbers",
+  "Addition & Subtraction",
+  "Estimating Sum, Difference, Product, Quotient",
+  "Multiplication of Whole Numbers",
+  "Division of Whole Numbers",
+  "Word Problems"
+];
+
+const TOTAL_QUESTIONS = QUESTION_LIST.length;
+
+// ---------- State ----------
+let quizQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let missed = [];
+let answeredThisQuestion = false;
+let selectedOptionIndex = null;
+
+// ---------- Helpers ----------
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQuiz() {
+  // Group all questions by topic, preserving TOPIC_ORDER, shuffling within each group.
+  const byTopic = {};
+  QUESTION_LIST.forEach(item => {
+    if (!byTopic[item.topic]) byTopic[item.topic] = [];
+    byTopic[item.topic].push(item);
+  });
+
+  let ordered = [];
+  TOPIC_ORDER.forEach(topic => {
+    if (byTopic[topic]) {
+      ordered = ordered.concat(shuffleArray(byTopic[topic]));
+    }
+  });
+  // Include any topic not explicitly listed (safety net), shuffled within itself.
+  Object.keys(byTopic).forEach(topic => {
+    if (!TOPIC_ORDER.includes(topic)) {
+      ordered = ordered.concat(shuffleArray(byTopic[topic]));
+    }
+  });
+
+  quizQuestions = ordered.map(item => {
+    const optionOrder = shuffleArray([0, 1, 2, 3]);
+    const shuffledOptions = optionOrder.map(i => item.options[i]);
+    const correctIndex = optionOrder.indexOf(0);
+    return {
+      topic: item.topic,
+      q: item.q,
+      options: shuffledOptions,
+      correctIndex: correctIndex,
+      explanation: item.explanation
+    };
+  });
+  currentIndex = 0;
+  score = 0;
+  missed = [];
+}
+
+// ---------- DOM refs ----------
+const startScreen = document.getElementById('start-screen');
+const quizScreen = document.getElementById('quiz-screen');
+const resultsScreen = document.getElementById('results-screen');
+
+const progressFill = document.getElementById('progress-fill');
+const progressLabel = document.getElementById('progress-label');
+const scoreLive = document.getElementById('score-live');
+const topicTag = document.getElementById('topic-tag');
+const questionText = document.getElementById('question-text');
+const optionsList = document.getElementById('options-list');
+const feedback = document.getElementById('feedback');
+const fbTitle = document.getElementById('fb-title');
+const fbExplanation = document.getElementById('fb-explanation');
+const actionBtn = document.getElementById('action-btn');
+
+document.getElementById('start-btn').addEventListener('click', () => {
+  buildQuiz();
+  startScreen.classList.add('hidden');
+  quizScreen.classList.remove('hidden');
+  resultsScreen.classList.add('hidden');
+  renderQuestion();
+});
+
+document.getElementById('retake-btn').addEventListener('click', () => {
+  buildQuiz();
+  resultsScreen.classList.add('hidden');
+  quizScreen.classList.remove('hidden');
+  renderQuestion();
+});
+
+function renderQuestion() {
+  answeredThisQuestion = false;
+  selectedOptionIndex = null;
+  const item = quizQuestions[currentIndex];
+
+  progressFill.style.width = ((currentIndex) / TOTAL_QUESTIONS * 100) + '%';
+  progressLabel.textContent = 'Q' + (currentIndex + 1) + ' / ' + TOTAL_QUESTIONS;
+  scoreLive.textContent = 'Score: ' + score;
+  topicTag.textContent = item.topic;
+  questionText.textContent = item.q;
+
+  optionsList.innerHTML = '';
+  item.options.forEach((opt, idx) => {
+    const div = document.createElement('div');
+    div.className = 'option';
+    div.dataset.idx = idx;
+    const letter = String.fromCharCode(65 + idx);
+    div.innerHTML = '<div class="option-letter">' + letter + '</div><div class="option-text"></div>';
+    div.querySelector('.option-text').textContent = opt;
+    div.addEventListener('click', () => selectOption(idx));
+    optionsList.appendChild(div);
+  });
+
+  feedback.classList.remove('show', 'correct-fb', 'incorrect-fb');
+  actionBtn.textContent = 'Submit';
+  actionBtn.disabled = true;
+  actionBtn.onclick = handleSubmit;
+}
+
+function selectOption(idx) {
+  if (answeredThisQuestion) return;
+  selectedOptionIndex = idx;
+  [...optionsList.children].forEach(el => el.classList.remove('selected'));
+  optionsList.children[idx].classList.add('selected');
+  actionBtn.disabled = false;
+}
+
+function handleSubmit() {
+  if (selectedOptionIndex === null || answeredThisQuestion) return;
+  answeredThisQuestion = true;
+  const item = quizQuestions[currentIndex];
+  const isCorrect = selectedOptionIndex === item.correctIndex;
+
+  [...optionsList.children].forEach((el, idx) => {
+    el.classList.add('locked');
+    if (idx === item.correctIndex) el.classList.add('correct');
+    else if (idx === selectedOptionIndex) el.classList.add('incorrect');
+  });
+
+  feedback.classList.add('show');
+  if (isCorrect) {
+    score++;
+    feedback.classList.add('correct-fb');
+    feedback.classList.remove('incorrect-fb');
+    fbTitle.innerHTML = '✅ Correct!';
+  } else {
+    missed.push({
+      topic: item.topic,
+      q: item.q,
+      yourAnswer: item.options[selectedOptionIndex],
+      correctAnswer: item.options[item.correctIndex],
+      explanation: item.explanation
+    });
+    feedback.classList.add('incorrect-fb');
+    feedback.classList.remove('correct-fb');
+    fbTitle.textContent = '❌ Not quite — the correct answer is: ' + item.options[item.correctIndex];
+  }
+  fbExplanation.textContent = item.explanation;
+  scoreLive.textContent = 'Score: ' + score;
+
+  actionBtn.textContent = (currentIndex === TOTAL_QUESTIONS - 1) ? 'See Results' : 'Next Question';
+  actionBtn.disabled = false;
+  actionBtn.onclick = handleNext;
+}
+
+function handleNext() {
+  currentIndex++;
+  if (currentIndex >= TOTAL_QUESTIONS) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  progressFill.style.width = '100%';
+  quizScreen.classList.add('hidden');
+  resultsScreen.classList.remove('hidden');
+
+  document.getElementById('score-num').textContent = score + '/' + TOTAL_QUESTIONS;
+  const pct = Math.round((score / TOTAL_QUESTIONS) * 100);
+  let msg;
+  if (pct === 100) msg = "Perfect score! You're ready for your periodical exam! 🌟";
+  else if (pct >= 80) msg = "Great job! You have a strong grasp of numbers and operations.";
+  else if (pct >= 60) msg = "Good effort! Review the topics below to strengthen your understanding.";
+  else msg = "Keep practicing! Review the explanations below and try again.";
+  document.getElementById('score-msg').textContent = msg + ' (' + pct + '%)';
+
+  const reviewSection = document.getElementById('review-section');
+  reviewSection.innerHTML = '';
+  if (missed.length === 0) {
+    const p = document.createElement('p');
+    p.style.textAlign = 'center';
+    p.style.color = '#2e7d32';
+    p.style.fontWeight = '600';
+    p.textContent = 'No mistakes — amazing work!';
+    reviewSection.appendChild(p);
+  } else {
+    const heading = document.createElement('h2');
+    heading.style.fontSize = '1.05rem';
+    heading.style.color = '#1F4E79';
+    heading.textContent = 'Review: Questions You Missed (' + missed.length + ')';
+    reviewSection.appendChild(heading);
+
+    missed.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      const rtopic = document.createElement('div');
+      rtopic.className = 'rtopic';
+      rtopic.textContent = m.topic;
+      const rq = document.createElement('div');
+      rq.className = 'rq';
+      rq.textContent = m.q;
+      const rlineWrong = document.createElement('div');
+      rlineWrong.className = 'rline wrong';
+      rlineWrong.textContent = 'Your answer: ' + m.yourAnswer;
+      const rlineRight = document.createElement('div');
+      rlineRight.className = 'rline right';
+      rlineRight.textContent = 'Correct answer: ' + m.correctAnswer;
+      const rexpl = document.createElement('div');
+      rexpl.className = 'rexpl';
+      rexpl.textContent = m.explanation;
+      div.appendChild(rtopic);
+      div.appendChild(rq);
+      div.appendChild(rlineWrong);
+      div.appendChild(rlineRight);
+      div.appendChild(rexpl);
+      reviewSection.appendChild(div);
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagsusulit: Pandiwa – Paglalapi, Pawatas, Perpektibo at Katatapos</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .psg{border:2px solid #374151;border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#fafafa;font-size:1rem}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Filipino</span><span class="tag">Grade 4</span><span class="tag">Aralin 3</span><span class="tag">Pandiwa</span>
+    <h1>Pagsusulit: Pandiwa – Paglalapi, Pawatas, Perpektibo at Katatapos</h1>
+    <p>Pagsusulit tungkol sa <b>pandiwa</b>: tamang pagbuo gamit ang <b>salitang-ugat at mga panlaping makadiwa</b> (unlapi, gitlapi, hulapi, kabilaan, laguhan), <b>pandiwang pawatas</b>, <b>perpektibo</b> at <b>perpektibong katatapos</b>.</p>
+    <ul class="info">
+      <li>May <b>25 tanong</b>: pagpipilian (A–D) at Tama o Mali.</li>
+      <li>Isang tanong lamang ang makikita sa bawat pahina.</li>
+      <li>Basahing mabuti ang talata sa loob ng kahon kung mayroon.</li>
+      <li>Pumili ng sagot, pagkatapos ay pindutin ang <b>Isumite</b>.</li>
+      <li>Makikita agad kung tama o mali ang iyong sagot at ang paliwanag.</li>
+      <li>Sa dulo, makikita ang iyong iskor at ang mga tanong na nagkamali ka.</li>
+      <li>Iba-iba ang pagkakasunod ng mga tanong at sagot sa bawat pagsubok.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Simulan ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="psg" class="psg hide"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Isumite</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Susunod ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">Tapos na!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Subukan Muli ↻</button>
+    <button class="btn alt" onclick="goHome()">Bumalik sa Simula</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {"type": "mc", "q": "Ano ang <b>pandiwa</b>?", "choices": ["Mga salitang nagsasaad ng kilos o galaw", "Mga salitang naglalarawan sa pangngalan", "Mga salitang ipinapalit sa pangngalan", "Mga ngalan ng tao, bagay, hayop, lugar o pangyayari"], "a": 0, "ex": "Ang <b>pandiwa</b> ay mga salitang nagsasaad ng <b>kilos o galaw</b>, gaya ng <i>tumakbo, naglaro, sumulat</i>."},
+  {"type": "mc", "q": "Paano <b>binubuo</b> ang pandiwa?", "choices": ["Pinagsasama ang salitang-ugat at panlaping makadiwa", "Pinagsasama ang dalawang pangngalan", "Inuulit lamang ang buong salita", "Dinadagdagan ng pang-uri ang pangngalan"], "a": 0, "ex": "Nabubuo ang pandiwa sa pamamagitan ng <b>pagsasama ng salitang-ugat at panlaping makadiwa</b>. Halimbawa: um + sulat = <b>sumulat</b>."},
+  {"type": "mc", "q": "Ano ang <b>salitang-ugat</b> ng pandiwang <b>natuklasan</b>?", "choices": ["tuklas", "natuklas", "tuklasan", "klasan"], "a": 0, "ex": "Ang <b>natuklasan</b> ay binubuo ng panlaping <b>na-</b> at <b>-an</b> at ng salitang-ugat na <b>tuklas</b>."},
+  {"type": "mc", "q": "Sa pandiwang <b>sumulat</b> (um + sulat), anong uri ng panlapi ang <b>-um-</b>?", "choices": ["Gitlapi", "Unlapi", "Hulapi", "Kabilaan"], "a": 0, "ex": "Ang <b>-um-</b> ay isinisingit sa <b>gitna</b> ng salitang-ugat (s<b>um</b>ulat), kaya ito ay <b>gitlapi</b>."},
+  {"type": "mc", "q": "Ano ang panlapi at uri ng panlapi ng pandiwang <b>nagtulungan</b>?", "choices": ["nag- at -an; kabilaan", "nag-; unlapi", "-an; hulapi", "-um-; gitlapi"], "a": 0, "ex": "Ang <b>nagtulungan</b> = <b>nag-</b> + tulong + <b>-an</b>. May panlapi sa unahan at hulihan ng salitang-ugat, kaya ito ay <b>kabilaan</b>."},
+  {"type": "mc", "q": "Ang pandiwang <b>magdinuguan</b> ay may panlapi sa unahan, gitna at hulihan ng salitang-ugat na <i>dugo</i>. Anong uri ito ng panlapi?", "choices": ["Laguhan", "Kabilaan", "Gitlapi", "Unlapi"], "a": 0, "ex": "<b>mag-</b> (unlapi) + d<b>-in-</b>ugo (gitlapi) + <b>-an</b> (hulapi). Kapag may panlapi sa <b>unahan, gitna at hulihan</b>, ito ay <b>laguhan</b>."},
+  {"type": "mc", "q": "Alin sa mga pandiwa ang gumamit ng <b>hulapi</b> lamang?", "choices": ["kainin", "kumain", "kinain", "nagkainan"], "a": 0, "ex": "Ang <b>kainin</b> = kain + <b>-in</b>. Ang panlapi ay nasa <b>hulihan</b> lamang kaya ito ay <b>hulapi</b>. Ang <i>kumain</i> at <i>kinain</i> ay may gitlapi, at ang <i>nagkainan</i> ay kabilaan."},
+  {"type": "mc", "q": "Alin ang <b>pandiwa</b> sa pangungusap?", "p": "Masayang naglaro ng habulan ang mga bata sa parke.", "choices": ["naglaro", "masaya", "habulan", "parke"], "a": 0, "ex": "Ang <b>naglaro</b> ang nagsasaad ng kilos (nag- + laro). Ang <i>masaya</i> ay pang-uri, at ang <i>habulan</i> at <i>parke</i> ay pangngalan."},
+  {"type": "mc", "q": "Ano ang <b>pandiwang pawatas</b>?", "choices": ["Pandiwang hindi pa nababanghay at walang tiyak na panahon", "Pandiwang nagsasaad na tapos na ang kilos", "Pandiwang nagsasaad na katatapos lamang ang kilos", "Pandiwang nagsasaad na gagawin pa lamang ang kilos bukas"], "a": 0, "ex": "Ang <b>pawatas</b> ay pandiwang <b>hindi pa nababanghay</b> sa iba't ibang aspekto. Binubuo ito ng salitang-ugat at panlaping makadiwa na <b>walang tiyak na panahon</b>."},
+  {"type": "mc", "q": "Alin sa mga sumusunod ang <b>pandiwang pawatas</b>?", "choices": ["maghanda", "naghanda", "naghahanda", "kahahanda"], "a": 0, "ex": "Ang <b>maghanda</b> (mag- + handa) ay pawatas dahil hindi nito sinasabi kung kailan nangyari ang kilos. Ang <i>naghanda</i> ay tapos na, ang <i>naghahanda</i> ay ginagawa pa, at ang <i>kahahanda</i> ay katatapos lamang."},
+  {"type": "mc", "q": "Ano ang <b>pandiwang pawatas</b> sa pangungusap?", "p": "Nais ni Lara na magmasid sa hardin.", "choices": ["magmasid", "nais", "hardin", "Lara"], "a": 0, "ex": "Ang <b>magmasid</b> (mag- + masid) ay pawatas. Ang salitang <i>nais</i> ay nagsasabi ng layunin at karaniwang sinusundan ng pandiwang pawatas."},
+  {"type": "mc", "q": "Aling salita ang nagsasabi ng <b>layunin o pangangailangan</b> sa pangungusap?", "p": "Kailangang magsanay ang koponan bago ang paligsahan.", "choices": ["Kailangang", "magsanay", "koponan", "paligsahan"], "a": 0, "ex": "Ang <b>kailangan</b> ay nagsasabi ng pangangailangan. Ang mga salitang gaya ng <i>nais, dapat, kailangan, layunin</i> at <i>mahalaga</i> ay karaniwang sinusundan ng pandiwang pawatas (dito: <b>magsanay</b>)."},
+  {"type": "mc", "q": "Alin ang mga panlaping <b>karaniwang ginagamit</b> sa pandiwang pawatas?", "choices": ["mag-, um-, mang-, ma-", "nag-, na-, -in-", "ka- at pag-uulit ng unang pantig", "nag- at -an lamang"], "a": 0, "ex": "Ang pawatas ay kadalasang pinagsamang salitang-ugat at panlaping makadiwa na <b>mag-, um-, mang-</b> at <b>ma-</b>. Halimbawa: <i>magluto, kumain, mangisda, matulog</i>."},
+  {"type": "tf", "q": "Ang salitang <b>nagmasid</b> sa pangungusap na \"Nagmasid si Lara sa hardin kahapon.\" ay isang <b>pandiwang pawatas</b>.", "a": false, "ex": "<b>Mali.</b> Ang <i>nagmasid</i> ay <b>perpektibo</b> dahil tapos na ang kilos (may <i>kahapon</i> pa). Ang pawatas ay <b>magmasid</b>."},
+  {"type": "mc", "q": "Ano ang pagkakaiba ng <b>magsaliksik</b> at <b>nagsaliksik</b>?", "choices": ["Ang magsaliksik ay pawatas (walang tiyak na panahon); ang nagsaliksik ay tapos na", "Ang magsaliksik ay tapos na; ang nagsaliksik ay pawatas", "Pareho silang pandiwang pawatas", "Pareho silang pandiwang katatapos"], "a": 0, "ex": "Ang <b>magsaliksik</b> ay pawatas — nagpapakita ng nais o layunin at walang tiyak na panahon. Ang <b>nagsaliksik</b> ay perpektibo — ginawa na ng simuno."},
+  {"type": "mc", "q": "Ano ang <b>pandiwang perpektibo</b>?", "choices": ["Nagsasaad na ang kilos o gawain ay tapos na o naganap na", "Nagsasaad na ang kilos ay ginagawa pa lamang", "Nagsasaad na ang kilos ay gagawin pa lamang", "Pandiwang walang tiyak na panahon"], "a": 0, "ex": "Ang <b>perpektibo</b> ay nagsasaad na ang kilos o gawain ay <b>tapos na o naganap na</b>. Halimbawa: <i>nagsabi, sumigaw, binili</i>."},
+  {"type": "mc", "q": "Alin ang <b>pandiwang perpektibo</b> sa pangungusap?", "p": "Binili ko sa sale ng mall itong sapatos ko.", "choices": ["binili", "sale", "mall", "sapatos"], "a": 0, "ex": "Ang <b>binili</b> (bili + -in-) ay perpektibo dahil tapos na ang pagbili."},
+  {"type": "mc", "q": "Ano ang pandiwang perpektibo ng salitang-ugat na <b>sigaw</b> gamit ang panlaping <b>-um-</b>?", "choices": ["sumigaw", "sumisigaw", "sisigaw", "kasisigaw"], "a": 0, "ex": "s<b>um</b>igaw — tapos na ang kilos kaya perpektibo. Ang <i>sumisigaw</i> ay ginagawa pa, ang <i>sisigaw</i> ay gagawin pa, at ang <i>kasisigaw</i> ay katatapos."},
+  {"type": "mc", "q": "Anong mga panlapi ang ginamit sa pandiwang perpektibong <b>kinuhanan</b>?", "choices": ["-in- at -an", "nag-", "na-", "-um-"], "a": 0, "ex": "k<b>in</b>uha<b>nan</b> = kuha + <b>-in-</b> + <b>-an</b>. Isa ito sa mga panlaping ginagamit sa perpektibo (nag-, na-, -um-, -in-, -in- at -an)."},
+  {"type": "mc", "q": "Ano ang <b>perpektibo</b> ng salitang-ugat na <b>pasyal</b>?", "choices": ["namasyal", "mamasyal", "namamasyal", "kapapasyal"], "a": 0, "ex": "Ang <b>namasyal</b> ay perpektibo (tapos na). Ang <i>mamasyal</i> ay pawatas, ang <i>namamasyal</i> ay ginagawa pa, at ang <i>kapapasyal</i> ay katatapos."},
+  {"type": "mc", "q": "Ano ang <b>pandiwang perpektibong katatapos</b>?", "choices": ["Nagsasaad na ang kilos ay katatapos lamang gawin o kayayari pa lamang", "Nagsasaad na ang kilos ay gagawin pa lamang", "Nagsasaad na ang kilos ay matagal nang tapos", "Pandiwang hindi pa nababanghay"], "a": 0, "ex": "Ang <b>katatapos</b> ay nagsasaad na ang kilos ay <b>katatapos lamang gawin</b> o kayayari pa lamang. Kadalasang ginagamitan ito ng <i>lang</i> o <i>lamang</i>."},
+  {"type": "mc", "q": "Paano binubuo ang <b>pandiwang perpektibong katatapos</b>?", "choices": ["Ka- + inuulit na unang pantig ng salitang-ugat + salitang-ugat", "Nag- + salitang-ugat", "-um- na isinisingit sa salitang-ugat", "Salitang-ugat + -an"], "a": 0, "ex": "Laging <b>ka-</b> ang panlapi, at <b>inuulit ang unang pantig</b> (unang katinig at patinig) ng salitang-ugat. Halimbawa: ka + <b>si</b> + simba = <b>kasisimba</b>."},
+  {"type": "mc", "q": "Ano ang anyong <b>katatapos</b> ng salitang-ugat na <b>simba</b>?", "choices": ["kasisimba", "nagsimba", "kasimba", "sisimba"], "a": 0, "ex": "ka + <b>si</b> + simba = <b>kasisimba</b>. Ang <i>nagsimba</i> ay perpektibo, ang <i>sisimba</i> ay gagawin pa, at ang <i>kasimba</i> ay hindi pandiwa (kasama sa pagsimba)."},
+  {"type": "mc", "q": "Anong aspekto ng pandiwa ang salitang may salungguhit?", "p": "<u><b>Katutupi</b></u> ko lang ng mga damit na iyan.", "choices": ["Perpektibong katatapos", "Perpektibo", "Pawatas", "Wala itong aspekto"], "a": 0, "ex": "Ang <b>katutupi</b> (ka + tu + tupi) ay <b>perpektibong katatapos</b> — katatapos lamang ang pagtupi. Pansinin din ang salitang <i>lang</i>."},
+  {"type": "mc", "q": "Punan ng wastong pandiwang <b>katatapos</b> mula sa salitang-ugat na <b>tigil</b>.", "p": "________ lang ng kanilang pangkat sa pag-eensayo ng sayaw.", "choices": ["Katitigil", "Tumigil", "Titigil", "Katigil"], "a": 0, "ex": "ka + <b>ti</b> + tigil = <b>Katitigil</b>. Ang <i>tumigil</i> ay perpektibo, ang <i>titigil</i> ay gagawin pa, at mali ang <i>katigil</i> dahil hindi inulit ang unang pantig."}
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'Tama',ok:q.a===true},{t:'Mali',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Tanong ${idx+1} ng ${order.length}`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Pumili ng tamang sagot':current.type==='tf'?'Tama o Mali':'Isulat ang sagot';
+  $('qtext').innerHTML=current.q;
+  $('psg').innerHTML=current.p||'';$('psg').classList.toggle('hide',!current.p);
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Isulat ang numero dito';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({q:current.q+(current.p?'<div class="psg">'+current.p+'</div>':''),you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Tama! Magaling!':'✘ Mali. Ang tamang sagot ay: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'Tingnan ang Resulta ▶':'Susunod ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perpekto! Napakagaling mo!':pct>=80?`${pct}% — Mahusay! Ipagpatuloy mo!`:pct>=60?`${pct}% — Magaling! Balikan ang mga nagkamali.`:`${pct}% — Kaya mo 'yan! Basahin muli ang aralin at subukan ulit.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">Wala kang mali. 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Mga tanong na nagkamali ka</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div><div class="you">Iyong sagot: ${w.you}</div><div class="ans">Tamang sagot: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

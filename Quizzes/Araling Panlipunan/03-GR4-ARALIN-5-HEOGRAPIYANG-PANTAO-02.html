@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagsusulit: Ang Heograpiyang Pantao ng Pilipinas</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Araling Panlipunan</span><span class="tag">Grade 4</span><span class="tag">Aralin 5</span>
+    <h1>Pagsusulit: Ang Heograpiyang Pantao ng Pilipinas</h1>
+    <p>Sagutin ang mga tanong tungkol sa <b>populasyon</b> ng Pilipinas, mga <b>rehiyon</b>, at mga <b>pangkat-etniko</b> ng bansa (pahina 74–87).</p>
+    <ul class="info">
+      <li>May <b>25 tanong</b>: pagpipilian (A–D), Tama o Mali, at pagsulat ng numero.</li>
+      <li>Isang tanong lamang ang makikita sa bawat pahina.</li>
+      <li>Pumili ng sagot, pagkatapos ay pindutin ang <b>Isumite</b>.</li>
+      <li>Makikita agad kung tama o mali ang iyong sagot at ang paliwanag.</li>
+      <li>Sa dulo, makikita ang iyong iskor at ang mga tanong na nagkamali ka.</li>
+      <li>Iba-iba ang pagkakasunod ng mga tanong at sagot sa bawat pagsubok.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Simulan ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Isumite</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Susunod ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">Tapos na!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Subukan Muli ↻</button>
+    <button class="btn alt" onclick="goHome()">Bumalik sa Simula</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "type": "mc",
+  "q": "Ano ang pinag-aaralan sa HEOGRAPIYANG PANTAO ng Pilipinas?",
+  "choices": [
+   "Ang mga taong naninirahan sa bansa, ang kanilang populasyon, at pangkat-etniko",
+   "Ang anyong lupa at anyong tubig ng bansa",
+   "Ang klima at panahon ng bansa",
+   "Ang eksaktong lokasyon ng bansa sa mapa"
+  ],
+  "a": 0,
+  "ex": "Ang heograpiyang pantao ay tungkol sa mga tao ng bansa. Ang lokasyon, klima, at anyong lupa ay bahagi ng heograpiyang pisikal."
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang tawag sa pag-aaral sa estadistika tungkol sa populasyon ng isang lugar o bansa?",
+  "choices": [
+   "Demograpiya",
+   "Topograpiya",
+   "Heograpiya",
+   "Rehiyonalisasyon"
+  ],
+  "a": 0,
+  "ex": "Ang demograpiya (demography) ay ang pag-aaral sa estadistika tungkol sa populasyon. Ang mga nag-aaral nito ay tinatawag na demograpo."
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang POPULASYON?",
+  "choices": [
+   "Ang dami o bilang ng mga taong naninirahan sa isang partikular na lugar",
+   "Ang laki ng isang lugar",
+   "Ang dami ng pagkain sa isang bansa",
+   "Ang bilang ng mga paaralan sa isang rehiyon"
+  ],
+  "a": 0,
+  "ex": "Populasyon ang tawag sa dami o bilang ng mga taong naninirahan sa isang partikular na lugar."
+ },
+ {
+  "type": "mc",
+  "q": "Ayon sa 2020 Census and Housing Population, ilan ang kabuuang populasyon ng Pilipinas noong May 1, 2020?",
+  "choices": [
+   "109,035,343",
+   "90,035,343",
+   "119,035,343",
+   "99,035,343"
+  ],
+  "a": 0,
+  "ex": "Ang kabuuang populasyon ng Pilipinas noong May 1, 2020 ay 109,035,343 ayon sa Census ng Philippine Statistics Authority (PSA)."
+ },
+ {
+  "type": "mc",
+  "q": "Alin sa mga rehiyon ang may PINAKAMALAKING bilang ng populasyon ayon sa talaan?",
+  "choices": [
+   "Rehiyon IV-A (CALABARZON)",
+   "National Capital Region (NCR)",
+   "Rehiyon III (Gitnang Luzon)",
+   "Rehiyon V (Bicol)"
+  ],
+  "a": 0,
+  "ex": "Ang CALABARZON ang may pinakamalaking populasyon na 16,195,042. Pumapangalawa ang NCR na may 13,484,462."
+ },
+ {
+  "type": "mc",
+  "q": "Alin sa mga rehiyon ang may PINAKAMALIIT na bilang ng populasyon ayon sa talaan?",
+  "choices": [
+   "Cordillera Administrative Region (CAR)",
+   "Rehiyon XIII (Caraga)",
+   "Rehiyon IV-B (MIMAROPA)",
+   "Rehiyon II (Lambak ng Cagayan)"
+  ],
+  "a": 0,
+  "ex": "Ang CAR ang may pinakamaliit na populasyon na 1,797,660 lamang. Ang Caraga ay 2,804,788."
+ },
+ {
+  "type": "tf",
+  "q": "TAMA o MALI: Pantay-pantay ang bilang ng mga taong naninirahan sa bawat rehiyon ng bansa.",
+  "a": false,
+  "ex": "MALI. Hindi pantay ang populasyon. Halimbawa, 16,195,042 ang CALABARZON samantalang 1,797,660 lamang ang CAR."
+ },
+ {
+  "type": "mc",
+  "q": "Ano ang PANGKAT-ETNIKO?",
+  "choices": [
+   "Pangkat ng mga taong may iisang wika, paniniwala, at kaugalian",
+   "Pangkat ng mga taong nakatira sa iisang bahay",
+   "Pangkat ng mga mag-aaral sa iisang paaralan",
+   "Pangkat ng mga lungsod sa iisang lalawigan"
+  ],
+  "a": 0,
+  "ex": "Ang pangkat-etniko ay binubuo ng mga taong may iisang wika, paniniwala, at kaugalian."
+ },
+ {
+  "type": "num",
+  "q": "Humigit-kumulang ilang etnolingguwistikong pangkat ang bumubuo sa Pilipinas?",
+  "a": 170,
+  "ex": "Ang Pilipinas ay binubuo ng humigit-kumulang 170 etnolingguwistikong pangkat o pangkat-etniko."
+ },
+ {
+  "type": "mc",
+  "q": "Ilang porsiyento (%) ng lahat ng Pilipino ang bumubuo sa MAYORYANG (malalaking) pangkat-etniko?",
+  "choices": [
+   "90%",
+   "50%",
+   "75%",
+   "10%"
+  ],
+  "a": 0,
+  "ex": "Ang mayoryang (malalaking) pangkat-etniko ay bumubuo ng 90% ng lahat ng Pilipino."
+ },
+ {
+  "type": "mc",
+  "q": "Saan kadalasang naninirahan ang mga MINORYANG (maliliit) pangkat-etniko?",
+  "choices": [
+   "Sa liblib na kabundukan o tabing-dagat",
+   "Sa malalaking lungsod",
+   "Sa loob ng mga mall",
+   "Sa ibang bansa"
+  ],
+  "a": 0,
+  "ex": "Ang minoryang pangkat ay naninirahan sa liblib na kabundukan o tabing-dagat na lugar ng bansa."
+ },
+ {
+  "type": "mc",
+  "q": "Bakit pinagsama-sama sa iisang rehiyon ang mga lalawigang magkakalapit at may magkakatulad na kultura at paniniwala?",
+  "choices": [
+   "Upang mapadali ang pamamalakad sa buong kapuluan",
+   "Upang mapaghiwalay ang mga Pilipino",
+   "Upang dumami ang mga bundok",
+   "Upang magbago ang klima ng bansa"
+  ],
+  "a": 0,
+  "ex": "Ginawa ang rehiyonalisasyon upang mapadali ang pamamalakad at magkaunawaan ang bawat kasapi ng rehiyon."
+ },
+ {
+  "type": "mc",
+  "q": "Aling pangkat-etniko ang mahilig sa kasayahan gaya ng sayawan at pag-awit at matatagpuan sa Cebu, Bohol, Davao, at Siquijor?",
+  "choices": [
+   "Cebuano",
+   "Ilokano",
+   "Waray",
+   "Pangasinense"
+  ],
+  "a": 0,
+  "ex": "Ang mga Cebuano ay mahilig sa kasayahan gaya ng sayawan at pag-awit, moderno, madasalin, at mahilig sa pakikipagsapalaran."
+ },
+ {
+  "type": "mc",
+  "q": "Aling pangkat-etniko ang may mataas na pagpapahalaga sa sarili at pamilya, at matatagpuan sa NCR, Rizal, Batangas, at Quezon?",
+  "choices": [
+   "Tagalog",
+   "Ilonggo",
+   "Bikolano",
+   "Kapampangan"
+  ],
+  "a": 0,
+  "ex": "Ang mga Tagalog ay may mataas na pagpapahalaga sa sarili at pamilya, magagalang, malilinis, masayahin, at madasalin."
+ },
+ {
+  "type": "mc",
+  "q": "Aling pangkat-etniko ang matipid, praktikal, matiisin, at mahilig sa gulay at bagoong?",
+  "choices": [
+   "Ilokano",
+   "Cebuano",
+   "Tagalog",
+   "Ilonggo"
+  ],
+  "a": 0,
+  "ex": "Ang mga Ilokano ay matitipid, praktikal, malikhain, matiisin, at mahilig sa gulay at bagoong."
+ },
+ {
+  "type": "mc",
+  "q": "Aling pangkat-etniko mula sa Pampanga at Tarlac ang mahilig sa handaan at magaling magluto?",
+  "choices": [
+   "Kapampangan",
+   "Waray",
+   "Bikolano",
+   "Pangasinense"
+  ],
+  "a": 0,
+  "ex": "Ang mga Kapampangan ay may higit na tiwala sa sarili, palaayos, masarap magluto, at mahilig sa handaan at relihiyoso."
+ },
+ {
+  "type": "mc",
+  "q": "Aling pangkat-etniko mula sa Iloilo at Negros ang romantiko at malumanay magsalita?",
+  "choices": [
+   "Ilonggo",
+   "Waray",
+   "Ilokano",
+   "Tagalog"
+  ],
+  "a": 0,
+  "ex": "Ang mga Ilonggo ay romantiko, malumanay magsalita, mapagbigay, at magiliw sa mga panauhin."
+ },
+ {
+  "type": "mc",
+  "q": "Aling pangkat-etniko mula sa Samar, Leyte, at Biliran ang hindi maluho sa buhay, matiisin, at mahilig uminom ng tuba?",
+  "choices": [
+   "Waray",
+   "Ilonggo",
+   "Cebuano",
+   "Kapampangan"
+  ],
+  "a": 0,
+  "ex": "Ang mga Waray ay di-maluho sa buhay, matiisin, matatapang, mahilig sa pag-inom ng tuba at pag-awit."
+ },
+ {
+  "type": "mc",
+  "q": "Aling pangkat-etniko mula sa Albay, Sorsogon, at Camarines ang mahilig sa pagkaing maanghang na may gata?",
+  "choices": [
+   "Bikolano",
+   "Pangasinense",
+   "Ilokano",
+   "Cebuano"
+  ],
+  "a": 0,
+  "ex": "Ang mga Bikolano ay mahilig sa pagkaing maanghang at may gata. Sila rin ay relihiyoso, matitiyaga, at magagalang."
+ },
+ {
+  "type": "mc",
+  "q": "Alin ang katangian ng mga pangkat-etnikong Muslim sa Sulu, Maguindanao, at Cotabato?",
+  "choices": [
+   "Matatapang at matapat sa binitawang salita",
+   "Mahilig sa sayawan at pag-awit lamang",
+   "Hindi relihiyoso",
+   "Hindi marunong magpahalaga sa tradisyon"
+  ],
+  "a": 0,
+  "ex": "Ang mga Muslim ay matatapang, matapat sa binitawang salita, relihiyoso, at may pagpapahalaga sa kasulatan at makakalikasan."
+ },
+ {
+  "type": "tf",
+  "q": "TAMA o MALI: Ang mga Meranao ng Lanao del Sur ay kinikilalang pinakamalaking minoryang kultural sa bansa.",
+  "a": true,
+  "ex": "TAMA. Ang mga Meranao ay kinikilalang pinakamalaking minoryang kultural sa bansa. Kilala sila sa pag-ukit at paghahabi ng malong."
+ },
+ {
+  "type": "mc",
+  "q": "Aling minoryang kultural ang nagtayo ng hagdan-hagdang palayan sa kabundukan at nasa Banaue Rice Terraces?",
+  "choices": [
+   "Ifugao",
+   "Badjao",
+   "Tausug",
+   "Tagbanua"
+  ],
+  "a": 0,
+  "ex": "Ang mga Ifugao ay nagtatanim ng palay at kamote sa hagdan-hagdang palayan. Ang Banaue Rice Terraces ay mahigit 2000 taon na."
+ },
+ {
+  "type": "mc",
+  "q": "Aling minoryang kultural (Ita, Aeta, Ugsig) ang mangangalap ng bungangkahoy at naninirahan sa Sierra Madre at Zambales?",
+  "choices": [
+   "Negrito",
+   "Mangyan",
+   "Tinggian",
+   "Bontoc"
+  ],
+  "a": 0,
+  "ex": "Ang mga Negrito ay pangangalap ng bungangkahoy ang pangunahing paraan ng paghahanap ng makakain, at nasa Sierra Madre at Zambales."
+ },
+ {
+  "type": "mc",
+  "q": "Aling minoryang kultural ng Mindoro ang gumagamit ng alpabetong Mangyan at tinatawag ang tula na ambahan?",
+  "choices": [
+   "Mangyan",
+   "T'boli",
+   "Kankanaey",
+   "Inibaloi"
+  ],
+  "a": 0,
+  "ex": "Ang mga Mangyan sa Oriental at Occidental Mindoro ay may sariling alpabeto na ang tula ay tinatawag na ambahan."
+ },
+ {
+  "type": "mc",
+  "q": "Aling minoryang kultural na naninirahan sa Tawi-Tawi at Sulu ang kilala bilang \"sea gypsies\" o hitano ng dagat?",
+  "choices": [
+   "Badjao",
+   "Meranao",
+   "Ifugao",
+   "Tinggian"
+  ],
+  "a": 0,
+  "ex": "Ang mga Badjao ay kilala bilang sea gypsies dahil sila ay namamalagi sa dagat. Pangingisda at paninisid ng perlas ang kanilang ikinabubuhay."
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'Tama',ok:q.a===true},{t:'Mali',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Tanong ${idx+1} ng ${order.length}`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Pumili ng tamang sagot':current.type==='tf'?'Tama o Mali':'Isulat ang sagot';
+  $('qtext').textContent=current.q;
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Isulat ang numero dito';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Tama! Magaling!':'✘ Mali. Ang tamang sagot ay: '+rightText}</b>${current.ex}</div>`;
+  $('pts').textContent=`Iskor: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'Tingnan ang Resulta ▶':'Susunod ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perpekto! Napakagaling mo!':pct>=80?`${pct}% — Mahusay! Ipagpatuloy mo!`:pct>=60?`${pct}% — Magaling! Balikan ang mga nagkamali.`:`${pct}% — Kaya mo 'yan! Basahin muli ang aralin at subukan ulit.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">Wala kang mali. 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Mga tanong na nagkamali ka</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div><div class="you">Iyong sagot: ${w.you}</div><div class="ans">Tamang sagot: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

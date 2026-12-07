@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagsusulit: Kultura at Kilalang Tao sa Mandaluyong (Grade 2)</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Araling Panlipunan</span><span class="tag">Grade 2</span><span class="tag">Tala 2.1 at 2.2</span>
+    <h1>Pagsusulit: Kultura at mga Kilalang Tao sa Mandaluyong</h1>
+    <p>Sagutin ang mga tanong tungkol sa <b>pag-unlad ng kultura</b>, mga <b>suliranin</b>, mga <b>pagdiriwang</b>, at mga <b>kilalang tao</b> sa Lungsod ng Mandaluyong.</p>
+    <ul class="info">
+      <li>May <b>30 tanong</b>: Pumili ng tamang sagot (A–D) o Tama o Mali.</li>
+      <li>Isang tanong lamang ang makikita sa bawat pahina.</li>
+      <li>Pumili ng sagot, pagkatapos ay pindutin ang <b>Susunod</b>. Maaari kang bumalik para baguhin ang sagot.</li>
+      <li>Ang mga tamang sagot ay makikita lamang sa <b>dulo</b> ng pagsusulit.</li>
+      <li>Sa dulo, makikita ang iyong iskor, ang mga tanong na nagkamali ka, at ang tamang sagot.</li>
+      <li>Iba-iba ang pagkakasunod ng mga tanong at sagot sa bawat pagsubok.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Simulan ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="answered"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <button class="btn" id="nextBtn" onclick="nextQ()" disabled>Susunod ▶</button>
+    <button class="btn alt" id="backBtn" onclick="prevQ()">◀ Bumalik</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">Tapos na!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Subukan Muli ↻</button>
+    <button class="btn alt" onclick="goHome()">Bumalik sa Simula</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  /* ===== Tala 2.1: Ang Pag-unlad ng Kultura ===== */
+  { type:'mc', q:"Sa pag-unlad ng ekonomiya, ano ang patuloy ding umunlad sa Lungsod ng Mandaluyong?",
+    choices:["Ang kultura ng mga mamamayan","Ang taas ng mga bundok","Ang dami ng ulan","Ang laki ng Ilog Pasig"], a:0,
+    ex:"Ayon sa aralin, sa pag-unlad ng ekonomiya ay patuloy ding umunlad ang kultura ng mga mamamayan sa Lungsod ng Mandaluyong." },
+  { type:'mc', q:"Alin ang HINDI nabanggit na nagbago sa kultura ng mga taga-Mandaluyong?",
+    choices:["Ang kulay ng langit","Ang paraan ng pananamit","Ang uri ng pagkain","Ang uri ng sasakyan at tirahan"], a:0,
+    ex:"Nagbago ang paraan ng pananamit, libangan, uri ng pagkain, pagkahilig sa teknolohiya, sasakyan, at tirahan. Hindi nagbabago ang kulay ng langit dahil sa kultura." },
+  { type:'tf', q:"Naging MABAGAL ang paraan ng komunikasyon sa Mandaluyong dahil sa cellular phones at text messages.", a:false,
+    ex:"Mali. Naging MABILIS ang paraan ng komunikasyon dahil sa telepono, cellular phones, SMS o text messages, at social media messages." },
+  { type:'mc', q:"Anong mga kumpanya ang nabanggit sa aralin na nagpalaganap ng paggamit ng cellular o mobile phones?",
+    choices:["Globe Telecom at Smart Communications","Jollibee at McDonald's","SM at Robinsons","Meralco at Maynilad"], a:0,
+    ex:"Lumaganap ang paggamit ng cellular o mobile phones ng mga kumpanyang Globe Telecom at Smart Communications." },
+  { type:'mc', q:"Ang Facebook at Instagram ay mga halimbawa ng ___.",
+    choices:["Social media account","Pamilihan ng damit","Programa sa radyo","Uri ng sasakyan"], a:0,
+    ex:"Karamihan sa mga tao ay may social media account katulad ng Facebook at Instagram." },
+  { type:'mc', q:"Ano ang mga nabanggit na alternatibong paraan ng komunikasyon?",
+    choices:["Viber at WhatsApp","Tablets at laptops","Telebisyon at radyo","Liham at telegrama"], a:0,
+    ex:"Nagkaroon din ng alternatibong paraan ng komunikasyon tulad ng Viber at WhatsApp." },
+  { type:'mc', q:"Alin sa mga ito ang mga GADGET na nabanggit sa aralin?",
+    choices:["Tablets, laptops at kompyuter","Kalesa, bangka at bisikleta","Banga, palayok at kawali","Walis, timba at sabon"], a:0,
+    ex:"Sa paglago ng teknolohiya, nagkaroon ng internet at iba't ibang gadgets tulad ng tablets, laptops at kompyuter." },
+  { type:'mc', q:"Bakit nagbago ang paraan ng pananamit ng mga tao sa Mandaluyong?",
+    choices:["Dahil sa pagpasok ng malalaking pamilihan ng damit na imported o may kilalang designer na tatak","Dahil wala nang nagtitinda ng damit","Dahil laging umuulan","Dahil bawal nang magsuot ng bagong damit"], a:0,
+    ex:"Nagbago ang pananamit sa pagpasok ng malalaking pamilihan ng damit na imported o kilalang designer na tatak." },
+  { type:'tf', q:"Dumarami ang mga modernong pananamit na gawa ng mga local designer gamit ang lokal na materyales.", a:true,
+    ex:"Tama. Hindi rin nagpapahuli ang mga gawang Pilipino — dumarami ang modernong pananamit na gawa ng local designers gamit ang lokal na materyales." },
+
+  /* ===== Tala 2.1: Mga Suliranin ===== */
+  { type:'mc', q:"Ano ang kasunod ng pag-unlad ng lungsod?",
+    choices:["Ang pagkakaroon ng maraming suliranin","Ang pagkawala ng lahat ng tao","Ang pagsasara ng mga paaralan","Ang pagkawala ng teknolohiya"], a:0,
+    ex:"Kasunod ng pag-unlad ay ang pagkakaroon ng maraming suliranin sa lungsod." },
+  { type:'mc', q:"Ano ang tawag sa mga taong walang maayos na tirahan na dumarami sa lungsod?",
+    choices:["Informal settlers","Local designers","Lavandero","Katipunero"], a:0,
+    ex:"Isa sa mga suliranin ang kakulangan sa maayos na tirahan dahil sa pagdami ng informal settlers." },
+  { type:'mc', q:"Alin ang HINDI kabilang sa mga suliranin ng lungsod?",
+    choices:["Pagdiriwang ng Lavandero Festival","Pagdami ng basura","Pagsisikip ng trapiko","Pagdami ng tao o populasyon"], a:0,
+    ex:"Ang mga suliranin ay pagdami ng populasyon, kakulangan sa tirahan, pagdami ng basura, pagsisikip ng trapiko, kriminalidad, at ilegal na droga. Ang Lavandero Festival ay isang pagdiriwang." },
+  { type:'tf', q:"Ang paglalala ng kriminalidad at pag-aabuso sa ilegal na droga ay mga suliranin din ng lungsod.", a:true,
+    ex:"Tama. Idinagdag sa mga suliranin ang paglalala ng kriminalidad at pag-aabuso sa ipinagbabawal na gamot o ilegal na droga." },
+
+  /* ===== Tala 2.1: Mga Pagdiriwang ===== */
+  { type:'mc', q:"Anong matandang tradisyon ang itinatampok ng Lavandero Festival?",
+    choices:["Paglalaba sa malinis na tubig ng Ilog Pasig","Pangingisda sa dagat","Pagtatanim ng palay","Paggawa ng parol"], a:0,
+    ex:"Itinatampok ng Lavandero Festival ang matandang tradisyon ng paglalaba sa noo'y malinis at malinaw pang tubig ng Ilog Pasig." },
+  { type:'mc', q:"Ang Lavandero Festival ay bahagi ng pagdiriwang ng ___.",
+    choices:["Pagkakatatag ng Lungsod ng Mandaluyong","Pasko","Bagong Taon","Araw ng mga Puso"], a:0,
+    ex:"Ang Lavandero Festival ay bahagi ng pagdiriwang ng pagkakatatag ng Lungsod ng Mandaluyong." },
+  { type:'tf', q:"Sa Lavandero Festival, may pagsasayaw sa kalye bilang pagpupugay sa mabubuting labandero at labandera ng lungsod.", a:true,
+    ex:"Tama. Idinaraos ang mga pagsayaw sa kalye bilang pagpupugay sa mabubuting labandero at labandera, malapit sa Ilog Pasig." },
+  { type:'mc', q:"Ano ang ginugunita tuwing 29 de Agosto (August 29)?",
+    choices:["Ang Unang Sigaw ng Rebolusyon laban sa Kastila noong 1896","Ang kaarawan ng alkalde","Ang pagbubukas ng unang mall","Ang Pasko"], a:0,
+    ex:"Ang 29 de Agosto ay paggunita sa Unang Sigaw ng Rebolusyon laban sa Kastila noong 1896." },
+  { type:'mc', q:"Ano ang tawag sa bahagi ng pagdiriwang tuwing 29 de Agosto?",
+    choices:["Gabi ng Kundiman","Gabi ng Parol","Gabi ng Sayaw","Gabi ng Lavandero"], a:0,
+    ex:"Bahagi ng pagdiriwang tuwing 29 de Agosto ang tinatawag na Gabi ng Kundiman." },
+  { type:'mc', q:"Kailan ginaganap ang Senakulo sa Barangka?",
+    choices:["Tuwing Semana Santa o Mahal na Araw","Tuwing Pasko","Tuwing Bagong Taon","Tuwing Agosto 29"], a:0,
+    ex:"Ginaganap ang Senakulo sa Barangka tuwing Semana Santa o Mahal na Araw, sa Plaza Barangka Ibaba tuwing ika-7 ng gabi." },
+  { type:'mc', q:"Ano ang ipinapakita sa Senakulo?",
+    choices:["Ang buhay at pasyon o pagsasakripisyo ng Panginoong Hesukristo","Ang paglalaba sa Ilog Pasig","Ang mga ilaw ng Pasko","Ang laban ng mga Katipunero"], a:0,
+    ex:"Ang Senakulo ay isang teatrikong pagtatanghal ng buhay at pasyon o pagsasakripisyo ng Panginoong Hesukristo." },
+  { type:'tf', q:"Ang Via Crucis o Daan ng Krus ay ginaganap tuwing Miyerkules Santo sa Barangay Namayan.", a:true,
+    ex:"Tama. Ang Via Crucis ay ginaganap tuwing Miyerkules Santo, ika-2 ng hapon, sa Barangay Namayan." },
+  { type:'mc', q:"Bakit dinarayo ang Kalye Policarpio tuwing Kapaskuhan?",
+    choices:["Dahil sa naggagandahang dekorasyon at makukulay na ilaw ng Pasko","Dahil sa Senakulo","Dahil sa paglalaba sa ilog","Dahil sa Gabi ng Kundiman"], a:0,
+    ex:"Dinarayo ang Kalye Policarpio dahil sa naggagandahang dekorasyon at kumukutitap na makukulay na ilaw ng Kapaskuhan. May mabibili ring panregalo roon." },
+
+  /* ===== Tala 2.2: Mga Kilalang Tao sa Mandaluyong ===== */
+  { type:'mc', q:"Si Vicente Leyba ay kilala rin bilang ___.",
+    choices:["Heneral Kalentong","Heneral Luna","Master Rapper","Benhur"], a:0,
+    ex:"Si Vicente Leyba ay kilala rin bilang Heneral Kalentong, isang matapang na miyembro ng Katipunan." },
+  { type:'mc', q:"Sina Vicente Leyba at Laureano Gonzales ay mga miyembro ng ___.",
+    choices:["Katipunan","Konseho ng lungsod","Banda ng musika","Senakulo"], a:0,
+    ex:"Sina Vicente Leyba (Heneral Kalentong) at Laureano Gonzales ay miyembro ng Katipunan." },
+  { type:'tf', q:"Sina Vicente Leyba at Laureano Gonzales ay nakipaglaban sa mga Amerikano noong rebolusyon ng 1898.", a:false,
+    ex:"Mali. Nakipaglaban sila sa mga KASTILA (Espanyol) noong rebolusyon ng 1898." },
+  { type:'mc', q:"Sa anong larangan nakilala sina Benjamin Abalos Sr., Benjamin Abalos Jr., Neptali A. Gonzales at Neptali Gonzales II?",
+    choices:["Pamumuno, bilang Alkalde o Mambabatas","Musika, bilang mang-aawit","Pananamit, bilang designer","Palakasan, bilang manlalaro"], a:0,
+    ex:"Sa larangan ng pamumuno, sila ay naglingkod bilang Alkalde (Mayor) o Mambabatas (Kongresista o Senador)." },
+  { type:'mc', q:"Ayon sa handout, sino ang kasalukuyang Alkalde (Mayor) ng Mandaluyong?",
+    choices:["Carmelita \"Menchie\" A. Abalos","Antonio delos Santos Suva","Margarita O. Tan Climaco","Francis Magalona"], a:0,
+    ex:"Ayon sa handout, si Carmelita \"Menchie\" A. Abalos ang kasalukuyang Alkalde ng lungsod." },
+  { type:'mc', q:"Ayon sa handout, sino ang kasalukuyang Bise-Alkalde ng Mandaluyong?",
+    choices:["Antonio delos Santos Suva","Carmelita \"Menchie\" A. Abalos","Neptali Gonzales II","Vicente Leyba"], a:0,
+    ex:"Ayon sa handout, si Antonio delos Santos Suva ang bise-alkalde." },
+  { type:'tf', q:"Ayon sa handout, si Margarita O. Tan Climaco ang Barangay Chairman.", a:true,
+    ex:"Tama. Ayon sa handout, si Margarita O. Tan Climaco ang Barangay Chairman." },
+  { type:'mc', q:"Sino ang nagmula sa Mandaluyong at tinaguriang \"master rapper\"?",
+    choices:["Francis Magalona","Piolo Pascual","Gary Valenciano","Robert Arevalo"], a:0,
+    ex:"Sa larangan ng musika, nagmula sa Mandaluyong si Francis Magalona, na tinaguriang master rapper." },
+];
+
+let order=[], idx=0, answers=[];
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    const opts=shuffle([{t:'Tama',ok:q.a===true},{t:'Mali',ok:q.a===false}]);
+    return {...q,opts};
+  });
+  idx=0;answers=new Array(order.length).fill(null);
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  const current=order[idx];
+  $('count').textContent=`Tanong ${idx+1} ng ${order.length}`;
+  $('answered').textContent=`Nasagutan: ${answers.filter(a=>a!==null).length}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Pumili ng tamang sagot':'Tama o Mali';
+  $('qtext').textContent=current.q;
+  const box=$('opts');box.innerHTML='';
+  current.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'+(answers[idx]===i?' sel':'');
+    b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+    b.onclick=()=>{answers[idx]=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('nextBtn').disabled=false;$('answered').textContent=`Nasagutan: ${answers.filter(a=>a!==null).length}`;};
+    box.appendChild(b);
+  });
+  $('nextBtn').disabled=answers[idx]===null;
+  $('nextBtn').textContent=idx===order.length-1?'Tapusin at Tingnan ang Resulta ▶':'Susunod ▶';
+  $('backBtn').classList.toggle('hide',idx===0);
+  window.scrollTo(0,0);
+}
+
+function nextQ(){
+  if(answers[idx]===null)return;
+  if(idx<order.length-1){idx++;showQ();}
+  else endQuiz();
+}
+function prevQ(){if(idx>0){idx--;showQ();}}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length;let score=0;const wrong=[];
+  order.forEach((q,i)=>{
+    const sel=answers[i];const ri=q.opts.findIndex(o=>o.ok);
+    if(q.opts[sel].ok)score++;
+    else wrong.push({q:q.q,you:`${LET[sel]}. ${q.opts[sel].t}`,ans:`${LET[ri]}. ${q.opts[ri].t}`,ex:q.ex});
+  });
+  const pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perpekto! Napakagaling mo!':pct>=80?`${pct}% — Mahusay! Ipagpatuloy mo!`:pct>=60?`${pct}% — Magaling! Balikan ang mga nagkamali.`:`${pct}% — Kaya mo 'yan! Basahin muli ang aralin at subukan ulit.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">Wala kang mali. 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML=`<h2>Mga tanong na nagkamali ka (${wrong.length})</h2>`+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div><div class="you">✘ Iyong sagot: ${w.you}</div><div class="ans">✔ Tamang sagot: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

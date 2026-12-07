@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz - Activity Sheet #2</title>
+<style>
+  :root {
+    --green-dark: #1f5c3f;
+    --green: #2f7a52;
+    --green-light: #eaf5ee;
+    --ink: #26332c;
+    --muted: #5b6a61;
+    --border: #d7e6dc;
+    --correct: #1f7a3d;
+    --correct-bg: #e6f6ea;
+    --wrong: #b3261e;
+    --wrong-bg: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f8f5;
+    color: var(--ink);
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    color: #fff;
+    padding: 22px 20px 18px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  header .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px 40px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 26px;
+    box-shadow: 0 4px 16px rgba(31,92,63,0.08);
+    width: 100%;
+    max-width: 560px;
+  }
+  .center-card { text-align: center; }
+  .center-card h2 {
+    margin: 0 0 8px;
+    color: var(--green-dark);
+    font-size: 22px;
+  }
+  .center-card p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .info-list {
+    text-align: left;
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+  .info-list div { margin-bottom: 4px; }
+  .info-list div:last-child { margin-bottom: 0; }
+  button {
+    font-size: 15.5px;
+    font-weight: 600;
+    padding: 13px 30px;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary { background: var(--green); color: #fff; }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-primary:disabled { background: #b7cabf; cursor: not-allowed; }
+  .btn-secondary { background: #fff; color: var(--green-dark); border: 1px solid var(--green); }
+  .btn-secondary:hover { background: var(--green-light); }
+  .progress-wrap {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 14px 0;
+    flex-shrink: 0;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar { height: 8px; background: var(--border); border-radius: 5px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); border-radius: 5px; transition: width 0.3s ease; }
+  .q-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green-dark);
+    background: var(--green-light);
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .q-instruction { font-size: 13px; color: var(--muted); margin-bottom: 10px; font-style: italic; }
+  .q-text { font-size: 17px; line-height: 1.5; margin-bottom: 18px; }
+  .q-verse {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: -6px 0 16px;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--green-dark);
+  }
+  .options label {
+    display: block;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .options label:hover { background: var(--green-light); border-color: var(--green); }
+  .options input[type="radio"] { margin-right: 10px; }
+  label.opt-correct { background: var(--correct-bg) !important; border-color: var(--correct) !important; }
+  label.opt-wrong { background: var(--wrong-bg) !important; border-color: var(--wrong) !important; }
+  .feedback { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 9px; font-size: 14.5px; }
+  .feedback.correct { display: block; background: var(--correct-bg); color: var(--correct); }
+  .feedback.wrong { display: block; background: var(--wrong-bg); color: var(--wrong); }
+  .feedback .fb-title { font-weight: 700; margin-bottom: 4px; }
+  .feedback .fb-explain { font-weight: 400; color: var(--ink); }
+  .q-actions { margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; }
+  .score-circle {
+    width: 130px; height: 130px; border-radius: 50%; border: 8px solid var(--green);
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    margin: 6px auto 16px;
+  }
+  .score-circle .num { font-size: 30px; font-weight: 800; color: var(--green-dark); }
+  .score-circle .den { font-size: 13px; color: var(--muted); }
+  .review { text-align: left; margin-top: 22px; }
+  .review h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--green-dark); margin-bottom: 10px; }
+  .review-item { border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; margin-bottom: 10px; font-size: 14px; }
+  .review-item.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+  .review-item .rq { font-weight: 600; margin-bottom: 6px; }
+  .review-item .ra { color: var(--wrong); }
+  .review-item .rc { color: var(--correct); }
+  .no-mistakes { text-align: center; color: var(--correct); font-weight: 600; margin-top: 18px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 18px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Christian Living / GMRC 4</div>
+  <h1 id="headerTitle">Quiz: Activity Sheet #2</h1>
+</header>
+
+<div class="progress-wrap" id="progressWrap" style="display:none;">
+  <div class="progress-label">
+    <span id="progressText">Question 1 of 20</span>
+    <span id="progressScore"></span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+</div>
+
+<main>
+  <div class="card" id="cardArea"></div>
+</main>
+
+<footer>Christian Living / GMRC 4 &middot; Activity Sheet #2 &mdash; The Bible as the Word of God</footer>
+
+<script>
+const RAW_QUESTIONS = [
+  {
+    "id": "a2_1",
+    "prompt": "Who guided the writers of the Bible in writing God's message?",
+    "verse": null,
+    "choices": [
+      { "label": "The prophets", "isCorrect": false },
+      { "label": "The apostles", "isCorrect": false },
+      { "label": "The Church Leaders", "isCorrect": false },
+      { "label": "The Holy Spirit", "isCorrect": true }
+    ],
+    "explanation": "The Holy Spirit inspired the human writers so that what they wrote is truly God's message."
+  },
+  {
+    "id": "a2_2",
+    "prompt": "Which statement correctly describes the Bible?",
+    "verse": null,
+    "choices": [
+      { "label": "It is one book written by one author.", "isCorrect": false },
+      { "label": "It contains only stories about Jesus.", "isCorrect": false },
+      { "label": "It is a library of 73 books.", "isCorrect": true },
+      { "label": "It has fewer than 20 books.", "isCorrect": false }
+    ],
+    "explanation": "The Bible is really a collection, or \"library,\" of 73 books written by different people over many centuries."
+  },
+  {
+    "id": "a2_3",
+    "prompt": "Which part of the Bible contains 46 books?",
+    "verse": null,
+    "choices": [
+      { "label": "Gospels", "isCorrect": false },
+      { "label": "Pentateuch", "isCorrect": false },
+      { "label": "Old Testament", "isCorrect": true },
+      { "label": "New Testament", "isCorrect": false }
+    ],
+    "explanation": "The Old Testament has 46 books; the New Testament has 27, for a total of 73."
+  },
+  {
+    "id": "a2_4",
+    "prompt": "What does the Book of Psalms mostly contain?",
+    "verse": null,
+    "choices": [
+      { "label": "Prophecies about the future", "isCorrect": false },
+      { "label": "Songs and prayers to God", "isCorrect": true },
+      { "label": "Rules for worship", "isCorrect": false },
+      { "label": "Stories of Jesus' miracles", "isCorrect": false }
+    ],
+    "explanation": "The Psalms are a collection of songs, prayers, and praises addressed to God."
+  },
+  {
+    "id": "a2_5",
+    "prompt": "What message did many Old Testament prophets share with God's people?",
+    "verse": null,
+    "choices": [
+      { "label": "A Savior would come.", "isCorrect": true },
+      { "label": "Israel would disappear forever.", "isCorrect": false },
+      { "label": "There would be no more kings.", "isCorrect": false },
+      { "label": "Everyone should stop praying.", "isCorrect": false }
+    ],
+    "explanation": "The prophets repeatedly announced that God would send a Savior (the Messiah) to his people."
+  },
+  {
+    "id": "a2_6",
+    "prompt": "What are the first five books in the Old Testament?",
+    "verse": null,
+    "choices": [
+      { "label": "Matthew, Mark, Luke, John, and Acts of the Apostles", "isCorrect": false },
+      { "label": "Joshua, Judges, Ruth, 1 Samuel, and 2 Samuel", "isCorrect": false },
+      { "label": "Genesis, Exodus, Leviticus, Numbers and Deuteronomy", "isCorrect": true },
+      { "label": "Psalms, Proverbs, Ecclesiastes, Song of Songs, and Isaiah", "isCorrect": false }
+    ],
+    "explanation": "These first five books are called the Pentateuch, meaning \"five scrolls\" or \"five books.\""
+  },
+  {
+    "id": "a2_7",
+    "prompt": "How do the Gospels show the fulfillment of Old Testament prophecy?",
+    "verse": null,
+    "choices": [
+      { "label": "By telling the stories of Israel's kings and judges", "isCorrect": false },
+      { "label": "By recording Jesus' birth, miracles, death, and resurrection", "isCorrect": true },
+      { "label": "By listing the Ten Commandments and other laws", "isCorrect": false },
+      { "label": "By teaching wisdom sayings like those in Proverbs", "isCorrect": false }
+    ],
+    "explanation": "The Gospels show that Jesus' life, death, and resurrection fulfill what the Old Testament prophets had foretold about the Savior."
+  },
+  {
+    "id": "a2_8",
+    "prompt": "How does reading the Bible help us in our daily lives?",
+    "verse": null,
+    "choices": [
+      { "label": "It helps us become famous.", "isCorrect": false },
+      { "label": "It teaches us how to solve problems immediately.", "isCorrect": false },
+      { "label": "It helps us memorize more facts than other books.", "isCorrect": false },
+      { "label": "It helps us recognize God's guidance and make good choices.", "isCorrect": true }
+    ],
+    "explanation": "Reading the Bible helps us hear God's guidance and apply it so we can make good, loving choices."
+  },
+  {
+    "id": "a2_9",
+    "prompt": "Why is it important to reflect on a Bible passage instead of only reading it?",
+    "verse": null,
+    "choices": [
+      { "label": "It helps people understand God's word and to apply it in their lives.", "isCorrect": true },
+      { "label": "It makes reading more difficult.", "isCorrect": false },
+      { "label": "It requires a teacher to explain the Bible passages.", "isCorrect": false },
+      { "label": "It replaces the need for prayer.", "isCorrect": false }
+    ],
+    "explanation": "Reflecting lets us go beyond just reading words — it helps us truly understand God's message and live it out."
+  },
+  {
+    "id": "a2_10",
+    "prompt": "Which Bible passage tells us the story about THE PARABLE OF THE LOST SHEEP?",
+    "verse": null,
+    "choices": [
+      { "label": "Ezekiel 44: 4-9", "isCorrect": false },
+      { "label": "Luke 15: 1-7", "isCorrect": true },
+      { "label": "John 10: 1-21", "isCorrect": false },
+      { "label": "1 Corinthians 15: 29-34", "isCorrect": false }
+    ],
+    "explanation": "Luke 15:1-7 tells the Parable of the Lost Sheep, about a shepherd who leaves the 99 to find the one that is lost."
+  },
+  {
+    "id": "a2_11",
+    "prompt": "Where can you find the following verse in the Bible?",
+    "verse": "“Stop judging, that you may not be judged.”",
+    "choices": [
+      { "label": "Jeremiah 28:4", "isCorrect": false },
+      { "label": "Proverbs 3:13", "isCorrect": false },
+      { "label": "Exodus 22:7", "isCorrect": false },
+      { "label": "Matthew 7:1", "isCorrect": true }
+    ],
+    "explanation": "This verse is Matthew 7:1, part of Jesus' teaching in the Sermon on the Mount."
+  },
+  {
+    "id": "a2_12",
+    "prompt": "Which of the following Bible passages is taken from 2 Chronicles 15:7?",
+    "verse": null,
+    "choices": [
+      { "label": "“The LORD is my shepherd; I shall not want.”", "isCorrect": false },
+      { "label": "“But as for you, be strong and do not slack off, for there shall be a reward for what you do.”", "isCorrect": true },
+      { "label": "“I give you thanks, LORD; though you have been angry with me, your anger has turned away and you have consoled me.”", "isCorrect": false },
+      { "label": "“Children, obey your parents in the Lord, for this is right.”", "isCorrect": false }
+    ],
+    "explanation": "2 Chronicles 15:7 encourages God's people to stay strong and faithful, promising a reward for their efforts."
+  },
+  {
+    "id": "a2_13",
+    "prompt": "What is the Bible passage taken from Proverbs 3:5?",
+    "verse": null,
+    "choices": [
+      { "label": "“One does not live by bread alone, but by every word that comes forth from the mouth of God.”", "isCorrect": false },
+      { "label": "“Trust in the Lord with all your heart, on your own intelligence do not rely.”", "isCorrect": true },
+      { "label": "“Children, obey your parents in the Lord, for this is right.”", "isCorrect": false },
+      { "label": "“God created mankind in his image; in the image of God he created them; male and female he created them.”", "isCorrect": false }
+    ],
+    "explanation": "Proverbs 3:5 reminds us to trust fully in God rather than relying only on our own understanding."
+  },
+  {
+    "id": "a2_14",
+    "prompt": "What lesson can we learn from Colossians 3:23?",
+    "verse": null,
+    "choices": [
+      { "label": "We should do our responsibilities with love, effort, and dedication for God.", "isCorrect": true },
+      { "label": "We should only work hard when people are watching us.", "isCorrect": false },
+      { "label": "We should avoid helping others because our tasks are more important.", "isCorrect": false },
+      { "label": "We should only do things that give us rewards.", "isCorrect": false }
+    ],
+    "explanation": "Colossians 3:23 teaches us to do everything wholeheartedly, as if working for the Lord, not just for people."
+  },
+  {
+    "id": "a2_15",
+    "prompt": "What does Matthew 5:14 teach us?",
+    "verse": null,
+    "choices": [
+      { "label": "We are called to share God's love and be a good example to others.", "isCorrect": true },
+      { "label": "We should keep our kindness and good actions hidden from everyone.", "isCorrect": false },
+      { "label": "We should only help people who are close to us.", "isCorrect": false },
+      { "label": "We should avoid showing love to people who are different from us.", "isCorrect": false }
+    ],
+    "explanation": "Matthew 5:14 calls us “the light of the world” — our good example should shine for everyone to see."
+  },
+  {
+    "id": "a2_16",
+    "prompt": "How will you live out the message of Ephesians 6:1 in your daily life?",
+    "verse": null,
+    "choices": [
+      { "label": "By respecting my parents and following their guidance with love.", "isCorrect": true },
+      { "label": "By listening only when I agree with what my parents say.", "isCorrect": false },
+      { "label": "By ignoring my parents' advice when I do not like it.", "isCorrect": false },
+      { "label": "By letting my brother do all the chores.", "isCorrect": false }
+    ],
+    "explanation": "Ephesians 6:1 (“Children, obey your parents in the Lord”) calls us to respect and follow our parents' guidance out of love, not just when convenient."
+  },
+  {
+    "id": "a2_17",
+    "prompt": "Why is it important for us to live out the message of the Sacred Scriptures?",
+    "verse": null,
+    "choices": [
+      { "label": "Because reading the Bible only helps us memorize many words and verses.", "isCorrect": false },
+      { "label": "Because following God's teachings is only important when we are in church.", "isCorrect": false },
+      { "label": "Because we need to show others that we know many Bible passages.", "isCorrect": false },
+      { "label": "Because God's Word guides us to make good choices and become loving and responsible people.", "isCorrect": true }
+    ],
+    "explanation": "Scripture is meant to be lived, not just known — it shapes us into loving and responsible people every day."
+  },
+  {
+    "id": "a2_18",
+    "prompt": "Maria wants to hear God's message when she prays. Which action best shows what she learned from the lesson?",
+    "verse": null,
+    "choices": [
+      { "label": "She reads a Bible passage and reflects on its message.", "isCorrect": true },
+      { "label": "She skips reading the Bible because she already knows enough.", "isCorrect": false },
+      { "label": "She reads only stories that she finds entertaining.", "isCorrect": false },
+      { "label": "She waits for someone else to explain everything to her.", "isCorrect": false }
+    ],
+    "explanation": "Reading a passage and reflecting on it is how we open ourselves to hear God speaking through Scripture."
+  },
+  {
+    "id": "a2_19",
+    "prompt": "After reading the Bible, Sam chooses to forgive a classmate instead of arguing. What does this action show?",
+    "verse": null,
+    "choices": [
+      { "label": "He is trying to avoid responsibility.", "isCorrect": false },
+      { "label": "He wants to impress others.", "isCorrect": false },
+      { "label": "He is allowing God's word to guide his daily actions.", "isCorrect": true },
+      { "label": "He enjoys reading stories.", "isCorrect": false }
+    ],
+    "explanation": "Choosing forgiveness over arguing shows Sam is living out what he read — letting God's word shape his actions."
+  },
+  {
+    "id": "a2_20",
+    "prompt": "As a Lasallian, how will you live out the message of the Bible in your daily life?",
+    "verse": null,
+    "choices": [
+      { "label": "By showing love, kindness, and respect to others through my words and actions.", "isCorrect": true },
+      { "label": "By reading the Bible but not applying its teachings.", "isCorrect": false },
+      { "label": "By ignoring God's message when it is difficult to follow.", "isCorrect": false },
+      { "label": "By keeping God's Word only for myself.", "isCorrect": false }
+    ],
+    "explanation": "Living the Bible's message as a Lasallian means putting love, kindness, and respect into action every day."
+  }
+];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let quiz = [];
+let currentIndex = 0;
+let answers = [];
+let answeredCurrent = false;
+
+const cardArea = document.getElementById('cardArea');
+const progressWrap = document.getElementById('progressWrap');
+const progressText = document.getElementById('progressText');
+const progressScore = document.getElementById('progressScore');
+const progressFill = document.getElementById('progressFill');
+
+function buildQuiz() {
+  quiz = shuffle(RAW_QUESTIONS).map(q => ({
+    ...q,
+    choices: shuffle(q.choices)
+  }));
+  answers = new Array(quiz.length).fill(null);
+  currentIndex = 0;
+}
+
+function renderStart() {
+  progressWrap.style.display = 'none';
+  cardArea.innerHTML = `
+    <div class="center-card">
+      <h2>The Bible as the Word of God</h2>
+      <p>Activity Sheet #2 &middot; Christian Living / GMRC 4 &middot; 1st Trimester, SY 2026-2027</p>
+      <div class="info-list">
+        <div>&#10003; 20 multiple-choice questions, lettered A&ndash;D.</div>
+        <div>&#10003; Questions appear one at a time, in a new random order each time you take the quiz.</div>
+        <div>&#10003; Answer, then press <strong>Submit</strong> to see if you got it right, plus a short explanation, before moving on.</div>
+        <div>&#10003; Your final score and a review of any mistakes will be shown at the end.</div>
+      </div>
+      <button class="btn-primary" id="startBtn">Start Quiz</button>
+    </div>
+  `;
+  document.getElementById('startBtn').addEventListener('click', () => {
+    buildQuiz();
+    renderQuestion();
+  });
+}
+
+function renderQuestion() {
+  progressWrap.style.display = 'block';
+  answeredCurrent = false;
+  const q = quiz[currentIndex];
+  const total = quiz.length;
+  progressText.textContent = `Question ${currentIndex + 1} of ${total}`;
+  const scored = answers.filter(a => a).length;
+  const correctSoFar = answers.filter(a => a && a.isCorrect).length;
+  progressScore.textContent = scored ? `Score: ${correctSoFar}/${scored}` : '';
+  progressFill.style.width = `${(currentIndex / total) * 100}%`;
+
+  const letters = ['A','B','C','D'];
+  const verseHtml = q.verse ? `<div class="q-verse">${q.verse}</div>` : '';
+  const inputHtml = `<div class="options">${q.choices.map((c, i) => `
+    <label data-idx="${i}">
+      <input type="radio" name="opt" value="${i}">
+      ${letters[i]}. ${c.label}
+    </label>`).join('')}</div>`;
+
+  cardArea.innerHTML = `
+    <div class="q-tag">Question ${currentIndex + 1}</div>
+    <div class="q-instruction">Read the question carefully. Choose the letter of the correct answer.</div>
+    <div class="q-text">${q.prompt}</div>
+    ${verseHtml}
+    ${inputHtml}
+    <div class="feedback" id="feedbackBox"></div>
+    <div class="q-actions">
+      <button class="btn-primary" id="actionBtn">Submit</button>
+    </div>
+  `;
+
+  const actionBtn = document.getElementById('actionBtn');
+  actionBtn.addEventListener('click', () => {
+    if (!answeredCurrent) {
+      submitAnswer();
+    } else {
+      currentIndex++;
+      if (currentIndex >= quiz.length) {
+        renderEnd();
+      } else {
+        renderQuestion();
+      }
+    }
+  });
+}
+
+function getSelectedIndex() {
+  const checked = document.querySelector('input[name="opt"]:checked');
+  return checked ? parseInt(checked.value, 10) : null;
+}
+
+function submitAnswer() {
+  const q = quiz[currentIndex];
+  const idx = getSelectedIndex();
+  if (idx === null) {
+    const fb = document.getElementById('feedbackBox');
+    fb.className = 'feedback wrong';
+    fb.style.display = 'block';
+    fb.innerHTML = '<div class="fb-title">Please choose an answer before submitting.</div>';
+    return;
+  }
+
+  const isCorrect = q.choices[idx].isCorrect;
+  const correctIdx = q.choices.findIndex(c => c.isCorrect);
+  answers[currentIndex] = {
+    given: q.choices[idx].label,
+    correct: q.choices[correctIdx].label,
+    isCorrect
+  };
+  answeredCurrent = true;
+
+  document.querySelectorAll('.options label').forEach(label => {
+    const i = parseInt(label.dataset.idx, 10);
+    label.querySelector('input').disabled = true;
+    if (q.choices[i].isCorrect) label.classList.add('opt-correct');
+    else if (i === idx) label.classList.add('opt-wrong');
+  });
+
+  const fb = document.getElementById('feedbackBox');
+  fb.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+  fb.style.display = 'block';
+  const titleText = isCorrect ? 'Correct!' : `Incorrect. The correct answer is: ${q.choices[correctIdx].label}`;
+  fb.innerHTML = `<div class="fb-title">${titleText}</div><div class="fb-explain">${q.explanation}</div>`;
+
+  const actionBtn = document.getElementById('actionBtn');
+  actionBtn.textContent = currentIndex === quiz.length - 1 ? 'See Results' : 'Next Question';
+
+  progressFill.style.width = `${((currentIndex + 1) / quiz.length) * 100}%`;
+  const scored = answers.filter(a => a).length;
+  const correctSoFar = answers.filter(a => a && a.isCorrect).length;
+  progressScore.textContent = `Score: ${correctSoFar}/${scored}`;
+}
+
+function renderEnd() {
+  progressWrap.style.display = 'none';
+  const total = quiz.length;
+  const score = answers.filter(a => a && a.isCorrect).length;
+  const pct = Math.round((score / total) * 100);
+  let msg = '';
+  if (pct === 100) msg = 'Perfect score! Excellent work.';
+  else if (pct >= 80) msg = 'Great job!';
+  else if (pct >= 60) msg = 'Good effort — review the mistakes below.';
+  else msg = 'Keep practicing — review the mistakes below.';
+
+  const mistakes = quiz
+    .map((q, i) => ({ q, a: answers[i] }))
+    .filter(x => x.a && !x.a.isCorrect);
+
+  let reviewHtml = '';
+  if (mistakes.length === 0) {
+    reviewHtml = `<div class="no-mistakes">You answered every question correctly!</div>`;
+  } else {
+    reviewHtml = `
+      <div class="review">
+        <h3>Review Your Mistakes (${mistakes.length})</h3>
+        ${mistakes.map(x => `
+          <div class="review-item wrong">
+            <div class="rq">${x.q.prompt}</div>
+            <div class="ra">Your answer: ${x.a.given}</div>
+            <div class="rc">Correct answer: ${x.a.correct}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  cardArea.innerHTML = `
+    <div class="center-card">
+      <h2>Quiz Complete</h2>
+      <div class="score-circle">
+        <div class="num">${score}/${total}</div>
+        <div class="den">${pct}%</div>
+      </div>
+      <p>${msg}</p>
+      ${reviewHtml}
+      <button class="btn-secondary" id="retryBtn" style="margin-top:20px;">Take Quiz Again</button>
+    </div>
+  `;
+  document.getElementById('retryBtn').addEventListener('click', () => {
+    renderStart();
+  });
+}
+
+renderStart();
+</script>
+
+</body>
+</html>
