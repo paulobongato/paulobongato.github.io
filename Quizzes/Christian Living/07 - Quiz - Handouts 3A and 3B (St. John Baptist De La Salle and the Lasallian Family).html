@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 3 – St. John Baptist De La Salle and the Lasallian Family in the Philippines (Handouts 3A and 3B) | Christian Living</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#eef2ff,#fdf4e3);color:#1f2937;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(30,41,90,.12);padding:26px 22px}
+h1{font-size:1.55rem;margin:.2em 0 .3em;color:#1e3a8a}
+.icon{font-size:2.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.tag{background:#e0e7ff;color:#3730a3;border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600}
+.muted{color:#6b7280}
+.btn{display:inline-block;border:none;border-radius:12px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer;background:#4f46e5;color:#fff;transition:.15s}
+.btn:hover{background:#4338ca}
+.btn:disabled{background:#c7cbe0;cursor:default}
+.btn.alt{background:#fff;color:#4f46e5;border:2px solid #4f46e5}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:#4b5563;margin-bottom:8px}
+.bar{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;background:linear-gradient(90deg,#6366f1,#f59e0b);width:0;transition:width .3s}
+.qtype{font-size:.8rem;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.qtext{font-size:1.15rem;line-height:1.5;margin-bottom:16px}
+.qtext .sit{display:block;background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 12px;border-radius:8px;margin-top:10px;font-size:1.02rem}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{text-align:left;border:2px solid #e5e7eb;background:#f9fafb;border-radius:12px;padding:12px 14px;font-size:1rem;cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:#1f2937}
+.choice:hover:not(:disabled){border-color:#818cf8;background:#eef2ff}
+.choice .l{font-weight:800;color:#4f46e5;min-width:1.4em}
+.choice.sel{border-color:#4f46e5;background:#eef2ff}
+.choice.ok{border-color:#16a34a;background:#dcfce7}
+.choice.bad{border-color:#dc2626;background:#fee2e2}
+.choice:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 14px;border-radius:12px;line-height:1.45}
+.fb.ok{background:#dcfce7;color:#14532d}
+.fb.bad{background:#fee2e2;color:#7f1d1d}
+.fb > b{display:block;margin-bottom:4px}
+.actions{margin-top:18px;display:flex;justify-content:flex-end;gap:10px}
+.score{font-size:3rem;font-weight:800;color:#4f46e5;margin:.2em 0}
+.review{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.ri{border-radius:12px;padding:12px 14px;border:2px solid #e5e7eb}
+.ri.ok{border-color:#86efac;background:#f0fdf4}
+.ri.bad{border-color:#fca5a5;background:#fef2f2}
+.ri .n{font-weight:800;margin-right:6px}
+.ri .a{margin-top:6px;font-size:.93rem}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card" id="start">
+    <div class="icon">✝️</div>
+    <h1>St. John Baptist De La Salle and the Lasallian Family</h1>
+    <div class="tags">
+      <span class="tag">Christian Living</span>
+      <span class="tag">Grade 4</span>
+      <span class="tag">Lesson 3 – De La Salle and the Lasallian Family</span>
+      <span class="tag">Handouts 3A and 3B</span>
+    </div>
+    <p>Review the life of <b>St. John Baptist De La Salle</b> — the founder of the Brothers of the Christian Schools, Patron of Christian Teachers, and Father of Modern Education — and the <b>history of the Lasallian Family in the Philippines</b>, from Archbishop Harty's letter to the Founding Brothers and De La Salle on Taft Avenue.</p>
+    <p class="muted">25 questions (20 multiple choice, 5 true or false) · Handout 3A: St. John Baptist De La Salle (15) and Handout 3B: Lasallian Family in the Philippines (10). Questions and choices are shuffled every time.</p>
+    <button class="btn" id="startBtn">Start Quiz</button>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="top"><span id="counter"></span><span id="live"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="qtype" id="qtype"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="choices" id="choices"></div>
+    <div id="fb"></div>
+    <div class="actions">
+      <button class="btn" id="submitBtn" disabled>Submit</button>
+      <button class="btn hidden" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result">
+    <div class="icon" id="resIcon">🎉</div>
+    <h1>Quiz Complete!</h1>
+    <div class="score" id="score"></div>
+    <p id="msg"></p>
+    <div class="actions" style="justify-content:flex-start">
+      <button class="btn" id="retryBtn">Try Again</button>
+    </div>
+    <h3 style="margin-top:26px">Review Your Answers</h3>
+    <div class="review" id="review"></div>
+  </div>
+
+</div>
+<script>
+const WRITERS = ["Matthew","Mark","Luke","John"];
+const QUESTIONS = [
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "St. John Baptist De La Salle is the Patron Saint of ____.", "c": ["Christian teachers", "fishermen", "doctors", "travelers"], "ex": "De La Salle is the <b>Patron of Christian Teachers</b>. He is also patron of educators and school principals."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "In what city and country was De La Salle born?", "c": ["Reims, France", "Rouen, France", "Manila, Philippines", "Rome, Italy"], "ex": "He was born in <b>Reims, France</b>, into a devout and influential family."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "When was De La Salle born?", "c": ["30 April 1651", "7 April 1719", "9 April 1678", "24 May 1900"], "ex": "He was born on <b>30 April 1651</b>."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "At the age of sixteen, De La Salle was named ____ of the Reims Cathedral.", "c": ["Canon", "Bishop", "Pope", "Brother"], "ex": "He received the tonsure at age eleven and was named <b>Canon</b> of the Reims Cathedral at sixteen."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "When was De La Salle ordained a priest?", "c": ["9 April 1678", "30 April 1651", "15 May 1950", "19 February 1888"], "ex": "Even while caring for his family after his parents died, he finished his studies and was <b>ordained priest on 9 April 1678</b>."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "De La Salle became involved with a group of young men who wanted to ____.", "c": ["establish schools for poor boys", "build a new cathedral", "become soldiers", "sail to the Philippines"], "ex": "He became involved with a group of rough and barely literate young men who wanted to <b>establish schools for poor boys</b>, and slowly became their leader."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "The community of teachers that De La Salle formed became known as the ____.", "c": ["Brothers of the Christian Schools", "Friends of Reims", "Teachers of the Cathedral", "Knights of Columbus"], "ex": "His community became the <b>Brothers of the Christian Schools</b>. He is the Founder of this Institute."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "De La Salle insisted that his schools be ____ for all, whether or not the family could afford to pay.", "c": ["free (gratuitous)", "expensive", "only for the rich", "only for adults"], "ex": "He insisted on <b>gratuity</b> — free schooling for all — so poor children could learn too."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "Which of these did De La Salle start or pioneer?", "c": ["Training programs for lay teachers and Sunday courses for working young men", "The first hospital in Manila", "The first university in Rome", "A school only for princes"], "ex": "He pioneered <b>programs for training lay teachers</b>, <b>Sunday courses for working young men</b>, and one of the first institutions in France for the care of delinquents."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "De La Salle died early on Good Friday at Saint Yon, near which city?", "c": ["Rouen, France", "Reims, France", "Paris, France", "Manila, Philippines"], "ex": "Worn out by hard work, he died at Saint Yon near <b>Rouen</b>, France, early on Good Friday."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "When do we celebrate the Feast Day of St. John Baptist De La Salle?", "c": ["April 7", "April 30", "May 13", "December 27"], "ex": "His Feast Day is <b>7 April</b>, the day he died in 1719."},
+  {"type": "mc", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "What does the name \"John\" mean?", "c": ["God is gracious", "God with us", "Rock", "Light of the world"], "ex": "The name John means <b>\"God is gracious.\"</b>"},
+  {"type": "tf", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "De La Salle kept his family home, his wealth, and his position as Canon while he lived with the teachers.", "a": false, "ex": "<b>False.</b> To serve better, he left his family home, moved in with the teachers, and gave up his position as Canon and his wealth."},
+  {"type": "tf", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "Everyone supported De La Salle's new kind of schools right from the start.", "a": false, "ex": "<b>False.</b> Church authorities and the education establishment opposed him, especially his new methods and his insistence on free schooling. He and the Brothers still succeeded."},
+  {"type": "tf", "sec": "Handout 3A – St. John Baptist De La Salle", "q": "De La Salle was canonized (declared a saint) on 24 May 1900.", "a": true, "ex": "<b>True.</b> He was beatified on 19 February 1888 and <b>canonized on 24 May 1900</b>. He was proclaimed Patron of Christian Teachers on 15 May 1950."},
+  {"type": "mc", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "Archbishop Jeremiah James Harty was the first ____ Archbishop of Manila.", "c": ["American", "Spanish", "French", "Filipino"], "ex": "Archbishop Harty arrived in January 1904 to become the <b>first American Archbishop of Manila</b>. He was a Lasallian."},
+  {"type": "mc", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "Who was Br. Clementian, to whom Archbishop Harty wrote on May 7, 1904?", "c": ["The Superior General of the Brothers of the Christian Schools", "One of the three Founding Brothers", "The first Filipino Brother", "The Pope"], "ex": "Archbishop Harty wrote to <b>Br. Clementian, then Superior General</b> of the Brothers of the Christian Schools, asking him to open a school in the Philippines."},
+  {"type": "mc", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "When did the three Founding Brothers arrive in Manila?", "c": ["March 10, 1911", "May 7, 1904", "April 3, 1911", "January 1920"], "ex": "The three Founding Brothers arrived in Manila via Europe on <b>March 10, 1911</b>."},
+  {"type": "mc", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "Which group lists the THREE Founding Brothers who arrived first?", "c": ["Brs. Blimond Pierre, Aloysius Gonzaga, and Augusto Correge", "Brs. Clementian, Martin, and D. Joseph", "Brs. Ptolomee Louis, Goslin Camillus, and Celba John", "Archbishop Harty, Br. Martin, and Br. Imar William"], "ex": "The first three were <b>Br. Blimond Pierre, Br. Aloysius Gonzaga, and Br. Augusto Correge</b>. The other six came on May 13, 1911."},
+  {"type": "mc", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "When they first arrived, the Brothers stayed for a month as guests of ____.", "c": ["Archbishop Harty", "Br. Clementian", "St. John Baptist De La Salle", "the Governor of Manila"], "ex": "They became <b>guests of Archbishop Harty</b> and stayed with him for a month."},
+  {"type": "mc", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "On April 3, 1911, the Brothers moved into a house on which street to start renovations?", "c": ["Nozaleda Street", "Taft Avenue", "Ortigas Avenue", "Escolta Street"], "ex": "They moved into <b>the house on Nozaleda</b> on April 3, 1911 to start renovations — the first home of De La Salle in Manila."},
+  {"type": "mc", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "When did the six remaining Brothers of the Founding Community arrive in Manila?", "c": ["May 13, 1911", "March 10, 1911", "May 7, 1904", "April 7, 1911"], "ex": "Two months later, on <b>May 13, 1911</b>, the six remaining Brothers arrived, completing the Founding Community of nine."},
+  {"type": "mc", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "Why did De La Salle College move to Taft Avenue in the 1920s?", "c": ["It had outgrown the house on Nozaleda Street", "The Archbishop asked them to leave", "The Brothers went back to Europe", "The school had too few students"], "ex": "In the 1920s De La Salle College <b>outgrew the house on Nozaleda</b> and moved to a more spacious location on <b>Taft Avenue</b>."},
+  {"type": "tf", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "Today there are 16 La Salle sector schools all over the Philippines.", "a": true, "ex": "<b>True.</b> To date, there are <b>16</b> La Salle sector schools all over the Philippines."},
+  {"type": "tf", "sec": "Handout 3B – Lasallian Family in the Philippines", "q": "Because of the unfavorable conditions, the first Brothers gave up and did not start any classes.", "a": false, "ex": "<b>False.</b> Even with unfavorable conditions, the first Brothers were <b>undeterred</b> and were ready to start their first class."}
+];
+// In "mc" items the first choice is the correct one; choices are shuffled at run time.
+
+const $ = id => document.getElementById(id);
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const LETTERS = ["A","B","C","D"];
+let order = [], idx = 0, score = 0, picked = null, answers = [];
+
+function build(q) {
+  if (q.type === "tf") return { choices: ["True","False"], correct: q.a ? 0 : 1 };
+  if (q.type === "id") { const c = shuffle(WRITERS); return { choices: c, correct: c.indexOf(q.a) }; }
+  const c = shuffle(q.c); return { choices: c, correct: c.indexOf(q.c[0]) };
+}
+function typeLabel(q) {
+  return q.sec;
+}
+function start() {
+  order = shuffle(QUESTIONS).map(q => Object.assign({ q }, build(q)));
+  idx = 0; score = 0; answers = [];
+  $("start").classList.add("hidden"); $("result").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  show();
+}
+function show() {
+  const item = order[idx], q = item.q;
+  picked = null;
+  $("counter").textContent = `Question ${idx + 1} of ${order.length}`;
+  $("live").textContent = `Score: ${score}`;
+  $("prog").style.width = (idx / order.length * 100) + "%";
+  $("qtype").textContent = typeLabel(q);
+  $("qtext").innerHTML = q.q + (q.s ? `<span class="sit">${q.s}</span>` : "");
+  $("fb").innerHTML = ""; $("fb").className = "";
+  $("submitBtn").disabled = true; $("submitBtn").classList.remove("hidden"); $("nextBtn").classList.add("hidden");
+  const box = $("choices"); box.innerHTML = "";
+  item.choices.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = `<span class="l">${q.type === "tf" ? "" : LETTERS[i] + "."}</span><span>${c}</span>`;
+    b.onclick = () => { picked = i; [...box.children].forEach(x => x.classList.remove("sel")); b.classList.add("sel"); $("submitBtn").disabled = false; };
+    box.appendChild(b);
+  });
+}
+function submit() {
+  if (picked === null) return;
+  const item = order[idx], ok = picked === item.correct;
+  if (ok) score++;
+  answers.push({ item, picked, ok });
+  const btns = [...$("choices").children];
+  btns.forEach((b, i) => { b.disabled = true; if (i === item.correct) b.classList.add("ok"); else if (i === picked) b.classList.add("bad"); });
+  const fb = $("fb");
+  fb.className = "fb " + (ok ? "ok" : "bad");
+  fb.innerHTML = `<b>${ok ? "✅ Correct!" : "❌ Not quite. The answer is: " + item.choices[item.correct]}</b><span>${item.q.ex}</span>`;
+  $("live").textContent = `Score: ${score}`;
+  $("submitBtn").classList.add("hidden");
+  $("nextBtn").textContent = idx === order.length - 1 ? "See Results" : "Next";
+  $("nextBtn").classList.remove("hidden");
+}
+function next() { idx++; if (idx < order.length) show(); else finish(); }
+function finish() {
+  $("quiz").classList.add("hidden"); $("result").classList.remove("hidden");
+  const pct = Math.round(score / order.length * 100);
+  $("score").textContent = `${score} / ${order.length}`;
+  $("resIcon").textContent = pct >= 90 ? "🏆" : pct >= 75 ? "🎉" : pct >= 50 ? "👍" : "📖";
+  $("msg").textContent = pct >= 90 ? `Excellent! ${pct}% — you really know De La Salle and the Lasallian Family!`
+    : pct >= 75 ? `Great job! ${pct}% — just a few to review.`
+    : pct >= 50 ? `Good effort! ${pct}% — review the answers below and try again.`
+    : `${pct}% — read the explanations below and give it another try!`;
+  $("review").innerHTML = answers.map((r, i) => `
+    <div class="ri ${r.ok ? "ok" : "bad"}">
+      <div><span class="n">${i + 1}.</span>${r.ok ? "✅" : "❌"} ${r.item.q.q}${r.item.q.s ? ` <i class="muted">(${r.item.q.s})</i>` : ""}</div>
+      <div class="a">Your answer: <b>${r.item.choices[r.picked]}</b>${r.ok ? "" : ` · Correct answer: <b>${r.item.choices[r.item.correct]}</b>`}</div>
+      <div class="a muted">${r.item.q.ex}</div>
+    </div>`).join("");
+  window.scrollTo(0, 0);
+}
+$("startBtn").onclick = start;
+$("submitBtn").onclick = submit;
+$("nextBtn").onclick = next;
+$("retryBtn").onclick = start;
+</script>
+</body>
+</html>

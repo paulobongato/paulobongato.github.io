@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Quiz Set A: Christian Living Handouts 1–3B</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .qtopic{display:inline-block;background:#fff4d6;color:#8a5a00;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+  .hide{display:none}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Christian Living</span><span class="tag">Grade 4</span><span class="tag">Handouts 1–3B</span><span class="tag">Set A</span>
+    <h1>Master Quiz Set A: Christian Living Handouts 1–3B</h1>
+    <p>A master review of <b>Christian Living Handouts 1 to 3B</b>: <b>the four Gospel accounts</b>, <b>Jesus in the Gospel</b> (His baptism, the gifts and fruits of the Holy Spirit, the temptation in the desert, and the call of the Apostles), <b>St. John Baptist De La Salle</b>, and the <b>history of the Lasallian Family in the Philippines</b>. Each question shows which handout it comes from. Try Set B too — it has completely different questions!</p>
+    <ul class="info">
+      <li>There are <b>30 questions</b>, all multiple choice (A–D).</li>
+      <li>Only one question is shown at a time.</li>
+      <li>Choose your answer, then press <b>Submit</b>.</li>
+      <li>You will <b>not</b> see if your answer is correct while answering. The correct answers and explanations are shown <b>at the end</b> of the quiz.</li>
+      <li>At the end, you will see your score, the questions you got wrong, and the answer key for all questions.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    <button class="btn" onclick="startQuiz()">Start ▶</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="qtopic" id="qtopic"></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {"type": "mc", "q": "What does the word \"Gospel\" mean?", "choices": ["Good News", "Holy Law", "Old Story", "Great Prophet"], "a": 0, "ex": "\"Gospel\" is an old English word meaning \"Good News\" — the Good News about Jesus Christ.", "topic": "Handout 1 – The Four Gospel Accounts"},
+  {"type": "mc", "q": "Which Gospel writer was a physician (doctor)?", "choices": ["Luke", "Matthew", "Mark", "John"], "a": 0, "ex": "According to the comparative chart, Luke was a physician. Matthew was a publican (tax collector) and John was a fisherman.", "topic": "Handout 1 – The Four Gospel Accounts"},
+  {"type": "mc", "q": "Which Gospel has NO genealogy (family line) of Jesus?", "choices": ["Mark", "Matthew", "Luke", "John"], "a": 0, "ex": "Mark has no genealogy. Matthew traces Jesus' family from Abraham, Luke back to Adam, and John (1:1–2) to God.", "topic": "Handout 1 – The Four Gospel Accounts"},
+  {"type": "mc", "q": "Matthew, Mark, and Luke are called the ____ Gospels.", "choices": ["Synoptic", "Prophetic", "Apostolic", "Wisdom"], "a": 0, "ex": "Matthew, Mark, and Luke are the Synoptic Gospels. They stress the humanity of Christ, seen from the outward, earthly side.", "topic": "Handout 1 – The Four Gospel Accounts"},
+  {"type": "mc", "q": "Which Gospel was written for people with a Jewish background, showing that Jesus fulfilled the longings of the Old Testament?", "choices": ["Matthew", "Mark", "Luke", "John"], "a": 0, "ex": "Matthew wrote for people with a Jewish background. His Gospel has about 40 Old Testament quotes and shows Jesus as the Prophesied King.", "topic": "Handout 1 – The Four Gospel Accounts"},
+  {"type": "mc", "q": "In John's Gospel, Jesus' miracles are called ____.", "choices": ["signs", "acts of power", "parables", "prophecies"], "a": 0, "ex": "John calls Jesus' miracles \"signs\" — they point to Jesus as God's Son. Matthew, Mark, and Luke call them \"acts of power.\"", "topic": "Handout 1 – The Four Gospel Accounts"},
+  {"type": "mc", "q": "In the comparative chart, how does the Gospel of John portray Jesus?", "choices": ["As the Divine Son, the Son of God", "As the Obedient Servant", "As the Perfect Man", "As the Royal Lawgiver"], "a": 0, "ex": "John portrays Jesus as the Divine Son, the Son of God. Mark shows the Obedient Servant, Luke the Perfect Man, and Matthew the Prophesied King.", "topic": "Handout 1 – The Four Gospel Accounts"},
+  {"type": "mc", "q": "What is the ONE message shared by all four Gospels?", "choices": ["To present Jesus Christ as Lord and Savior of the World", "To list the kings of Israel", "To give the rules of the Old Testament", "To tell the story of the first Christians"], "a": 0, "ex": "All four Gospels share one purpose: \"To present Jesus Christ as Lord and Savior of the World.\"", "topic": "Handout 1 – The Four Gospel Accounts"},
+  {"type": "mc", "q": "Who baptized Jesus?", "choices": ["John the Baptist", "Peter", "Isaiah", "Herod Antipas"], "a": 0, "ex": "Jesus was baptized by John the Baptist, also called the forerunner of Jesus.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "In which river did John baptize the people (and Jesus)?", "choices": ["Jordan River", "Nile River", "Euphrates River", "Pasig River"], "a": 0, "ex": "People confessed their sins and were baptized by John in the Jordan River (Matthew 3:6).", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "What was John the Baptist's food in the desert?", "choices": ["Locusts and wild honey", "Bread and fish", "Figs and dates", "Lamb and wine"], "a": 0, "ex": "Matthew 3:4 says John wore camel's hair clothes and a leather belt, and his food was locusts and wild honey.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "Which prophet wrote, \"A voice proclaims: In the wilderness prepare the way of the LORD!\" — talking about John?", "choices": ["Isaiah", "Moses", "Jeremiah", "David"], "a": 0, "ex": "Hundreds of years before John was born, Isaiah prophesied about him (Isaiah 40:3).", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "After Jesus was baptized, the Spirit of God came down on Him like a ____.", "choices": ["dove", "lion", "lamb", "flame of fire"], "a": 0, "ex": "Matthew 3:16 says heaven was opened and Jesus saw the Spirit of God descending like a dove and lighting on Him.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "Which GIFT of the Holy Spirit gives us the courage and strength to do what is right, even when it is difficult?", "choices": ["Fortitude", "Piety", "Knowledge", "Fear of the Lord"], "a": 0, "ex": "Fortitude helps us have the courage and strength to do what is right and remain faithful to God, even when it is difficult.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "Which FRUIT of the Holy Spirit means loving God above all things and loving our neighbors for the love of God?", "choices": ["Charity", "Joy", "Modesty", "Self-control"], "a": 0, "ex": "Charity is loving God above all things and loving our neighbors for the love of God.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "For how many days was Jesus tempted by the devil in the wilderness?", "choices": ["40 days", "7 days", "12 days", "3 days"], "a": 0, "ex": "Jesus was led by the Spirit through the wilderness, being tempted by the devil for 40 days.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "In the FIRST temptation, Satan told Jesus to turn stones into ____.", "choices": ["bread", "gold", "water", "fish"], "a": 0, "ex": "Satan said, \"If you are the Son of God, command that these stones become loaves of bread.\" He wanted Jesus to use His power just for Himself.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "When Satan told Jesus to jump so angels would catch Him, how did Jesus answer?", "choices": ["\"You must not put the Lord your God to the test.\"", "\"Worship me and it shall all be yours.\"", "\"I can do this myself.\"", "\"Command these stones to become bread.\""], "a": 0, "ex": "Jesus resisted, saying, \"You must not put the Lord your God to the test.\" We should never seek our own glory.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "Which apostle was called \"Rock\" by Jesus and is considered the first pope?", "choices": ["Simon Peter", "Andrew", "John", "Thomas"], "a": 0, "ex": "Simon, also called Peter, was a fisherman given the title \"Rock\" because of his strong faith. He is considered the first pope.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "Who was chosen by the 11 apostles to replace Judas Iscariot?", "choices": ["Matthias", "Matthew", "Bartholomew", "Thaddeus"], "a": 0, "ex": "Matthias was chosen by the 11 apostles to replace Judas Iscariot. His feast day is May 14.", "topic": "Handout 2 – Jesus' Mission and Ministry"},
+  {"type": "mc", "q": "Where was St. John Baptist De La Salle born?", "choices": ["Reims, France", "Rouen, France", "Manila, Philippines", "Rome, Italy"], "a": 0, "ex": "De La Salle was born in Reims, France, on 30 April 1651, into a devout and influential family.", "topic": "Handout 3A – St. John Baptist De La Salle"},
+  {"type": "mc", "q": "When is the Feast Day of St. John Baptist De La Salle?", "choices": ["April 7", "April 30", "May 15", "December 25"], "a": 0, "ex": "His feast day is 7 April — the day he died in 1719.", "topic": "Handout 3A – St. John Baptist De La Salle"},
+  {"type": "mc", "q": "St. John Baptist De La Salle is the founder of the ____.", "choices": ["Institute of the Brothers of the Christian Schools", "Society of Jesus (Jesuits)", "Order of Friars Minor (Franciscans)", "Daughters of Charity"], "a": 0, "ex": "De La Salle founded the Institute of the Brothers of the Christian Schools.", "topic": "Handout 3A – St. John Baptist De La Salle"},
+  {"type": "mc", "q": "St. John Baptist De La Salle is the Patron Saint of ____.", "choices": ["Christian teachers", "fishermen", "doctors", "farmers"], "a": 0, "ex": "He was proclaimed Patron of Christian Teachers on 15 May 1950. He is also patron of educators and school principals.", "topic": "Handout 3A – St. John Baptist De La Salle"},
+  {"type": "mc", "q": "To help the teachers and poor children better, what did De La Salle give up?", "choices": ["His family home, his position as Canon, and his wealth", "His studies to become a priest", "His teaching and his schools", "His faith in God"], "a": 0, "ex": "He left his family home, moved in with the teachers, and gave up his position as Canon and his wealth, forming the Brothers of the Christian Schools.", "topic": "Handout 3A – St. John Baptist De La Salle"},
+  {"type": "mc", "q": "When was De La Salle canonized (declared a saint)?", "choices": ["24 May 1900", "19 February 1888", "9 April 1678", "30 April 1651"], "a": 0, "ex": "He was canonized on 24 May 1900. He was beatified earlier, on 19 February 1888.", "topic": "Handout 3A – St. John Baptist De La Salle"},
+  {"type": "mc", "q": "Who asked the Christian Brothers to open a school in the Philippines?", "choices": ["Archbishop Jeremiah James Harty", "Br. Blimond Pierre", "St. John Baptist De La Salle", "Br. Martin"], "a": 0, "ex": "Archbishop Jeremiah James Harty, the first American Archbishop of Manila and a Lasallian, wrote to ask the Brothers to come (May 7, 1904).", "topic": "Handout 3B – Lasallian Family in the Philippines"},
+  {"type": "mc", "q": "When did the three Founding Brothers arrive in Manila?", "choices": ["March 10, 1911", "May 7, 1904", "January 1904", "April 7, 1719"], "a": 0, "ex": "The three Founding Brothers arrived in Manila via Europe on March 10, 1911.", "topic": "Handout 3B – Lasallian Family in the Philippines"},
+  {"type": "mc", "q": "On which street was the first house of the Brothers (and the first De La Salle school) in Manila?", "choices": ["Nozaleda Street", "Taft Avenue", "Ayala Avenue", "Roxas Boulevard"], "a": 0, "ex": "The Brothers moved into the house on Nozaleda on April 3, 1911. In the 1920s the school moved to Taft Avenue.", "topic": "Handout 3B – Lasallian Family in the Philippines"},
+  {"type": "mc", "q": "How many La Salle sector schools are there all over the Philippines today?", "choices": ["16", "3", "9", "100"], "a": 0, "ex": "To date, there are 16 La Salle sector schools all over the Philippines.", "topic": "Handout 3B – Lasallian Family in the Philippines"}
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const opts=shuffle(q.choices.map((t,i)=>({t,ok:i===q.a})));
+      return {...q,opts};
+    }
+    if(q.type==='tf'){
+      const opts=shuffle([{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]);
+      return {...q,opts};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  $('start').classList.add('hide');$('end').classList.add('hide');$('quiz').classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').textContent=current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer';
+  $('qtopic').textContent=current.topic||'';
+  $('qtext').textContent=current.q;
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'){
+    const inp=document.createElement('input');
+    inp.type='number';inp.inputMode='numeric';inp.className='num';inp.id='numIn';inp.placeholder='Type the number here';
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({topic:current.topic||'',q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  $('quiz').classList.add('hide');$('end').classList.remove('hide');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Review the lesson and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';window.scrollTo(0,0);return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="qtopic">${w.topic}</div><div class="q">${i+1}. ${w.q}</div><div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+  window.scrollTo(0,0);
+}
+
+function goHome(){$('end').classList.add('hide');$('start').classList.remove('hide');window.scrollTo(0,0);}
+</script>
+<!-- EXAM MODE: answers are hidden until the end of the quiz -->
+<style>
+  .key{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .key.r{border-left:6px solid var(--green)} .key.w{border-left:6px solid var(--red)}
+  .key .q{font-weight:600;margin-bottom:6px}
+  .key .yr{color:var(--green);font-weight:600} .key .yw{color:var(--red);font-weight:600}
+  .key .ans{color:var(--green);font-weight:600} .key .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+</style>
+<script>
+(function(){
+  const FIL=document.documentElement.lang==='fil';
+  const L=FIL?{fin:'Tapusin ✔',key:'Lahat ng tanong at tamang sagot',you:'Iyong sagot',ans:'Tamang sagot',none:'(walang sagot)'}
+             :{fin:'Finish ✔',key:'All questions with the correct answers',you:'Your answer',ans:'Correct answer',none:'(no answer)'};
+  const SUBMIT=$('submitBtn').textContent;
+  let log=[];
+  const _start=startQuiz,_show=showQ,_submit=submitAns,_end=endQuiz;
+  startQuiz=function(){log=[];_start();};
+  showQ=function(){_show();$('pts').textContent='';$('submitBtn').textContent=idx===order.length-1?L.fin:SUBMIT;};
+  submitAns=function(){
+    let you,right,ok;
+    if(current.type==='num'){const v=$('numIn').value;you=v||L.none;right=String(current.a);ok=Number(v.replace(/,/g,''))===current.a;}
+    else{const ri=current.opts.findIndex(o=>o.ok);right=`${LET[ri]}. ${current.opts[ri].t}`;you=`${LET[selected]}. ${current.opts[selected].t}`;ok=current.opts[selected].ok;}
+    log.push({t:current.t,q:current.q,p:current.p,you,right,ok,ex:current.ex});
+    _submit();
+    nextQ();
+  };
+  endQuiz=function(){
+    _end();
+    $('review').innerHTML+=`<h2>${L.key}</h2>`+log.map((w,i)=>`<div class="key ${w.ok?'r':'w'}">${w.t?`<div class="type">${w.t}</div>`:''}<div class="q">${i+1}. ${w.q}</div>${w.p?`<div class="psg">${w.p}</div>`:''}<div class="${w.ok?'yr':'yw'}">${w.ok?'✔':'✘'} ${L.you}: ${w.you}</div>${w.ok?'':`<div class="ans">${L.ans}: ${w.right}</div>`}<div class="ex">${w.ex}</div></div>`).join('');
+  };
+})();
+</script>
+</body>
+</html>

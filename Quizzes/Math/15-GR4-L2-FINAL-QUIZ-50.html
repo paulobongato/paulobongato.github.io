@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lessons 2.1–2.10 Final Quiz: MDAS and Fractions (50 Questions)</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--yel:#fff6dc;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .btn.rv{background:#f2a516}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1.05rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .hint{font-size:.9rem;color:var(--muted);margin-top:6px}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.1;font-weight:700}
+  .fr .n{border-bottom:2px solid currentColor;padding:0 4px 1px}
+  .fr .d{padding:1px 4px 0}
+  .mx{font-weight:700;margin-right:2px;vertical-align:middle}
+  #qtext{line-height:1.9}
+  .fig{display:block;width:100%;max-width:420px;margin:6px auto 10px}
+  .rev .fig{max-width:300px;margin:6px 0}
+  .hide{display:none}
+  /* reviewer */
+  #reviewer h2{color:var(--blue);border-bottom:3px solid var(--blue-l);padding-bottom:4px;margin-top:1.4em}
+  #reviewer h2:first-of-type{margin-top:.4em}
+  #reviewer p,#reviewer li{line-height:1.9}
+  .box{background:var(--blue-l);border-radius:12px;padding:12px 16px;margin:12px 0}
+  .box.y{background:var(--yel)}
+  .box.r{background:var(--red-l)}
+  .box > b:first-child{display:block;margin-bottom:4px}
+  table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:1rem}
+  table.t th,table.t td{border:1px solid #d9dee8;padding:8px;text-align:left;vertical-align:middle}
+  table.t th{background:var(--blue-l)}
+  .ex-step{margin:4px 0 4px 1em}
+  .note{font-size:.85rem;color:var(--muted);margin-top:18px}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+  @media print{body{background:#fff}.card{box-shadow:none}.btn{display:none}#start,#quiz,#end{display:none!important}#reviewer{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Math</span><span class="tag">Grade 4</span><span class="tag">Lessons 2.1–2.10</span>
+    <h1>Lessons 2.1–2.10 Final Quiz: MDAS and Fractions (50 Questions)</h1>
+    <p>Covers all of Lessons 2.1–2.10: MDAS rule · kinds of fractions · improper fractions and mixed numbers · number lines · comparing and ordering · equivalent fractions · factors and multiples · lowest terms · adding and subtracting similar and dissimilar fractions.</p>
+    <ul class="info">
+      <li>Read the <b>Reviewer</b> first, then take the quiz.</li>
+      <li>There are <b>50 questions</b>: multiple choice, true or false, and some where you type the answer.</li>
+      <li>Only one question is shown at a time. Choose or type your answer, then press <b>Submit</b>.</li>
+      <li>You will see right away if your answer is correct, with an explanation.</li>
+      <li>At the end, you will see your score and the questions you got wrong.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    
+    <button class="btn rv" onclick="showReviewer()">📘 Read the Reviewer</button>
+    <button class="btn" onclick="startQuiz()">Start Quiz ▶</button>
+  </div>
+
+  <!-- REVIEWER -->
+  <div id="reviewer" class="card hide">
+    <span class="tag">Reviewer</span><span class="tag">Lessons 2.1–2.10</span>
+    <h1>Lessons 2.1–2.10 Final Quiz: MDAS and Fractions (50 Questions)</h1>
+    
+<p>A one-page summary of all ten lessons. For more examples, open each lesson's own reviewer.</p>
+<h2>2.1 MDAS Rule</h2>
+<p>Do <b>× and ÷ first</b> (left to right), then <b>+ and −</b> (left to right). 8 + 4 × 3 = 8 + 12 = <b>20</b>.</p>
+<h2>2.2 Kinds of Fractions</h2>
+<p><b>Proper</b>: numerator &lt; denominator (<span class="fr"><span class="n">3</span><span class="d">8</span></span>) · <b>Improper</b>: numerator ≥ denominator (<span class="fr"><span class="n">7</span><span class="d">4</span></span>, <span class="fr"><span class="n">6</span><span class="d">6</span></span>) · <b>Mixed number</b>: whole + proper fraction (<span class="mx">2</span><span class="fr"><span class="n">1</span><span class="d">4</span></span>) · <b>Similar</b>: same denominators · <b>Dissimilar</b>: different denominators.</p>
+<h2>2.3 Improper ↔ Mixed</h2>
+<p><b>Improper → mixed:</b> divide; quotient = whole, remainder = numerator, keep denominator. <span class="fr"><span class="n">11</span><span class="d">4</span></span> = <span class="mx">2</span><span class="fr"><span class="n">3</span><span class="d">4</span></span>.<br>
+<b>Mixed → improper:</b> denominator × whole + numerator, over the same denominator. <span class="mx">2</span><span class="fr"><span class="n">1</span><span class="d">3</span></span> = <span class="fr"><span class="n">7</span><span class="d">3</span></span>.</p>
+<h2>2.4 Number Line</h2>
+<p>Denominator = number of equal parts between 0 and 1. Numerator = how many parts to count from 0. Fractions greater than 1 are past the 1 mark.</p>
+<h2>2.5 Comparing and Ordering</h2>
+<p>Same numerator → smaller denominator is greater (<span class="fr"><span class="n">1</span><span class="d">3</span></span> &gt; <span class="fr"><span class="n">1</span><span class="d">5</span></span>). Otherwise rename with a common denominator and compare numerators: <span class="fr"><span class="n">2</span><span class="d">3</span></span> = <span class="fr"><span class="n">8</span><span class="d">12</span></span> &lt; <span class="fr"><span class="n">9</span><span class="d">12</span></span> = <span class="fr"><span class="n">3</span><span class="d">4</span></span>.</p>
+<h2>2.6 Equivalent Fractions</h2>
+<p>Multiply or divide the numerator and denominator by the <b>same number</b>. <span class="fr"><span class="n">3</span><span class="d">4</span></span> = <span class="fr"><span class="n">15</span><span class="d">20</span></span>. Never add to both!</p>
+<h2>2.7 Factors and Multiples</h2>
+<p><b>Factors</b> of 12: 1, 2, 3, 4, 6, 12 · <b>Multiples</b> of 6: 6, 12, 18, … · <b>GCF</b> of 12 and 18 = 6 · <b>LCM</b> of 4 and 6 = 12.</p>
+<h2>2.8 Lowest Terms</h2>
+<p>Divide the numerator and denominator by their <b>GCF</b>. <span class="fr"><span class="n">30</span><span class="d">36</span></span> ÷ 6 = <span class="fr"><span class="n">5</span><span class="d">6</span></span>.</p>
+<h2>2.9 Similar Fractions (+ and −)</h2>
+<p>Add or subtract the numerators, <b>keep the denominator</b>, simplify. <span class="fr"><span class="n">8</span><span class="d">9</span></span> − <span class="fr"><span class="n">2</span><span class="d">9</span></span> = <span class="fr"><span class="n">6</span><span class="d">9</span></span> = <span class="fr"><span class="n">2</span><span class="d">3</span></span>.</p>
+<h2>2.10 Dissimilar Fractions (+ and −)</h2>
+<p>1. Rename with a common denominator · 2. Add or subtract numerators · 3. Simplify. <span class="fr"><span class="n">2</span><span class="d">5</span></span> + <span class="fr"><span class="n">1</span><span class="d">3</span></span> = <span class="fr"><span class="n">6</span><span class="d">15</span></span> + <span class="fr"><span class="n">5</span><span class="d">15</span></span> = <span class="fr"><span class="n">11</span><span class="d">15</span></span>.</p>
+
+    <button class="btn" onclick="startQuiz()">I'm ready — Start Quiz ▶</button>
+    <button class="btn alt" onclick="window.print()">🖨 Print Reviewer</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="qfig"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn rv" onclick="showReviewer()">📘 Read the Reviewer</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "t": "MDAS",
+  "type": "num",
+  "q": "Use the MDAS rule: 30 − 4 × 6 = ?",
+  "ex": "Multiply first: 4 × 6 = 24. Then 30 − 24 = 6.",
+  "a": 6
+ },
+ {
+  "t": "MDAS",
+  "type": "num",
+  "q": "Use the MDAS rule: 56 ÷ 8 × 3 = ?",
+  "ex": "Left to right: 56 ÷ 8 = 7, then 7 × 3 = 21.",
+  "a": 21
+ },
+ {
+  "t": "MDAS",
+  "type": "num",
+  "q": "Use the MDAS rule: 40 − 12 + 5 × 2 = ?",
+  "ex": "5 × 2 = 10. Then 40 − 12 = 28, and 28 + 10 = 38.",
+  "a": 38
+ },
+ {
+  "t": "MDAS",
+  "type": "num",
+  "q": "Use the MDAS rule: 81 ÷ 9 + 6 × 4 − 3 = ?",
+  "ex": "81 ÷ 9 = 9 and 6 × 4 = 24. Then 9 + 24 = 33, and 33 − 3 = 30.",
+  "a": 30
+ },
+ {
+  "t": "MDAS",
+  "type": "tf",
+  "q": "In 12 + 8 ÷ 2, you should add 12 + 8 first.",
+  "ex": "False. Divide first: 8 ÷ 2 = 4. Then 12 + 4 = 16.",
+  "a": false
+ },
+ {
+  "t": "Kinds of Fractions",
+  "type": "mc",
+  "q": "Which is an <b>improper</b> fraction?",
+  "ex": "In <span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">5</span></span>, the numerator is greater than the denominator.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">5</span></span>",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>",
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Kinds of Fractions",
+  "type": "mc",
+  "q": "What kind of fraction is <span class=\"mx\">4</span><span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>?",
+  "ex": "It has a whole number (4) and a proper fraction (<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>).",
+  "choices": [
+   "Mixed number",
+   "Proper fraction",
+   "Improper fraction",
+   "Unit fraction"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Kinds of Fractions",
+  "type": "tf",
+  "q": "<span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">9</span></span> is a proper fraction.",
+  "ex": "False. The numerator equals the denominator, so it is improper (= 1).",
+  "a": false
+ },
+ {
+  "t": "Similar Fractions",
+  "type": "mc",
+  "q": "Which set shows <b>similar</b> fractions?",
+  "ex": "They all have the same denominator, 12.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">12</span></span>, <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">12</span></span>, <span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">12</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>, <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span>, <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">8</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span>, <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">7</span></span>, <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">9</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>, <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>, <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Parts of a Fraction",
+  "type": "num",
+  "q": "In <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">10</span></span>, what is the <b>numerator</b>?",
+  "ex": "The numerator is the top number: 7.",
+  "a": 7
+ },
+ {
+  "t": "Improper → Mixed",
+  "type": "mc",
+  "q": "Change <span class=\"fr\"><span class=\"n\">19</span><span class=\"d\">4</span></span> to a mixed number.",
+  "ex": "19 ÷ 4 = 4 remainder 3 → <span class=\"mx\">4</span><span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>.",
+  "choices": [
+   "<span class=\"mx\">4</span><span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>",
+   "<span class=\"mx\">3</span><span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">4</span></span>",
+   "<span class=\"mx\">4</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span>",
+   "<span class=\"mx\">3</span><span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Mixed → Improper",
+  "type": "mc",
+  "q": "Change <span class=\"mx\">3</span><span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> to an improper fraction.",
+  "ex": "6 × 3 = 18, 18 + 5 = 23 → <span class=\"fr\"><span class=\"n\">23</span><span class=\"d\">6</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">23</span><span class=\"d\">6</span></span>",
+   "<span class=\"fr\"><span class=\"n\">18</span><span class=\"d\">6</span></span>",
+   "<span class=\"fr\"><span class=\"n\">15</span><span class=\"d\">6</span></span>",
+   "<span class=\"fr\"><span class=\"n\">35</span><span class=\"d\">6</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Improper → Mixed",
+  "type": "txt",
+  "q": "Change <span class=\"fr\"><span class=\"n\">22</span><span class=\"d\">7</span></span> to a mixed number.",
+  "ex": "22 ÷ 7 = 3 remainder 1 → <span class=\"mx\">3</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">7</span></span>.",
+  "a": [
+   "3 1/7"
+  ],
+  "show": "<span class=\"mx\">3</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">7</span></span>"
+ },
+ {
+  "t": "Mixed → Improper",
+  "type": "txt",
+  "q": "Change <span class=\"mx\">2</span><span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span> to an improper fraction.",
+  "ex": "9 × 2 = 18, 18 + 4 = 22 → <span class=\"fr\"><span class=\"n\">22</span><span class=\"d\">9</span></span>.",
+  "a": [
+   "22/9"
+  ],
+  "show": "<span class=\"fr\"><span class=\"n\">22</span><span class=\"d\">9</span></span>"
+ },
+ {
+  "t": "Improper → Whole",
+  "type": "num",
+  "q": "Change <span class=\"fr\"><span class=\"n\">24</span><span class=\"d\">6</span></span> to a whole number.",
+  "ex": "24 ÷ 6 = 4 with no remainder.",
+  "a": 4
+ },
+ {
+  "t": "Number Line",
+  "type": "mc",
+  "q": "What fraction does the red dot show?",
+  "ex": "From 0 to 1 there are 10 equal parts. The dot is 7 parts from 0 → <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">10</span></span>.",
+  "svg": "<svg class=\"fig\" viewBox=\"0 0 420 90\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"18\" y1=\"45\" x2=\"402\" y2=\"45\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><polygon points=\"408,45 398,40 398,50\" fill=\"#1f2937\"/><polygon points=\"12,45 22,40 22,50\" fill=\"#1f2937\"/><line x1=\"30.0\" y1=\"33\" x2=\"30.0\" y2=\"57\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"30.0\" y=\"77\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2937\">0</text><line x1=\"66.0\" y1=\"38\" x2=\"66.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"102.0\" y1=\"38\" x2=\"102.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"138.0\" y1=\"38\" x2=\"138.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"174.0\" y1=\"38\" x2=\"174.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"210.0\" y1=\"38\" x2=\"210.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"246.0\" y1=\"38\" x2=\"246.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"282.0\" y1=\"38\" x2=\"282.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"318.0\" y1=\"38\" x2=\"318.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"354.0\" y1=\"38\" x2=\"354.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"390.0\" y1=\"33\" x2=\"390.0\" y2=\"57\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"390.0\" y=\"77\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2937\">1</text><circle cx=\"282.0\" cy=\"45\" r=\"7\" fill=\"#d83b3b\"/><text x=\"282.0\" y=\"27\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#d83b3b\">?</text></svg>",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">10</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">10</span></span>",
+   "<span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">11</span></span>",
+   "<span class=\"fr\"><span class=\"n\">10</span><span class=\"d\">7</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Number Line",
+  "type": "mc",
+  "q": "What number does the red dot show?",
+  "ex": "Each whole has 4 equal parts. The dot is 6 parts from 0 → <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">4</span></span> = <span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">4</span></span> = <span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>.",
+  "svg": "<svg class=\"fig\" viewBox=\"0 0 420 90\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"18\" y1=\"45\" x2=\"402\" y2=\"45\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><polygon points=\"408,45 398,40 398,50\" fill=\"#1f2937\"/><polygon points=\"12,45 22,40 22,50\" fill=\"#1f2937\"/><line x1=\"30.0\" y1=\"33\" x2=\"30.0\" y2=\"57\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"30.0\" y=\"77\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2937\">0</text><line x1=\"75.0\" y1=\"38\" x2=\"75.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"120.0\" y1=\"38\" x2=\"120.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"165.0\" y1=\"38\" x2=\"165.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"210.0\" y1=\"33\" x2=\"210.0\" y2=\"57\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"210.0\" y=\"77\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2937\">1</text><line x1=\"255.0\" y1=\"38\" x2=\"255.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"300.0\" y1=\"38\" x2=\"300.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"345.0\" y1=\"38\" x2=\"345.0\" y2=\"52\" stroke=\"#1f2937\" stroke-width=\"1.8\"/><line x1=\"390.0\" y1=\"33\" x2=\"390.0\" y2=\"57\" stroke=\"#1f2937\" stroke-width=\"2.5\"/><text x=\"390.0\" y=\"77\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#1f2937\">2</text><circle cx=\"300.0\" cy=\"45\" r=\"7\" fill=\"#d83b3b\"/><text x=\"300.0\" y=\"27\" font-size=\"17\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#d83b3b\">?</text></svg>",
+  "choices": [
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span>",
+   "<span class=\"mx\">2</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">8</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Number Line",
+  "type": "mc",
+  "q": "Between which two whole numbers is <span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">3</span></span> found?",
+  "ex": "<span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">3</span></span> = <span class=\"mx\">3</span><span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>, so it is between 3 and 4.",
+  "choices": [
+   "3 and 4",
+   "2 and 3",
+   "1 and 2",
+   "11 and 12"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Number Line",
+  "type": "tf",
+  "q": "On a number line, <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span> is closer to 1 than <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">5</span></span> is.",
+  "ex": "True. <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span> is only <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">5</span></span> away from 1.",
+  "a": true
+ },
+ {
+  "t": "Number Line",
+  "type": "num",
+  "q": "To plot <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span>, into how many equal parts should you divide the space from 0 to 1?",
+  "ex": "The denominator 6 tells how many equal parts.",
+  "a": 6
+ },
+ {
+  "t": "Comparing",
+  "type": "mc",
+  "q": "Compare: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span> ___ <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>",
+  "ex": "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span> = <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">15</span></span> and <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">10</span><span class=\"d\">15</span></span>. 9 &lt; 10.",
+  "choices": [
+   "&gt;",
+   "&lt;",
+   "="
+  ],
+  "a": 1
+ },
+ {
+  "t": "Comparing",
+  "type": "mc",
+  "q": "Compare: <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">7</span></span> ___ <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">9</span></span>",
+  "ex": "Same numerators: sevenths are bigger than ninths, so <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">7</span></span> &gt; <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">9</span></span>.",
+  "choices": [
+   "&gt;",
+   "&lt;",
+   "="
+  ],
+  "a": 0
+ },
+ {
+  "t": "Comparing",
+  "type": "mc",
+  "q": "Compare: <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">8</span></span> ___ <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>",
+  "ex": "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> = <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">8</span></span>, so they are equal.",
+  "choices": [
+   "&gt;",
+   "&lt;",
+   "="
+  ],
+  "a": 2
+ },
+ {
+  "t": "Ordering",
+  "type": "mc",
+  "q": "Arrange from <b>least to greatest</b>: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>, <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>, <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>",
+  "ex": "In eighths: <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">8</span></span>, <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">8</span></span>, <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>. Least to greatest: <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>, <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>, <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>, <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>, <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>, <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>, <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>, <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>, <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>, <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>, <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Comparing",
+  "type": "mc",
+  "q": "Leo ate <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> of a sandwich and Mia ate <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> of a same-size sandwich. Who ate more?",
+  "ex": "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> = <span class=\"fr\"><span class=\"n\">10</span><span class=\"d\">12</span></span> and <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> = <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">12</span></span>. Leo ate more.",
+  "choices": [
+   "Leo",
+   "Mia",
+   "They ate the same",
+   "Cannot tell"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Equivalent",
+  "type": "num",
+  "q": "Find the missing number: <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span> = <span class=\"fr\"><span class=\"n\">?</span><span class=\"d\">20</span></span>",
+  "ex": "5 × 4 = 20, so 2 × 4 = 8.",
+  "a": 8
+ },
+ {
+  "t": "Equivalent",
+  "type": "num",
+  "q": "Find the missing number: <span class=\"fr\"><span class=\"n\">18</span><span class=\"d\">27</span></span> = <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">?</span></span>",
+  "ex": "18 ÷ 9 = 2, so 27 ÷ 9 = 3.",
+  "a": 3
+ },
+ {
+  "t": "Equivalent",
+  "type": "mc",
+  "q": "Which fraction is equivalent to <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">8</span></span>?",
+  "ex": "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">8</span></span> × <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">24</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">24</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">24</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">16</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Equivalent",
+  "type": "tf",
+  "q": "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">7</span></span> and <span class=\"fr\"><span class=\"n\">12</span><span class=\"d\">21</span></span> are equivalent fractions.",
+  "ex": "True. <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">7</span></span> × <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">12</span><span class=\"d\">21</span></span>.",
+  "a": true
+ },
+ {
+  "t": "Equivalent",
+  "type": "mc",
+  "q": "Which is <b>NOT</b> equivalent to <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>?",
+  "ex": "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> is not equal to <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">6</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">6</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">9</span></span>",
+   "<span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">12</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Factors",
+  "type": "mc",
+  "q": "What are all the factors of 15?",
+  "ex": "1 × 15 and 3 × 5 → 1, 3, 5, 15.",
+  "choices": [
+   "1, 3, 5, 15",
+   "3, 5",
+   "15, 30, 45, 60",
+   "1, 5, 10, 15"
+  ],
+  "a": 0
+ },
+ {
+  "t": "GCF",
+  "type": "num",
+  "q": "What is the GCF of 20 and 30?",
+  "ex": "Factors of 20: 1, 2, 4, 5, 10, 20. Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30. GCF = 10.",
+  "a": 10
+ },
+ {
+  "t": "LCM",
+  "type": "num",
+  "q": "What is the LCM of 6 and 9?",
+  "ex": "Multiples of 6: 6, 12, 18… Multiples of 9: 9, 18… LCM = 18.",
+  "a": 18
+ },
+ {
+  "t": "Multiples",
+  "type": "mc",
+  "q": "Which number is a multiple of both 3 and 4?",
+  "ex": "24 = 3 × 8 and 24 = 4 × 6.",
+  "choices": [
+   "24",
+   "18",
+   "16",
+   "30"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Word Problem (LCM)",
+  "type": "num",
+  "q": "Ana waters her plants every 3 days and Ben waters his every 5 days. They both watered today. In how many days will they water on the same day again?",
+  "ex": "LCM of 3 and 5 = 15 days.",
+  "a": 15
+ },
+ {
+  "t": "Lowest Terms",
+  "type": "mc",
+  "q": "Reduce <span class=\"fr\"><span class=\"n\">20</span><span class=\"d\">32</span></span> to lowest terms.",
+  "ex": "GCF of 20 and 32 is 4 → <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">8</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Lowest Terms",
+  "type": "txt",
+  "q": "Reduce <span class=\"fr\"><span class=\"n\">21</span><span class=\"d\">28</span></span> to lowest terms.",
+  "ex": "GCF of 21 and 28 is 7 → <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>.",
+  "a": [
+   "3/4"
+  ],
+  "show": "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>"
+ },
+ {
+  "t": "Lowest Terms",
+  "type": "mc",
+  "q": "Which fraction is already in lowest terms?",
+  "ex": "8 and 15 have no common factor except 1.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">15</span></span>",
+   "<span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">12</span></span>",
+   "<span class=\"fr\"><span class=\"n\">10</span><span class=\"d\">25</span></span>",
+   "<span class=\"fr\"><span class=\"n\">14</span><span class=\"d\">16</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Lowest Terms",
+  "type": "tf",
+  "q": "To reduce <span class=\"fr\"><span class=\"n\">12</span><span class=\"d\">30</span></span> in one step, divide both numbers by 6.",
+  "ex": "True. The GCF of 12 and 30 is 6. <span class=\"fr\"><span class=\"n\">12</span><span class=\"d\">30</span></span> = <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>.",
+  "a": true
+ },
+ {
+  "t": "Lowest Terms",
+  "type": "mc",
+  "q": "8 out of 12 children in a group like mangoes. What fraction likes mangoes, in simplest form?",
+  "ex": "<span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">12</span></span> ÷ 4 = <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Similar Fractions",
+  "type": "mc",
+  "q": "Add and simplify: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">10</span></span> + <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">10</span></span>",
+  "ex": "3 + 5 = 8 → <span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">10</span></span> = <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span>",
+   "<span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">20</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Similar Fractions",
+  "type": "mc",
+  "q": "Subtract and simplify: <span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">12</span></span> − <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">12</span></span>",
+  "ex": "11 − 5 = 6 → <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">12</span></span> = <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Similar Fractions",
+  "type": "mc",
+  "q": "Add and simplify: <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span> + <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span>",
+  "ex": "4 + 3 = 7 → <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">5</span></span> = <span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>.",
+  "choices": [
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>",
+   "<span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">10</span></span>",
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span>",
+   "<span class=\"mx\">2</span><span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Similar Fractions",
+  "type": "txt",
+  "q": "Subtract: <span class=\"mx\">5</span><span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">9</span></span> − <span class=\"mx\">2</span><span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span>",
+  "ex": "Fractions: <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">9</span></span> − <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span> = <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">9</span></span> = <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>. Wholes: 5 − 2 = 3 → <span class=\"mx\">3</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>.",
+  "a": [
+   "3 1/3"
+  ],
+  "show": "<span class=\"mx\">3</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>"
+ },
+ {
+  "t": "Similar Fractions",
+  "type": "mc",
+  "q": "Mother used <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">6</span></span> kg of sugar for cookies and <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">6</span></span> kg for a cake. How much sugar did she use in all?",
+  "ex": "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">6</span></span> + <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">6</span></span> = <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> kg.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> kg",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">12</span></span> kg",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">6</span></span> kg",
+   "1 kg"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Dissimilar Fractions",
+  "type": "mc",
+  "q": "Add: <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">5</span></span>",
+  "ex": "LCD = 10. <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">10</span></span> + <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">10</span></span> = <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">10</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">10</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">7</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">10</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">10</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Dissimilar Fractions",
+  "type": "mc",
+  "q": "Subtract: <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> − <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>",
+  "ex": "LCD = 12. <span class=\"fr\"><span class=\"n\">10</span><span class=\"d\">12</span></span> − <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">12</span></span> = <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">12</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">12</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">2</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">12</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Dissimilar Fractions",
+  "type": "mc",
+  "q": "Add and simplify: <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>",
+  "ex": "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">6</span></span>. <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> + <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">6</span></span> = <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">6</span></span> = <span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">6</span></span>.",
+  "choices": [
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">6</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">9</span></span>",
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>",
+   "<span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">12</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Dissimilar Fractions",
+  "type": "txt",
+  "q": "Subtract and simplify: <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">10</span></span> − <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>",
+  "ex": "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span> = <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">10</span></span>. <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">10</span></span> − <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">10</span></span> = <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">10</span></span> = <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>.",
+  "a": [
+   "1/2"
+  ],
+  "show": "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>"
+ },
+ {
+  "t": "Dissimilar Fractions",
+  "type": "mc",
+  "q": "A jug had <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> liter of juice. Carlo drank <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span> liter. How much juice is left?",
+  "ex": "LCD = 12. <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">12</span></span> − <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">12</span></span> = <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">12</span></span> liter.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">12</span></span> liter",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">1</span></span> liter",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">7</span></span> liter",
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">12</span></span> liters"
+  ],
+  "a": 0
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+const CARDS=['start','reviewer','quiz','end'];
+function only(id){CARDS.forEach(c=>$(c).classList.toggle('hide',c!==id));window.scrollTo(0,0);}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function norm(s){return String(s).trim().replace(/-/g,' ').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ');}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const keep=q.choices.every(c=>/^(&lt;|&gt;|=)$/.test(c));
+      const base=q.choices.map((t,i)=>({t,ok:i===q.a}));
+      return {...q,opts:keep?base:shuffle(base)};
+    }
+    if(q.type==='tf'){
+      return {...q,opts:[{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  only('quiz');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').innerHTML=(current.t?current.t+' · ':'')+(current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer');
+  $('qtext').innerHTML=current.q;$('qfig').innerHTML=current.svg||'';
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'||current.type==='txt'){
+    const inp=document.createElement('input');
+    inp.className='num';inp.id='numIn';inp.autocomplete='off';
+    if(current.type==='num'){inp.type='number';inp.inputMode='numeric';inp.placeholder='Type the number here';}
+    else{inp.type='text';inp.inputMode='text';inp.placeholder='Example: 3/4 or 2 1/3';}
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);
+    if(current.type==='txt'){const h=document.createElement('div');h.className='hint';h.innerHTML='Type a fraction with a slash, like <b>3/4</b>. For a mixed number, put a space: <b>2 1/3</b>. Give the answer in simplest form.';box.appendChild(h);}
+    setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else if(current.type==='txt'){
+    const inp=$('numIn');const v=norm(inp.value);
+    ok=current.a.map(norm).includes(v);yourText=inp.value;rightText=current.show;
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({svg:current.svg,q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  only('end');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Read the reviewer and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div>${w.svg||''}<div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+}
+
+function showReviewer(){only('reviewer');}
+function goHome(){only('start');}
+</script>
+</body>
+</html>

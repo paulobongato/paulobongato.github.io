@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1 – The Four Gospel Accounts (Activity Sheet 1) | Christian Living</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#eef2ff,#fdf4e3);color:#1f2937;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(30,41,90,.12);padding:26px 22px}
+h1{font-size:1.55rem;margin:.2em 0 .3em;color:#1e3a8a}
+.icon{font-size:2.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.tag{background:#e0e7ff;color:#3730a3;border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600}
+.muted{color:#6b7280}
+.btn{display:inline-block;border:none;border-radius:12px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer;background:#4f46e5;color:#fff;transition:.15s}
+.btn:hover{background:#4338ca}
+.btn:disabled{background:#c7cbe0;cursor:default}
+.btn.alt{background:#fff;color:#4f46e5;border:2px solid #4f46e5}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:#4b5563;margin-bottom:8px}
+.bar{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;background:linear-gradient(90deg,#6366f1,#f59e0b);width:0;transition:width .3s}
+.qtype{font-size:.8rem;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.qtext{font-size:1.15rem;line-height:1.5;margin-bottom:16px}
+.qtext .sit{display:block;background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 12px;border-radius:8px;margin-top:10px;font-size:1.02rem}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{text-align:left;border:2px solid #e5e7eb;background:#f9fafb;border-radius:12px;padding:12px 14px;font-size:1rem;cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:#1f2937}
+.choice:hover:not(:disabled){border-color:#818cf8;background:#eef2ff}
+.choice .l{font-weight:800;color:#4f46e5;min-width:1.4em}
+.choice.sel{border-color:#4f46e5;background:#eef2ff}
+.choice.ok{border-color:#16a34a;background:#dcfce7}
+.choice.bad{border-color:#dc2626;background:#fee2e2}
+.choice:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 14px;border-radius:12px;line-height:1.45}
+.fb.ok{background:#dcfce7;color:#14532d}
+.fb.bad{background:#fee2e2;color:#7f1d1d}
+.fb > b{display:block;margin-bottom:4px}
+.actions{margin-top:18px;display:flex;justify-content:flex-end;gap:10px}
+.score{font-size:3rem;font-weight:800;color:#4f46e5;margin:.2em 0}
+.review{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.ri{border-radius:12px;padding:12px 14px;border:2px solid #e5e7eb}
+.ri.ok{border-color:#86efac;background:#f0fdf4}
+.ri.bad{border-color:#fca5a5;background:#fef2f2}
+.ri .n{font-weight:800;margin-right:6px}
+.ri .a{margin-top:6px;font-size:.93rem}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card" id="start">
+    <div class="icon">✝️</div>
+    <h1>The Four Gospel Accounts</h1>
+    <div class="tags">
+      <span class="tag">Christian Living</span>
+      <span class="tag">Grade 4</span>
+      <span class="tag">Lesson 1 – New Testament: The Four Gospel Accounts</span>
+      <span class="tag">Activity Sheet #1</span>
+    </div>
+    <p>Review Matthew, Mark, Luke and John — who wrote each Gospel, who it was written for, how it shows Jesus — and how you can be “Good News” to others.</p>
+    <p class="muted">20 questions · True or False, Identify the Gospel Writer, and Living the Gospel situations. Questions and choices are shuffled every time.</p>
+    <button class="btn" id="startBtn">Start Quiz</button>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="top"><span id="counter"></span><span id="live"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="qtype" id="qtype"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="choices" id="choices"></div>
+    <div id="fb"></div>
+    <div class="actions">
+      <button class="btn" id="submitBtn" disabled>Submit</button>
+      <button class="btn hidden" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result">
+    <div class="icon" id="resIcon">🎉</div>
+    <h1>Quiz Complete!</h1>
+    <div class="score" id="score"></div>
+    <p id="msg"></p>
+    <div class="actions" style="justify-content:flex-start">
+      <button class="btn" id="retryBtn">Try Again</button>
+    </div>
+    <h3 style="margin-top:26px">Review Your Answers</h3>
+    <div class="review" id="review"></div>
+  </div>
+
+</div>
+<script>
+const WRITERS = ["Matthew","Mark","Luke","John"];
+const QUESTIONS = [
+  // ---- A. True or False ----
+  {type:"tf", sec:"True or False",
+   q:"The Gospel of Mark portrayed Jesus as the Prophesied King of Israel.", a:false,
+   ex:"It is <b>Matthew</b> who shows Jesus as the Prophesied King of Israel — the Messiah promised in the Old Testament. Mark shows Jesus as the Servant who came to serve others."},
+  {type:"tf", sec:"True or False",
+   q:"Matthew was an evangelist who was a tax collector before following Jesus.", a:true,
+   ex:"Matthew (also called Levi) was a tax collector when Jesus called him to be one of the Twelve Apostles."},
+  {type:"tf", sec:"True or False",
+   q:"The Gospel accounts of Matthew, Mark, and Luke are called the Synoptic Gospels because they have similar views and stories about Jesus.", a:true,
+   ex:"“Synoptic” means “seen together.” Matthew, Mark and Luke tell many of the same stories about Jesus in a similar way."},
+  {type:"tf", sec:"True or False",
+   q:"The Gospel of Matthew was written mainly for people with a Jewish background.", a:true,
+   ex:"Matthew wrote for Jewish Christians, which is why his Gospel uses Jewish customs and terms and often shows how Jesus fulfilled the Old Testament prophecies."},
+  {type:"tf", sec:"True or False",
+   q:"The Gospel of Luke was said to be the earliest Gospel to be written.", a:false,
+   ex:"The <b>Gospel of Mark</b> is considered the earliest Gospel to be written, not Luke."},
+  {type:"tf", sec:"True or False",
+   q:"The Gospel of John calls Jesus’ miracles “acts of power” that show His service to others.", a:false,
+   ex:"John calls Jesus’ miracles <b>“signs”</b> that reveal Jesus’ glory and lead people to believe in Him. Calling them acts of power that show service matches <b>Mark</b>, who shows Jesus as the Servant."},
+  {type:"tf", sec:"True or False",
+   q:"Mark, who was not an eyewitness, learned about Jesus from Peter.", a:true,
+   ex:"Mark was not one of the Twelve Apostles. He learned about Jesus’ life and teachings from the Apostle Peter."},
+
+  // ---- B. Identify the Gospel / Gospel writer ----
+  {type:"id", sec:"Identify the Gospel Writer",
+   q:"He was known as the beloved disciple and was an eyewitness to the life of Jesus.", a:"John",
+   ex:"<b>John</b> is called “the disciple whom Jesus loved.” He was one of the Twelve and saw Jesus’ life with his own eyes."},
+  {type:"id", sec:"Identify the Gospel Writer",
+   q:"The evangelist who wrote his Gospel for Greeks or Gentiles.", a:"Luke",
+   ex:"<b>Luke</b> wrote for Greeks and Gentiles (non-Jews), showing that Jesus came to save all people."},
+  {type:"id", sec:"Identify the Gospel Writer",
+   q:"The Gospel that talks about the glory of Jesus and emphasizes that those who believe in Him will receive eternal life.", a:"John",
+   ex:"<b>John’s</b> Gospel shows the glory of Jesus as the Son of God and teaches that whoever believes in Him will have eternal life."},
+  {type:"id", sec:"Identify the Gospel Writer",
+   q:"He described Jesus as a Perfect Man and showed Jesus’ love for ordinary and disadvantaged people in his Gospel.", a:"Luke",
+   ex:"<b>Luke</b> shows Jesus as the Perfect Man who cared for the poor, the sick, sinners and others whom society looked down on."},
+  {type:"id", sec:"Identify the Gospel Writer",
+   q:"The evangelist whose profession is not mentioned in the Bible.", a:"Mark",
+   ex:"The Bible tells us Matthew was a tax collector, Luke was a physician (doctor), and John was a fisherman — but <b>Mark’s</b> profession is not mentioned."},
+  {type:"id", sec:"Identify the Gospel Writer",
+   q:"The evangelist who was not an eyewitness but gathered information from the apostles to write his Gospel.", a:"Luke",
+   ex:"<b>Luke</b> did not see Jesus himself. He carefully gathered information from the apostles and other eyewitnesses before writing his Gospel."},
+  {type:"id", sec:"Identify the Gospel Writer",
+   q:"His Gospel was written for people who were familiar with Jewish customs and terminology.", a:"Matthew",
+   ex:"<b>Matthew</b> wrote for people with a Jewish background, so he did not need to explain Jewish customs and words."},
+
+  // ---- C. Living out the message of the Gospels ----
+  {type:"mc", sec:"Living the Gospel",
+   q:"What can you do to be “Good News” to a friend who is making fun of someone’s mistake?",
+   c:["Remind your friend to stop and encourage the classmate.",
+      "Stay quiet and wait for your friend to stop teasing.",
+      "Laugh with your friend and make the situation more fun.",
+      "Tell another classmate about what your friend is doing."],
+   ex:"Being “Good News” means helping others the way Jesus would — kindly correcting your friend and lifting up the classmate who was teased."},
+  {type:"mc", sec:"Living the Gospel",
+   q:"What would you do if you were in the situation below?",
+   s:"You see a classmate struggling with a school activity. You remember how Jesus showed compassion to those in need.",
+   c:["I would offer to help my classmate understand the activity.",
+      "I would wait for the teacher to notice that my classmate needs help.",
+      "I would continue working and let my classmate solve the activity alone.",
+      "I would tell my classmate to ask another person for help."],
+   ex:"Jesus showed compassion by helping people right away. Offering your own help is the way to follow His example."},
+  {type:"mc", sec:"Living the Gospel",
+   q:"What can you learn from the situation below about being “Good News” to others?",
+   s:"Carla noticed that her classmate forgot to bring lunch, so she shared some of her food. Ben saw what happened but chose not to help because he wanted to keep his food for himself.",
+   c:["I can be “Good News” by sharing what I have with someone who is in need.",
+      "I can focus on my own needs and let others solve their problems.",
+      "I can avoid helping others when their situation is not my responsibility.",
+      "I can wait for someone else to help before offering my own help."],
+   ex:"Carla was “Good News” to her classmate by sharing. Like Jesus, we are called to share what we have with those in need."},
+  {type:"mc", sec:"Living the Gospel",
+   q:"What would be the best response in the situation below after learning about Jesus’ example of humility?",
+   s:"You receive the highest score in the class, and your classmates congratulate you.",
+   c:["Thank your classmates and remain humble about your achievement.",
+      "Tell everyone that you knew you would get the highest score.",
+      "Tell your classmates that they should study harder next time.",
+      "Compare your score with those of your classmates."],
+   ex:"Jesus was humble even though He is the Son of God. We can be thankful for our achievements without boasting or putting others down."},
+  {type:"mc", sec:"Living the Gospel",
+   q:"How can you apply the lesson you learned about Jesus from the Gospel of Mark in the situation below?",
+   s:"You are chosen to lead your group because you are good at the activity.",
+   c:["Listen to your groupmates and value their ideas.",
+      "Make all the decisions because you are the leader.",
+      "Let your groupmates follow your ideas without discussion.",
+      "Remind everyone that you were chosen because you are the best."],
+   ex:"Mark shows Jesus as the Servant who “came not to be served but to serve.” A good leader serves the group by listening to and valuing everyone."},
+  {type:"mc", sec:"Living the Gospel",
+   q:"What can you do as a follower of Jesus when you notice someone being treated unfairly because they come from a poor family?",
+   c:["I can stand up for the person and treat them with respect and kindness.",
+      "I can tell the person to ignore the unfair treatment.",
+      "I can avoid the person so that I will not be treated differently.",
+      "I can stay quiet because I do not want to get involved."],
+   ex:"Jesus showed special love for the poor and disadvantaged (as Luke’s Gospel shows). Following Him means standing up for others and treating everyone with respect."}
+];
+// In "mc" items the first choice is the correct one; choices are shuffled at run time.
+
+const $ = id => document.getElementById(id);
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const LETTERS = ["A","B","C","D"];
+let order = [], idx = 0, score = 0, picked = null, answers = [];
+
+function build(q) {
+  if (q.type === "tf") return { choices: ["True","False"], correct: q.a ? 0 : 1 };
+  if (q.type === "id") { const c = shuffle(WRITERS); return { choices: c, correct: c.indexOf(q.a) }; }
+  const c = shuffle(q.c); return { choices: c, correct: c.indexOf(q.c[0]) };
+}
+function typeLabel(q) {
+  return q.type === "tf" ? "True or False" : q.type === "id" ? "Identify the Gospel Writer" : "Living the Gospel";
+}
+function start() {
+  order = shuffle(QUESTIONS).map(q => Object.assign({ q }, build(q)));
+  idx = 0; score = 0; answers = [];
+  $("start").classList.add("hidden"); $("result").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  show();
+}
+function show() {
+  const item = order[idx], q = item.q;
+  picked = null;
+  $("counter").textContent = `Question ${idx + 1} of ${order.length}`;
+  $("live").textContent = `Score: ${score}`;
+  $("prog").style.width = (idx / order.length * 100) + "%";
+  $("qtype").textContent = typeLabel(q);
+  $("qtext").innerHTML = q.q + (q.s ? `<span class="sit">${q.s}</span>` : "");
+  $("fb").innerHTML = ""; $("fb").className = "";
+  $("submitBtn").disabled = true; $("submitBtn").classList.remove("hidden"); $("nextBtn").classList.add("hidden");
+  const box = $("choices"); box.innerHTML = "";
+  item.choices.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = `<span class="l">${q.type === "tf" ? "" : LETTERS[i] + "."}</span><span>${c}</span>`;
+    b.onclick = () => { picked = i; [...box.children].forEach(x => x.classList.remove("sel")); b.classList.add("sel"); $("submitBtn").disabled = false; };
+    box.appendChild(b);
+  });
+}
+function submit() {
+  if (picked === null) return;
+  const item = order[idx], ok = picked === item.correct;
+  if (ok) score++;
+  answers.push({ item, picked, ok });
+  const btns = [...$("choices").children];
+  btns.forEach((b, i) => { b.disabled = true; if (i === item.correct) b.classList.add("ok"); else if (i === picked) b.classList.add("bad"); });
+  const fb = $("fb");
+  fb.className = "fb " + (ok ? "ok" : "bad");
+  fb.innerHTML = `<b>${ok ? "✅ Correct!" : "❌ Not quite. The answer is: " + item.choices[item.correct]}</b><span>${item.q.ex}</span>`;
+  $("live").textContent = `Score: ${score}`;
+  $("submitBtn").classList.add("hidden");
+  $("nextBtn").textContent = idx === order.length - 1 ? "See Results" : "Next";
+  $("nextBtn").classList.remove("hidden");
+}
+function next() { idx++; if (idx < order.length) show(); else finish(); }
+function finish() {
+  $("quiz").classList.add("hidden"); $("result").classList.remove("hidden");
+  const pct = Math.round(score / order.length * 100);
+  $("score").textContent = `${score} / ${order.length}`;
+  $("resIcon").textContent = pct >= 90 ? "🏆" : pct >= 75 ? "🎉" : pct >= 50 ? "👍" : "📖";
+  $("msg").textContent = pct >= 90 ? `Excellent! ${pct}% — you really know the Four Gospels!`
+    : pct >= 75 ? `Great job! ${pct}% — just a few to review.`
+    : pct >= 50 ? `Good effort! ${pct}% — review the answers below and try again.`
+    : `${pct}% — read the explanations below and give it another try!`;
+  $("review").innerHTML = answers.map((r, i) => `
+    <div class="ri ${r.ok ? "ok" : "bad"}">
+      <div><span class="n">${i + 1}.</span>${r.ok ? "✅" : "❌"} ${r.item.q.q}${r.item.q.s ? ` <i class="muted">(${r.item.q.s})</i>` : ""}</div>
+      <div class="a">Your answer: <b>${r.item.choices[r.picked]}</b>${r.ok ? "" : ` · Correct answer: <b>${r.item.choices[r.item.correct]}</b>`}</div>
+      <div class="a muted">${r.item.q.ex}</div>
+    </div>`).join("");
+  window.scrollTo(0, 0);
+}
+$("startBtn").onclick = start;
+$("submitBtn").onclick = submit;
+$("nextBtn").onclick = next;
+$("retryBtn").onclick = start;
+</script>
+</body>
+</html>

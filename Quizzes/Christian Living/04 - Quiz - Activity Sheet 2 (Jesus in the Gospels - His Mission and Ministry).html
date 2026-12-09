@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2 – Jesus in the Gospels: His Mission and Ministry (Activity Sheet 2) | Christian Living</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#eef2ff,#fdf4e3);color:#1f2937;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 28px rgba(30,41,90,.12);padding:26px 22px}
+h1{font-size:1.55rem;margin:.2em 0 .3em;color:#1e3a8a}
+.icon{font-size:2.6rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.tag{background:#e0e7ff;color:#3730a3;border-radius:999px;padding:4px 11px;font-size:.82rem;font-weight:600}
+.muted{color:#6b7280}
+.btn{display:inline-block;border:none;border-radius:12px;padding:12px 22px;font-size:1rem;font-weight:700;cursor:pointer;background:#4f46e5;color:#fff;transition:.15s}
+.btn:hover{background:#4338ca}
+.btn:disabled{background:#c7cbe0;cursor:default}
+.btn.alt{background:#fff;color:#4f46e5;border:2px solid #4f46e5}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:#4b5563;margin-bottom:8px}
+.bar{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;background:linear-gradient(90deg,#6366f1,#f59e0b);width:0;transition:width .3s}
+.qtype{font-size:.8rem;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.qtext{font-size:1.15rem;line-height:1.5;margin-bottom:16px}
+.qtext .sit{display:block;background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 12px;border-radius:8px;margin-top:10px;font-size:1.02rem}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{text-align:left;border:2px solid #e5e7eb;background:#f9fafb;border-radius:12px;padding:12px 14px;font-size:1rem;cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:#1f2937}
+.choice:hover:not(:disabled){border-color:#818cf8;background:#eef2ff}
+.choice .l{font-weight:800;color:#4f46e5;min-width:1.4em}
+.choice.sel{border-color:#4f46e5;background:#eef2ff}
+.choice.ok{border-color:#16a34a;background:#dcfce7}
+.choice.bad{border-color:#dc2626;background:#fee2e2}
+.choice:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 14px;border-radius:12px;line-height:1.45}
+.fb.ok{background:#dcfce7;color:#14532d}
+.fb.bad{background:#fee2e2;color:#7f1d1d}
+.fb > b{display:block;margin-bottom:4px}
+.actions{margin-top:18px;display:flex;justify-content:flex-end;gap:10px}
+.score{font-size:3rem;font-weight:800;color:#4f46e5;margin:.2em 0}
+.review{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.ri{border-radius:12px;padding:12px 14px;border:2px solid #e5e7eb}
+.ri.ok{border-color:#86efac;background:#f0fdf4}
+.ri.bad{border-color:#fca5a5;background:#fef2f2}
+.ri .n{font-weight:800;margin-right:6px}
+.ri .a{margin-top:6px;font-size:.93rem}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card" id="start">
+    <div class="icon">✝️</div>
+    <h1>Jesus in the Gospels: His Mission and Ministry</h1>
+    <div class="tags">
+      <span class="tag">Christian Living</span>
+      <span class="tag">Grade 4</span>
+      <span class="tag">Lesson 2 – Jesus in the Gospels: His Mission and Ministry</span>
+      <span class="tag">Activity Sheet #2</span>
+    </div>
+    <p>Review Jesus’ Baptism, His temptation in the desert, how to resist temptation, living as a disciple, and the apostles Peter, John, Matthew, Thomas and Matthias.</p>
+    <p class="muted">20 questions · Jesus’ Baptism and Temptation, Living as a Disciple, and Identify the Apostle. Questions and choices are shuffled every time.</p>
+    <button class="btn" id="startBtn">Start Quiz</button>
+  </div>
+
+  <div class="card hidden" id="quiz">
+    <div class="top"><span id="counter"></span><span id="live"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="qtype" id="qtype"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="choices" id="choices"></div>
+    <div id="fb"></div>
+    <div class="actions">
+      <button class="btn" id="submitBtn" disabled>Submit</button>
+      <button class="btn hidden" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result">
+    <div class="icon" id="resIcon">🎉</div>
+    <h1>Quiz Complete!</h1>
+    <div class="score" id="score"></div>
+    <p id="msg"></p>
+    <div class="actions" style="justify-content:flex-start">
+      <button class="btn" id="retryBtn">Try Again</button>
+    </div>
+    <h3 style="margin-top:26px">Review Your Answers</h3>
+    <div class="review" id="review"></div>
+  </div>
+
+</div>
+<script>
+const WRITERS = ["Matthew","Mark","Luke","John"];
+const QUESTIONS = [
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "Who baptized Jesus in the Jordan River?", "c": ["John the Baptist", "Matthew", "Andrew", "Peter"], "ex": "<b>John the Baptist</b> baptized Jesus in the Jordan River, preparing the way for the Savior."},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "What did John the Baptist tell the people to do to prepare for the coming of the Savior?", "c": ["To repent and be baptized", "To offer gifts to the priests", "To build a temple for the Savior", "To travel to Jerusalem"], "ex": "John called the people to <b>repent</b> (turn away from sin) and be <b>baptized</b> to get ready for the Savior."},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "Why is Jesus' Baptism considered the beginning of His public ministry?", "c": ["It announced His identity as God’s Son and marked the beginning of His mission.", "It was when He first performed a miracle.", "It was when He began preaching in every town.", "It was when He began gathering all twelve apostles."], "ex": "At His Baptism, God’s voice announced “This is my beloved Son.” From then on, Jesus began His public mission."},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "What came down upon Jesus while He was being baptized?", "c": ["The Holy Spirit in the form of a dove", "A bright rainbow that appeared in the sky", "A gentle wind that surrounded Him", "A shining star that followed him"], "ex": "The <b>Holy Spirit came down like a dove</b> upon Jesus when He was baptized."},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "Which statement best explains why Jesus' Baptism is important to Christians?", "c": ["It shows Jesus' purpose, identifies Him with humanity, and marks the beginning of His public mission.", "It teaches Christians that baptism is only for people who have committed sins.", "It teaches Christians that baptism is necessary only for religious leaders.", "It reminds Christians that baptism is mainly a social celebration."], "ex": "Jesus had no sin, yet He was baptized to show His purpose, to be one with us, and to begin His mission."},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "What did Jesus say when the devil tempted Him to turn stones into bread?", "c": ["“One does not live by bread alone, but by every word that comes forth from the mouth of God.”", "“The Lord, your God, shall you worship and Him alone shall you serve.”", "“Love your neighbor as yourself.”", "“You shall not put the Lord, your God, to the test.”"], "ex": "Jesus was hungry after fasting, but He answered with God’s Word: we need God’s Word more than food."},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "What did the devil promise Jesus if He worshiped him?", "c": ["Power and glory over all the kingdoms of the world.", "Food and shelter in the desert", "The ability to forgive people's sins", "The support of the twelve apostles"], "ex": "The devil offered <b>power and glory over all the kingdoms</b>. Jesus refused: “The Lord, your God, shall you worship and Him alone shall you serve.”"},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "What was Jesus' response when the devil challenged Him to throw Himself down from the temple?", "c": ["“You shall not put the Lord, your God, to the test.”", "“One does not live by bread alone.”", "“Repent, for the kingdom of heaven is near.”", "“The Lord, your God, shall you worship and Him alone shall you serve.”"], "ex": "Jesus would not test God by jumping just to prove something: “You shall not put the Lord, your God, to the test.”"},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "Which of the following best describes temptation?", "c": ["Experiencing a desire or thought to do something wrong", "Asking forgiveness after committing sin", "Doing what God wants us to do", "Choosing to do something wrong"], "ex": "Temptation is the <b>desire or thought</b> to do wrong. It is not yet a sin — choosing to do the wrong thing is the sin."},
+  {"type": "mc", "sec": "Jesus’ Baptism and Temptation", "q": "Why is God's Word important when we experience temptation?", "c": ["It helps us recognize what is right and resist what is wrong.", "It allows us to avoid making difficult decisions.", "It helps us get whatever we want.", "It guarantees that we will never experience temptation."], "ex": "Like Jesus in the desert, we can use God’s Word to know what is right and say no to what is wrong."},
+  {"type": "mc", "sec": "Living as a Disciple", "q": "Which of the following shows that we are continuing Jesus’ mission after Baptism?", "c": ["Helping others and sharing God’s love", "Boasting about our faith", "Ignoring people who are in need", "Attending Mass only on holidays"], "ex": "Through Baptism we share in Jesus’ mission — we continue it by helping others and sharing God’s love."},
+  {"type": "mc", "sec": "Living as a Disciple", "q": "Why should we share the Good News of Jesus with others through our words and actions?", "c": ["To help others know Jesus and experience His love.", "To show that we know more about religion than others.", "To convince everyone that we are always right.", "To receive praise from our teachers and classmates."], "ex": "We share the Good News so that others can know Jesus and feel His love — not to show off or be praised."},
+  {"type": "mc", "sec": "Living as a Disciple", "q": "Which action demonstrates discipleship when your friends encourage you to make fun of another classmate?", "c": ["Refuse to participate and treat the classmate with respect.", "Stay quiet even when someone is being hurt.", "Join them so you will not be left out.", "Laugh along but apologize afterward."], "ex": "A disciple of Jesus says no to hurting others and treats everyone with respect, even when friends push the other way."},
+  {"type": "mc", "sec": "Living as a Disciple", "q": "Which action best shows that you are following Jesus' example when facing temptation?", "c": ["Remembering God's Word and choosing what is right.", "Choosing what is easy even when you know it is wrong.", "Blaming others when you make a poor decision.", "Giving in to temptation and asking forgiveness afterward."], "ex": "Jesus answered every temptation with God’s Word and chose what was right. We can do the same."},
+  {"type": "mc", "sec": "Living as a Disciple", "q": "Which action should you take when your classmates encourage you to cheat during a test?", "c": ["Remind your classmates that cheating is not the right thing to do.", "Wait for your teacher to catch your classmates first.", "Copy only a few answers to avoid being noticed.", "Ask your classmates to share their answers after the test."], "ex": "Cheating is wrong even if it is “just a few answers.” Resisting and kindly reminding others is how we follow Jesus."},
+  {"type": "mc", "sec": "Identify the Apostle", "q": "The apostle who was chosen by the eleven apostles to replace Judas Iscariot.", "c": ["Matthias", "Peter", "Thomas", "Andrew"], "ex": "After Judas Iscariot betrayed Jesus, the eleven apostles chose <b>Matthias</b> to take his place."},
+  {"type": "mc", "sec": "Identify the Apostle", "q": "The apostle who was a tax collector before leaving his well-paid job to follow Jesus.", "c": ["Matthew", "Andrew", "John", "Matthias"], "ex": "<b>Matthew</b> (Levi) left his job as a tax collector when Jesus said, “Follow me.”"},
+  {"type": "mc", "sec": "Identify the Apostle", "q": "The apostle who was referred to as the “beloved apostle” or “the apostle that Jesus loved the most.”", "c": ["John", "Peter", "Thomas", "Matthew"], "ex": "<b>John</b> is called the “beloved apostle” — the disciple whom Jesus loved."},
+  {"type": "mc", "sec": "Identify the Apostle", "q": "The apostle who was a fisherman and was given the title “Rock” because of his strong faith.", "c": ["Peter", "Andrew", "John", "Matthias"], "ex": "Simon the fisherman was named <b>Peter</b>, which means “Rock,” because of his strong faith."},
+  {"type": "mc", "sec": "Identify the Apostle", "q": "The apostle who doubted the resurrection of Jesus and wanted to touch His wounds before believing.", "c": ["Thomas", "Peter", "Matthew", "Matthias"], "ex": "<b>Thomas</b> said he would not believe until he touched Jesus’ wounds — that is why he is called “Doubting Thomas.”"}
+];
+// In "mc" items the first choice is the correct one; choices are shuffled at run time.
+
+const $ = id => document.getElementById(id);
+const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const LETTERS = ["A","B","C","D"];
+let order = [], idx = 0, score = 0, picked = null, answers = [];
+
+function build(q) {
+  if (q.type === "tf") return { choices: ["True","False"], correct: q.a ? 0 : 1 };
+  if (q.type === "id") { const c = shuffle(WRITERS); return { choices: c, correct: c.indexOf(q.a) }; }
+  const c = shuffle(q.c); return { choices: c, correct: c.indexOf(q.c[0]) };
+}
+function typeLabel(q) {
+  return q.sec;
+}
+function start() {
+  order = shuffle(QUESTIONS).map(q => Object.assign({ q }, build(q)));
+  idx = 0; score = 0; answers = [];
+  $("start").classList.add("hidden"); $("result").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  show();
+}
+function show() {
+  const item = order[idx], q = item.q;
+  picked = null;
+  $("counter").textContent = `Question ${idx + 1} of ${order.length}`;
+  $("live").textContent = `Score: ${score}`;
+  $("prog").style.width = (idx / order.length * 100) + "%";
+  $("qtype").textContent = typeLabel(q);
+  $("qtext").innerHTML = q.q + (q.s ? `<span class="sit">${q.s}</span>` : "");
+  $("fb").innerHTML = ""; $("fb").className = "";
+  $("submitBtn").disabled = true; $("submitBtn").classList.remove("hidden"); $("nextBtn").classList.add("hidden");
+  const box = $("choices"); box.innerHTML = "";
+  item.choices.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = `<span class="l">${q.type === "tf" ? "" : LETTERS[i] + "."}</span><span>${c}</span>`;
+    b.onclick = () => { picked = i; [...box.children].forEach(x => x.classList.remove("sel")); b.classList.add("sel"); $("submitBtn").disabled = false; };
+    box.appendChild(b);
+  });
+}
+function submit() {
+  if (picked === null) return;
+  const item = order[idx], ok = picked === item.correct;
+  if (ok) score++;
+  answers.push({ item, picked, ok });
+  const btns = [...$("choices").children];
+  btns.forEach((b, i) => { b.disabled = true; if (i === item.correct) b.classList.add("ok"); else if (i === picked) b.classList.add("bad"); });
+  const fb = $("fb");
+  fb.className = "fb " + (ok ? "ok" : "bad");
+  fb.innerHTML = `<b>${ok ? "✅ Correct!" : "❌ Not quite. The answer is: " + item.choices[item.correct]}</b><span>${item.q.ex}</span>`;
+  $("live").textContent = `Score: ${score}`;
+  $("submitBtn").classList.add("hidden");
+  $("nextBtn").textContent = idx === order.length - 1 ? "See Results" : "Next";
+  $("nextBtn").classList.remove("hidden");
+}
+function next() { idx++; if (idx < order.length) show(); else finish(); }
+function finish() {
+  $("quiz").classList.add("hidden"); $("result").classList.remove("hidden");
+  const pct = Math.round(score / order.length * 100);
+  $("score").textContent = `${score} / ${order.length}`;
+  $("resIcon").textContent = pct >= 90 ? "🏆" : pct >= 75 ? "🎉" : pct >= 50 ? "👍" : "📖";
+  $("msg").textContent = pct >= 90 ? `Excellent! ${pct}% — you really know Jesus’ mission and ministry!`
+    : pct >= 75 ? `Great job! ${pct}% — just a few to review.`
+    : pct >= 50 ? `Good effort! ${pct}% — review the answers below and try again.`
+    : `${pct}% — read the explanations below and give it another try!`;
+  $("review").innerHTML = answers.map((r, i) => `
+    <div class="ri ${r.ok ? "ok" : "bad"}">
+      <div><span class="n">${i + 1}.</span>${r.ok ? "✅" : "❌"} ${r.item.q.q}${r.item.q.s ? ` <i class="muted">(${r.item.q.s})</i>` : ""}</div>
+      <div class="a">Your answer: <b>${r.item.choices[r.picked]}</b>${r.ok ? "" : ` · Correct answer: <b>${r.item.choices[r.item.correct]}</b>`}</div>
+      <div class="a muted">${r.item.q.ex}</div>
+    </div>`).join("");
+  window.scrollTo(0, 0);
+}
+$("startBtn").onclick = start;
+$("submitBtn").onclick = submit;
+$("nextBtn").onclick = next;
+$("retryBtn").onclick = start;
+</script>
+</body>
+</html>

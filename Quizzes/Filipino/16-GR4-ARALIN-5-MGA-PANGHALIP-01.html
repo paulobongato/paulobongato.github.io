@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aralin 5 – Mga Panghalip</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f6fb;color:#1f2937}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+h1{margin:0 0 6px;font-size:1.6rem}.tags span{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:3px 10px;font-size:.8rem;margin:0 6px 6px 0}
+ul.rules{padding-left:20px;line-height:1.6}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer;background:#4f46e5;color:#fff}
+.btn:disabled{opacity:.4;cursor:default}.btn.alt{background:#e5e7eb;color:#111}
+.top{display:flex;justify-content:space-between;font-size:.9rem;color:#6b7280;margin-bottom:8px}
+.bar{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:16px}.bar div{height:100%;background:#4f46e5;transition:width .3s}
+.qtype{font-size:.8rem;color:#6b7280;margin-bottom:6px}.qtype b{color:#4338ca}
+.qtext{font-size:1.15rem;line-height:1.5;margin-bottom:16px}
+.ch{display:block;width:100%;text-align:left;border:2px solid #e5e7eb;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:1rem;cursor:pointer}
+.ch:hover:not(:disabled){border-color:#a5b4fc}.ch.sel{border-color:#4f46e5;background:#eef2ff}
+.ch.ok{border-color:#16a34a;background:#dcfce7}.ch.bad{border-color:#dc2626;background:#fee2e2}
+.fb{border-radius:12px;padding:12px 14px;margin:6px 0 14px;line-height:1.5}.fb.ok{background:#dcfce7}.fb.bad{background:#fee2e2}.fb > b{display:block;margin-bottom:4px}
+.actions{display:flex;gap:10px;justify-content:flex-end}
+.score{font-size:3rem;font-weight:800;text-align:center;margin:10px 0}.msg{text-align:center;font-size:1.1rem;margin-bottom:16px}
+.rev{border-top:1px solid #e5e7eb;padding:12px 0;line-height:1.5}.rev .t{font-size:.8rem;color:#6b7280}.rev .y{color:#dc2626}.rev .a{color:#16a34a}
+</style>
+</head>
+<body><div class="wrap"><div class="card" id="app"></div></div>
+<script>
+const QUESTIONS = [
+{t:"Panghalip Panao",q:"Alin ang salitang <b>pamalit sa pangngalan</b>?",c:["Panghalip","Pantig","Pandiwa","Pang-uri"],e:"Ang <b>panghalip</b> ay salitang ipinapalit sa pangngalan para hindi ito maulit-ulit."},
+{t:"Panghalip Panao",q:"Alin ang panghalip sa pangungusap?<br><i>Mahusay ang mga bata sa pagpipinta. Sila ay magagaling.</i>",c:["Sila","bata","pagpipinta","magagaling"],e:"Ang <b>sila</b> ang ipinalit sa \"mga bata\"."},
+{t:"Panghalip Panao",q:"Alin ang panghalip sa pangungusap?<br><i>Anita, tawag ka pala ni nanay.</i>",c:["ka","Anita","nanay","tawag"],e:"Ang <b>ka</b> (ikalawang panauhan) ay tumutukoy kay Anita na kinakausap."},
+{t:"Panghalip Panao",q:"Alin ang panghalip panao sa pangungusap?<br><i>Miko, tayo na raw ang magkulay nito sabi ni Gng. Julie.</i>",c:["tayo","Miko","magkulay","Gng. Julie"],e:"Ang <b>tayo</b> ay panghalip panao na kasama ang nagsasalita at ang kinakausap (si Miko)."},
+{t:"Panghalip Panao",q:"Alin ang tamang panghalip na bubuo sa pangungusap?<br><i>Ang pangalan mo ba ay Mika? ______ pala ang aking bagong kaklase.</i>",c:["Ikaw","Ako","Siya","Tayo"],e:"Si Mika ang <b>kinakausap</b>, kaya <b>ikaw</b> ang tamang gamitin."},
+{t:"Panghalip Panao",q:"<i>Si Cedric ang matalino kong kaklase. Siya ay palakaibigan din.</i><br>Ilan ang pangngalang pinalitan ng panghalip na <b>siya</b>?",c:["Isahan (isa lamang)","Dalawahan","Maramihan"],e:"Ang <b>siya</b> ay isahan: isang tao lamang (si Cedric) ang tinutukoy."},
+{t:"Panghalip Panao",q:"Alin ang tamang panghalip na bubuo sa pangungusap?<br><i>Jake, ikaw at ako raw ang bibili ng prutas bukas. Maaga ______ gigising bukas para mamili.</i>",c:["tayo","kami","sila","kayo"],e:"Kasama ang nagsasalita at ang kinakausap (ikaw at ako), kaya <b>tayo</b>."},
+{t:"Panghalip Panao",q:"Alin ang tamang panghalip na bubuo sa pangungusap?<br><i>Ang pangalan ko ay Rye. ______ ay mahilig sa Lego.</i>",c:["Ako","Ikaw","Siya","Kayo"],e:"Si Rye ang <b>nagsasalita</b> tungkol sa sarili, kaya <b>ako</b>."},
+{t:"Panghalip Panao",q:"Alin ang mga panghalip sa pangungusap?<br><i>Ikaw ba ang nakatanggap ng regalong ito?</i>",c:["Ikaw, ito","regalo, ng","nakatanggap, ba","ito lamang"],e:"Dalawa ang panghalip: <b>ikaw</b> (panao) at <b>ito</b> (pamatlig)."},
+{t:"Panghalip Panao",q:"Alin ang tamang panghalip na bubuo sa pangungusap?<br><i>Ang mga kaibigan ko ay masasaya. ______ ay palaging nagpapatawa.</i>",c:["Sila","Ako","Kayo","Siya"],e:"Maramihan (mga kaibigan) at pinag-uusapan, kaya <b>sila</b>."},
+{t:"Panghalip Panao",q:"Ilan ang panghalip panao sa pangungusap?<br><i>Ako ang bibili ng tiket sa concert habang sila naman ang bibili ng pagkain.</i>",c:["Dalawa","Isa","Tatlo","Apat"],e:"Dalawa: <b>ako</b> at <b>sila</b>."},
+{t:"Panghalip Panao",q:"Alin ang tamang panghalip na bubuo sa pangungusap?<br><i>Ang mga bata ay gumagawa ng proyekto. ______ ay magpapasa nito kay Gng. Cindy.</i>",c:["Sila","Tayo","Kami","Kayo"],e:"Ang mga bata ay pinag-uusapan at marami, kaya <b>sila</b>."},
+{t:"Panghalip Panao",q:"Alin ang tamang panghalip na bubuo sa pangungusap?<br><i>Mika, ikaw at ako na raw ang maglinis nito. ______ ang inutusan ni Bb. Ally.</i>",c:["Tayo","Ako","Ikaw","Kami"],e:"Kasama ang kinakausap (Mika) at ang nagsasalita, kaya <b>tayo</b>. Ang <b>kami</b> ay hindi kasama ang kinakausap."},
+{t:"Panghalip Panao",type:"tf",q:"Ang panghalip na <b>kami</b> ay KASAMA ang taong kinakausap.",c:["Mali","Tama"],e:"Mali. Ang <b>kami</b> ay HINDI kasama ang kinakausap; ang <b>tayo</b> ang kasama ang kinakausap."},
+{t:"Panghalip Pamatlig",q:"Anong uri ng panghalip ang nasa pangungusap?<br><i>Dito sa probinsya lumaki sina nanay at tatay.</i>",c:["pamatlig","pananong","panao","paari"],e:"Ang <b>dito</b> ay nagtuturo ng lugar, kaya panghalip <b>pamatlig</b>."},
+{t:"Panghalip Pamatlig",q:"Anong uri ng panghalip ang pumapalit sa pangngalang <b>itinuturo</b> o tinutukoy?",c:["pamatlig","paari","panao","pananong"],e:"Ang panghalip <b>pamatlig</b> ay ginagamit sa pagturo."},
+{t:"Panghalip Pamatlig",q:"Alin ang tamang panghalip na bubuo sa pangungusap?<br><i>Mika, may nakita akong lapis. Sa iyo ba ______?</i>",c:["ito","dito","ikaw","doon"],e:"Bagay (lapis) na malapit sa nagsasalita ang itinuturo, kaya <b>ito</b>. Ang dito at doon ay para sa lugar."},
+{t:"Panghalip Pamatlig",q:"Aling pangungusap ang gumagamit ng panghalip <b>pamatlig</b>?",c:["Dito kami mag-aaral sa silid-aklatan.","Iyo ba ang lapis na nasa sahig?","Magagaling silang mananayaw sa programa.","Masaya ako ngayong araw."],e:"Ang <b>dito</b> ay pamatlig (lugar). Ang iyo, sila at ako ay hindi pamatlig."},
+{t:"Panghalip Pamatlig",q:"Alin ang panghalip sa pangungusap?<br><i>Nakatira si Lolo Ben doon sa probinsya.</i>",c:["doon","Lolo Ben","probinsya","nakatira"],e:"Ang <b>doon</b> ay panghalip pamatlig na nagtuturo ng lugar na malayo."},
+{t:"Panghalip Pamatlig",q:"Itinuturo mo ang bundok na <b>malayo</b> sa iyo at sa kausap mo. Alin ang tamang panghalip?<br><i>______ ang Bundok Banahaw.</i>",c:["Iyon","Ito","Iyan","Dito"],e:"Malayo sa nagsasalita at sa kinakausap: <b>iyon</b>. (ito = malapit sa nagsasalita, iyan = malapit sa kinakausap)"},
+{t:"Panghalip Pananong",q:"Alin ang halimbawa ng panghalip?",c:["Sino","Pantig","Mabait","Tumakbo"],e:"Ang <b>sino</b> ay panghalip pananong. Ang mabait ay pang-uri at ang tumakbo ay pandiwa."},
+{t:"Panghalip Pananong",q:"Aling panghalip pananong ang angkop sa pangungusap?<br><i>______ ang paborito mong pagkain?</i>",c:["Ano","Sino","Saan","Bakit"],e:"Bagay (pagkain) ang itinatanong, kaya <b>ano</b>."},
+{t:"Panghalip Pananong",q:"Anu-ano ang panghalip sa pangungusap?<br><i>Sino ang naglagay ng mababangong bulaklak dito sa plorera?</i>",c:["sino at dito","naglagay at plorera","mababango at bulaklak","sino at ang"],e:"<b>Sino</b> (pananong) at <b>dito</b> (pamatlig)."},
+{t:"Panghalip Pananong",q:"Alin ang panghalip sa pangungusap?<br><i>Kailan ang kaarawan ni Rye Cedric?</i>",c:["Kailan","kaarawan","Rye Cedric","ang"],e:"Ang <b>kailan</b> ay panghalip pananong na nagtatanong ng panahon."},
+{t:"Panghalip Pananong",q:"Aling panghalip pananong ang angkop?<br><i>______ ang presyo ng tiket sa Christmas Fair?</i>",c:["Magkano","Ilan","Saan","Sino"],e:"Halaga o presyo ang itinatanong, kaya <b>magkano</b>."},
+{t:"Panghalip Panaklaw",q:"Alin ang panghalip panaklaw sa pangungusap?<br><i>Lahat ng mag-aaral ng 4C ay sasali sa programa.</i>",c:["Lahat","mag-aaral","sasali","programa"],e:"Ang <b>lahat</b> ay sumasaklaw sa kabuuan ng mga mag-aaral."},
+{t:"Panghalip Panaklaw",q:"Alin ang panghalip <b>panaklaw</b>?",c:["sinuman","sino","siya","iyon"],e:"Ang <b>sinuman</b> ay panaklaw. Ang sino ay pananong, ang siya ay panao, at ang iyon ay pamatlig."},
+{t:"Panghalip Panaklaw",q:"Alin ang angkop na panghalip panaklaw?<br><i>______ ay may dalang regalo para sa exchange gift.</i>",c:["Bawat isa","Sino","Doon","Iyan"],e:"Ang <b>bawat isa</b> ay panaklaw na tumutukoy sa isa-isang tao sa grupo."},
+{t:"Panghalip Panaklaw",q:"Anong uri ng panghalip ang <b>anuman</b> sa pangungusap?<br><i>Anuman ang mangyari, tutulong ako sa iyo.</i>",c:["panaklaw","pananong","pamatlig","panao"],e:"Ang <b>anuman</b> ay panaklaw. Hindi ito nagtatanong, at sumasaklaw ito sa kahit anong bagay."},
+{t:"Panghalip Panaklaw",type:"tf",q:"Ang <b>saanman</b> ay panghalip pananong dahil nagtatanong ito ng lugar.",c:["Mali","Tama"],e:"Mali. Ang <b>saanman</b> ay panaklaw (kahit saang lugar) at hindi nagtatanong. Ang <b>saan</b> ang pananong."}
+];
+
+const app=document.getElementById('app');let order=[],i=0,score=0,picked=null,answered=false,wrong=[];
+const sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function start(){
+ app.innerHTML=`<h1>Aralin 5 – Mga Panghalip</h1>
+ <div class="tags"><span>Filipino 4</span><span>Aralin 5</span><span>${QUESTIONS.length} tanong</span></div>
+ <ul class="rules"><li>Panghalip Panao, Pamatlig, Pananong at Panaklaw</li><li>Piliin ang pinakatamang sagot, pagkatapos pindutin ang <b>Ipasa</b>.</li>
+ <li>Makikita agad kung tama o mali ang sagot, kasama ang paliwanag.</li><li>Iba-iba ang ayos ng mga tanong at pagpipilian sa bawat pagsubok.</li></ul>
+ <button class="btn" onclick="begin()">Simulan ▶</button>`}
+function begin(){order=sh(QUESTIONS).map(q=>{const correct=q.c[0];const choices=q.type==='tf'?['Tama','Mali']:sh(q.c);return{...q,choices,correct}});i=0;score=0;wrong=[];showQ()}
+function showQ(){const q=order[i];picked=null;answered=false;
+ app.innerHTML=`<div class="top"><span>Tanong ${i+1} / ${order.length}</span><span>Iskor: ${score}</span></div>
+ <div class="bar"><div style="width:${i/order.length*100}%"></div></div>
+ <div class="qtype">${q.type==='tf'?'Tama o Mali':'Pagpipilian'} · <b>${q.t}</b></div>
+ <div class="qtext">${q.q}</div><div id="ch">${q.choices.map((c,k)=>`<button class="ch" data-k="${k}">${c}</button>`).join('')}</div>
+ <div id="fb"></div><div class="actions"><button class="btn" id="go" disabled>Ipasa</button></div>`;
+ document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(answered)return;document.querySelectorAll('.ch').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');picked=+b.dataset.k;document.getElementById('go').disabled=false});
+ document.getElementById('go').onclick=submitAns}
+function submitAns(){const q=order[i];if(!answered){if(picked===null)return;answered=true;const ans=q.choices[picked],ok=ans===q.correct;if(ok)score++;else wrong.push({q,ans});
+  document.querySelectorAll('.ch').forEach(b=>{b.disabled=true;const c=q.choices[+b.dataset.k];if(c===q.correct)b.classList.add('ok');else if(+b.dataset.k===picked)b.classList.add('bad')});
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'✅ Tama!':'❌ Mali. Ang tamang sagot: '+q.correct}</b><span>${q.e}</span></div>`;
+  const go=document.getElementById('go');go.textContent=i<order.length-1?'Susunod ▶':'Tingnan ang Iskor';document.querySelector('.top span:last-child').textContent='Iskor: '+score}
+ else nextQ()}
+function nextQ(){i++;if(i<order.length)showQ();else endQuiz()}
+function endQuiz(){const p=Math.round(score/order.length*100);const m=p===100?'🏆 Perpekto! Napakahusay!':p>=80?'🌟 Magaling! Konting balik-aral pa.':p>=60?'👍 Pwede na, pero balikan ang mga mali.':'📚 Basahin muli ang reviewer at subukan ulit.';
+ app.innerHTML=`<h1>Tapos na!</h1><div class="score">${score} / ${order.length}</div><div class="msg">${p}% · ${m}</div>
+ <div class="actions" style="justify-content:center"><button class="btn" onclick="begin()">Subukan Muli 🔄</button><button class="btn alt" onclick="start()">Simula</button></div>
+ ${wrong.length?'<h3>Mga Maling Sagot</h3>'+wrong.map(w=>`<div class="rev"><div class="t">${w.q.t}</div><div>${w.q.q}</div><div class="y">Sagot mo: ${w.ans}</div><div class="a">Tamang sagot: ${w.q.correct}</div><div>${w.q.e}</div></div>`).join(''):''}`}
+start();
+</script></body></html>

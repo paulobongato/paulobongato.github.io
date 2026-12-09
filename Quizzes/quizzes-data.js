@@ -185,22 +185,73 @@ const QUIZ_DATA = [
     icon: '🔢',
     topics: [
       {
-        name: 'MDAS Rule, Fractions and Number Lines',
+        name: 'Lesson 2.1: MDAS Rule (Order of Operations)',
         quizzes: [
-          { title: 'Math Quiz: MDAS, Kinds of Fractions, Rewriting Fractions and Number Lines', file: 'Math/01-GR4-MDAS-FRACTIONS-01.html', grade: 'Grade 4' },
-          { title: 'MDAS Challenge: 3, 4 or 5-Number Expressions (Typed or Multiple Choice, Timer & Settings)', file: 'Math/02-GR4-MDAS-CHALLENGE-01.html', grade: 'Grade 4' },
+          { title: 'Lesson 2.1 – Reviewer & Quiz: MDAS Rule (20 questions)', file: 'Math/05-GR4-L2-01-MDAS-RULE.html', grade: 'Grade 4' },
+          { title: 'Lesson 2.1 – MDAS Challenge: 3, 4 or 5-Number Expressions (Typed or Multiple Choice, Timer & Settings)', file: 'Math/02-GR4-MDAS-CHALLENGE-01.html', grade: 'Grade 4' },
         ]
       },
       {
-        name: 'Comparing Fractions, Equivalent Fractions, Factors & Multiples, Simplest Form',
+        name: 'Lesson 2.2: Kinds of Fractions',
         quizzes: [
-          { title: 'Math Quiz: Comparing & Ordering Fractions, Equivalent Fractions, Multiples & Factors, Simplest Form', file: 'Math/03-GR4-FRACTIONS-FACTORS-MULTIPLES-01.html', grade: 'Grade 4' },
+          { title: 'Lesson 2.2 – Reviewer & Quiz: Kinds of Fractions (20 questions)', file: 'Math/06-GR4-L2-02-KINDS-OF-FRACTIONS.html', grade: 'Grade 4' },
         ]
       },
       {
-        name: 'Adding and Subtracting Similar and Dissimilar Fractions (Lesson 10)',
+        name: 'Lesson 2.3: Changing Improper Fractions to Mixed Numbers and Vice Versa',
         quizzes: [
-          { title: 'Math Quiz: Adding and Subtracting Similar and Dissimilar Fractions', file: 'Math/04-GR4-ADD-SUBTRACT-FRACTIONS-01.html', grade: 'Grade 4' },
+          { title: 'Lesson 2.3 – Reviewer & Quiz: Improper Fractions and Mixed Numbers (20 questions)', file: 'Math/07-GR4-L2-03-IMPROPER-MIXED.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Lesson 2.4: Plotting Fractions on the Number Line',
+        quizzes: [
+          { title: 'Lesson 2.4 – Reviewer & Quiz: Plotting Fractions on the Number Line (20 questions)', file: 'Math/08-GR4-L2-04-NUMBER-LINE.html', grade: 'Grade 4' },
+          { title: 'Lessons 2.1–2.4 – Quiz: MDAS, Kinds of Fractions, Rewriting Fractions and Number Lines (30 questions)', file: 'Math/01-GR4-MDAS-FRACTIONS-01.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Lesson 2.5: Comparing and Ordering Dissimilar Fractions Using Models',
+        quizzes: [
+          { title: 'Lesson 2.5 – Reviewer & Quiz: Comparing and Ordering Dissimilar Fractions (20 questions)', file: 'Math/09-GR4-L2-05-COMPARING-ORDERING.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Lesson 2.6: Equivalent Fractions',
+        quizzes: [
+          { title: 'Lesson 2.6 – Reviewer & Quiz: Equivalent Fractions (20 questions)', file: 'Math/10-GR4-L2-06-EQUIVALENT-FRACTIONS.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Lesson 2.7: Factors and Multiples',
+        quizzes: [
+          { title: 'Lesson 2.7 – Reviewer & Quiz: Factors and Multiples (20 questions)', file: 'Math/11-GR4-L2-07-FACTORS-MULTIPLES.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Lesson 2.8: Reducing Fractions to Lowest Terms',
+        quizzes: [
+          { title: 'Lesson 2.8 – Reviewer & Quiz: Reducing Fractions to Lowest Terms (20 questions)', file: 'Math/12-GR4-L2-08-LOWEST-TERMS.html', grade: 'Grade 4' },
+          { title: 'Lessons 2.5–2.8 – Quiz: Comparing & Ordering, Equivalent Fractions, Factors & Multiples, Simplest Form (30 questions)', file: 'Math/03-GR4-FRACTIONS-FACTORS-MULTIPLES-01.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Lesson 2.9: Addition and Subtraction of Similar Fractions',
+        quizzes: [
+          { title: 'Lesson 2.9 – Reviewer & Quiz: Adding and Subtracting Similar Fractions (20 questions)', file: 'Math/13-GR4-L2-09-ADD-SUB-SIMILAR.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Lesson 2.10: Addition and Subtraction of Dissimilar Fractions',
+        quizzes: [
+          { title: 'Lesson 2.10 – Reviewer & Quiz: Adding and Subtracting Dissimilar Fractions (20 questions)', file: 'Math/14-GR4-L2-10-ADD-SUB-DISSIMILAR.html', grade: 'Grade 4' },
+          { title: 'Lessons 2.9–2.10 – Quiz: Adding and Subtracting Similar and Dissimilar Fractions (25 questions)', file: 'Math/04-GR4-ADD-SUBTRACT-FRACTIONS-01.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Final Quiz: Lessons 2.1–2.10',
+        quizzes: [
+          { title: 'Final Quiz: Lessons 2.1–2.10 – MDAS and Fractions (50 questions)', file: 'Math/15-GR4-L2-FINAL-QUIZ-50.html', grade: 'Grade 4' },
         ]
       },
     ]
@@ -267,36 +318,31 @@ const QUIZ_DATA = [
         ]
       },
       {
-        name: 'Lesson 9: Distinguishing and Constructing Different Kinds of Sentences (Simple and Compound)',
+        name: 'Lesson 9: Distinguishing and Constructing Different Kinds of Sentences (Simple and Compound) and Differentiating the Elements of a Recount Text from a Narrative Text',
         quizzes: [
           { title: 'Lesson 9 – Quiz: Simple and Compound Sentences', file: 'English/17-GR4-LESSON-9-SIMPLE-COMPOUND-SENTENCES-01.html', grade: 'Grade 4' },
+          { title: 'Lesson 9 – Quiz: Recount and Narrative Texts', file: 'English/19-GR4-LESSON-9-RECOUNT-NARRATIVE-01.html', grade: 'Grade 4' },
           { title: 'Lessons 7–9 – Quiz: Conjunctions, Clauses and Sentences (30 questions)', file: 'English/18-GR4-LESSONS-7-9-CONJUNCTIONS-CLAUSES-SENTENCES-01.html', grade: 'Grade 4' },
         ]
       },
       {
-        name: 'Lesson 10: Differentiating the Elements of a Recount Text from a Narrative Text',
+        name: 'Lesson 10: Understanding Visual Elements (Fact and Non-Fact Images)',
         quizzes: [
-          { title: 'Lesson 10 – Quiz: Recount and Narrative Texts', file: 'English/19-GR4-LESSON-10-RECOUNT-NARRATIVE-01.html', grade: 'Grade 4' },
+          { title: 'Lesson 10 – Quiz: The Deeper Meaning of Visual Elements', file: 'English/20-GR4-LESSON-10-VISUAL-ELEMENTS-01.html', grade: 'Grade 4' },
+          { title: 'Lesson 10 – Quiz: Factual and Non-Factual Images', file: 'English/21-GR4-LESSON-10-FACTUAL-NONFACTUAL-IMAGES-01.html', grade: 'Grade 4' },
         ]
       },
       {
-        name: 'Lesson 11: Understanding Visual Elements (Fact and Non-Fact Images)',
+        name: 'Master Quiz: Lessons 1–10',
         quizzes: [
-          { title: 'Lesson 11 – Quiz: The Deeper Meaning of Visual Elements', file: 'English/20-GR4-LESSON-11-VISUAL-ELEMENTS-01.html', grade: 'Grade 4' },
-          { title: 'Lesson 11 – Quiz: Factual and Non-Factual Images', file: 'English/21-GR4-LESSON-11-FACTUAL-NONFACTUAL-IMAGES-01.html', grade: 'Grade 4' },
-        ]
-      },
-      {
-        name: 'Master Quiz: Lessons 1–11',
-        quizzes: [
-          { title: 'Master Quiz Set A: Lessons 1–11 (30 questions)', file: 'English/22-GR4-MASTER-QUIZ-SET-A-01.html', grade: 'Grade 4' },
-          { title: 'Master Quiz Set B: Lessons 1–11 (30 questions)', file: 'English/23-GR4-MASTER-QUIZ-SET-B-01.html', grade: 'Grade 4' },
+          { title: 'Master Quiz Set A: Lessons 1–10 (30 questions)', file: 'English/22-GR4-MASTER-QUIZ-SET-A-01.html', grade: 'Grade 4' },
+          { title: 'Master Quiz Set B: Lessons 1–10 (30 questions)', file: 'English/23-GR4-MASTER-QUIZ-SET-B-01.html', grade: 'Grade 4' },
         ]
       },
       {
         name: 'Reviewer for Periodical Exam',
         quizzes: [
-          { title: 'Reviewer for Periodical Exam: English 4, Lessons 1–11 (50 questions)', file: 'English/24-GR4-PERIODICAL-EXAM-REVIEWER-01.html', grade: 'Grade 4' },
+          { title: 'Reviewer for Periodical Exam: English 4, Lessons 1–10 (50 questions)', file: 'English/24-GR4-PERIODICAL-EXAM-REVIEWER-01.html', grade: 'Grade 4' },
         ]
       },
       {
@@ -315,15 +361,30 @@ const QUIZ_DATA = [
     icon: '✝️',
     topics: [
       {
-        name: 'The Four Gospel Accounts',
+        name: 'Lesson 1 – New Testament: The Four Gospel Accounts',
         quizzes: [
           { title: 'Quiz: The Four Gospel Accounts (Handout 1)', file: 'Christian Living/01 - Quiz - Handout 1 (The Four Gospel Accounts).html', grade: 'Grade 4' },
+          { title: 'Quiz: The Four Gospel Accounts (Class Participation 1 – Activity Sheet 1)', file: 'Christian Living/03 - Quiz - Activity Sheet 1 (The Four Gospel Accounts).html', grade: 'Grade 4' },
         ]
       },
       {
-        name: 'Jesus in the Gospel: His Mission and Ministry',
+        name: 'Lesson 2 – Jesus in the Gospels: His Mission and Ministry',
         quizzes: [
           { title: 'Quiz: Jesus in the Gospel – His Mission and Ministry (Activity Sheet 2)', file: 'Christian Living/02 - Quiz - Activity Sheet 2 (Jesus in the Gospel - His Mission and Ministry).html', grade: 'Grade 4' },
+          { title: 'Quiz: Jesus in the Gospels – His Mission and Ministry (Class Participation 2 – Activity Sheet 2)', file: 'Christian Living/04 - Quiz - Activity Sheet 2 (Jesus in the Gospels - His Mission and Ministry).html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Lesson 3 – St. John Baptist De La Salle and the Lasallian Family in the Philippines',
+        quizzes: [
+          { title: 'Quiz: St. John Baptist De La Salle and the Lasallian Family (Handouts 3A and 3B)', file: 'Christian Living/07 - Quiz - Handouts 3A and 3B (St. John Baptist De La Salle and the Lasallian Family).html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Master Quiz: Handouts 1–3B',
+        quizzes: [
+          { title: 'Master Quiz Set A: Handouts 1–3B (30 questions)', file: 'Christian Living/05 - Master Quiz Set A (Handouts 1 to 3B).html', grade: 'Grade 4' },
+          { title: 'Master Quiz Set B: Handouts 1–3B (30 questions)', file: 'Christian Living/06 - Master Quiz Set B (Handouts 1 to 3B).html', grade: 'Grade 4' },
         ]
       },
     ]
@@ -355,13 +416,19 @@ const QUIZ_DATA = [
         quizzes: [
           { title: 'Aralin 3 – Pagsusulit: Pandiwa – Paglalapi, Pawatas, Perpektibo at Katatapos', file: 'Filipino/08-GR4-ARALIN-3-PANDIWA-01.html', grade: 'Grade 4' },
           { title: 'Aralin 3 – Pagsusulit: Pandiwa sa Pawatas na Anyo', file: 'Filipino/09-GR4-ARALIN-3-PANDIWA-PAWATAS-01.html', grade: 'Grade 4' },
-          { title: 'Aralin 3 – Pag-unawa sa Binasa: Ang Sapatos ni Roger', file: 'Filipino/10-GR4-ARALIN-3-ANG-SAPATOS-NI-ROGER-01.html', grade: 'Grade 4' },
+          { title: 'Aralin 3 – Pagsusulit 2: Pandiwa (Pokus sa Pawatas, 30 tanong)', file: 'Filipino/17-GR4-ARALIN-3-PANDIWA-PAWATAS-02.html', grade: 'Grade 4' },
         ]
       },
       {
         name: 'Aralin 4: Pang-abay',
         quizzes: [
           { title: 'Aralin 4 – Pagsusulit: Pagkilala sa Pang-abay at Mga Uri Nito', file: 'Filipino/11-GR4-ARALIN-4-PANG-ABAY-01.html', grade: 'Grade 4' },
+        ]
+      },
+      {
+        name: 'Aralin 5: Mga Panghalip',
+        quizzes: [
+          { title: 'Aralin 5 – Pagsusulit: Mga Panghalip (Panao, Pamatlig, Pananong at Panaklaw)', file: 'Filipino/16-GR4-ARALIN-5-MGA-PANGHALIP-01.html', grade: 'Grade 4' },
         ]
       },
       {
@@ -372,10 +439,10 @@ const QUIZ_DATA = [
         ]
       },
       {
-        name: 'Paghahanda sa Periodical Exam: Master Quiz (Aralin 1–4)',
+        name: 'Paghahanda sa Periodical Exam: Master Quiz (Aralin 1–5)',
         quizzes: [
-          { title: 'Master Quiz Set A: Paghahanda sa Periodical Exam (Aralin 1–4)', file: 'Filipino/12-GR4-PERIODICAL-MASTER-QUIZ-SET-A-01.html', grade: 'Grade 4' },
-          { title: 'Master Quiz Set B: Paghahanda sa Periodical Exam (Aralin 1–4)', file: 'Filipino/13-GR4-PERIODICAL-MASTER-QUIZ-SET-B-01.html', grade: 'Grade 4' },
+          { title: 'Master Quiz Set A: Paghahanda sa Periodical Exam (Aralin 1–5, 40 tanong)', file: 'Filipino/12-GR4-PERIODICAL-MASTER-QUIZ-SET-A-01.html', grade: 'Grade 4' },
+          { title: 'Master Quiz Set B: Paghahanda sa Periodical Exam (Aralin 1–5, 40 tanong)', file: 'Filipino/13-GR4-PERIODICAL-MASTER-QUIZ-SET-B-01.html', grade: 'Grade 4' },
         ]
       },
     ]

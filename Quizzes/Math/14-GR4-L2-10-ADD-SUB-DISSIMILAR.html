@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 2.10: Addition and Subtraction of Dissimilar Fractions</title>
+<style>
+  :root{--blue:#2b4c9b;--blue-l:#e8eefb;--green:#1e9e57;--green-l:#e3f6ea;--red:#d83b3b;--red-l:#fde7e7;--yel:#fff6dc;--ink:#1f2937;--muted:#6b7280;--bg:#f4f6fb;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  .card{background:#fff;border-radius:18px;box-shadow:0 4px 18px rgba(0,0,0,.08);padding:24px}
+  h1{color:var(--blue);font-size:1.6rem;margin:.2em 0 .4em}
+  h2{font-size:1.25rem;margin:.2em 0 .8em}
+  .tag{display:inline-block;background:var(--blue-l);color:var(--blue);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;margin:0 6px 6px 0}
+  ul.info{padding-left:1.2em} ul.info li{margin:.3em 0}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:14px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:14px}
+  .btn:disabled{background:#b8c2da;cursor:not-allowed}
+  .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .btn.rv{background:#f2a516}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .bar div{height:100%;background:var(--blue);transition:width .3s}
+  .type{font-size:.8rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
+  .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid #d9dee8;border-radius:12px;padding:14px;margin:10px 0;font-size:1.05rem;cursor:pointer;color:var(--ink)}
+  .opt .l{flex:0 0 32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.ok{border-color:var(--green);background:var(--green-l)} .opt.ok .l{background:var(--green);color:#fff}
+  .opt.no{border-color:var(--red);background:var(--red-l)} .opt.no .l{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default}
+  input.num{width:100%;font-size:1.2rem;padding:14px;border:2px solid #d9dee8;border-radius:12px;margin-top:8px}
+  input.num.ok{border-color:var(--green);background:var(--green-l)} input.num.no{border-color:var(--red);background:var(--red-l)}
+  .hint{font-size:.9rem;color:var(--muted);margin-top:6px}
+  .fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:1rem}
+  .fb.ok{background:var(--green-l);border-left:6px solid var(--green)}
+  .fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+  .fb > b{display:block;margin-bottom:4px}
+  .score{text-align:center;font-size:3rem;font-weight:800;color:var(--blue);margin:.2em 0}
+  .msg{text-align:center;color:var(--muted);margin-bottom:10px}
+  .rev{border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:12px 0}
+  .rev .q{font-weight:600;margin-bottom:6px}
+  .rev .you{color:var(--red)} .rev .ans{color:var(--green);font-weight:600}
+  .rev .ex{color:var(--muted);font-size:.95rem;margin-top:6px}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.1;font-weight:700}
+  .fr .n{border-bottom:2px solid currentColor;padding:0 4px 1px}
+  .fr .d{padding:1px 4px 0}
+  .mx{font-weight:700;margin-right:2px;vertical-align:middle}
+  #qtext{line-height:1.9}
+  .fig{display:block;width:100%;max-width:420px;margin:6px auto 10px}
+  .rev .fig{max-width:300px;margin:6px 0}
+  .hide{display:none}
+  /* reviewer */
+  #reviewer h2{color:var(--blue);border-bottom:3px solid var(--blue-l);padding-bottom:4px;margin-top:1.4em}
+  #reviewer h2:first-of-type{margin-top:.4em}
+  #reviewer p,#reviewer li{line-height:1.9}
+  .box{background:var(--blue-l);border-radius:12px;padding:12px 16px;margin:12px 0}
+  .box.y{background:var(--yel)}
+  .box.r{background:var(--red-l)}
+  .box > b:first-child{display:block;margin-bottom:4px}
+  table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:1rem}
+  table.t th,table.t td{border:1px solid #d9dee8;padding:8px;text-align:left;vertical-align:middle}
+  table.t th{background:var(--blue-l)}
+  .ex-step{margin:4px 0 4px 1em}
+  .note{font-size:.85rem;color:var(--muted);margin-top:18px}
+  @media (max-width:480px){body{font-size:16px}.card{padding:18px}h1{font-size:1.35rem}}
+  @media print{body{background:#fff}.card{box-shadow:none}.btn{display:none}#start,#quiz,#end{display:none!important}#reviewer{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="tag">Math</span><span class="tag">Grade 4</span><span class="tag">Lesson 2.10</span>
+    <h1>Lesson 2.10: Addition and Subtraction of Dissimilar Fractions</h1>
+    <p>Topics: <b>adding</b> and <b>subtracting dissimilar fractions</b> by renaming them with a <b>common denominator</b> · simplifying the answer · word problems.</p>
+    <ul class="info">
+      <li>Read the <b>Reviewer</b> first, then take the quiz.</li>
+      <li>There are <b>20 questions</b>: multiple choice, true or false, and some where you type the answer.</li>
+      <li>Only one question is shown at a time. Choose or type your answer, then press <b>Submit</b>.</li>
+      <li>You will see right away if your answer is correct, with an explanation.</li>
+      <li>At the end, you will see your score and the questions you got wrong.</li>
+      <li>The order of questions and choices changes every attempt.</li>
+    </ul>
+    
+    <button class="btn rv" onclick="showReviewer()">📘 Read the Reviewer</button>
+    <button class="btn" onclick="startQuiz()">Start Quiz ▶</button>
+  </div>
+
+  <!-- REVIEWER -->
+  <div id="reviewer" class="card hide">
+    <span class="tag">Reviewer</span><span class="tag">Lesson 2.10</span>
+    <h1>Lesson 2.10: Addition and Subtraction of Dissimilar Fractions</h1>
+    
+<h2>The Big Question</h2>
+<p><b>Why does the size of the parts matter when combining or taking away fractions?</b><br>
+Dissimilar fractions have <b>different denominators</b>, so their parts are <b>different sizes</b>. We must first make the parts the <b>same size</b> (same denominator) before we can add or subtract.</p>
+
+<h2>Remember! Steps to Add or Subtract Dissimilar Fractions</h2>
+<div class="box"><b>1. Rename</b> the fractions as equivalent fractions with the <b>common denominator</b> (use the LCM of the denominators).<br>
+<b>2. Add or subtract the numerators</b> and keep the common denominator.<br>
+<b>3. Reduce</b> the answer to its <b>simplest form</b>, if possible.</div>
+
+<h2>Adding — Example from Class</h2>
+<p><b>Using Every Bit Wisely:</b> Garry found <span class="fr"><span class="n">2</span><span class="d">5</span></span> of a loaf of bread and <span class="fr"><span class="n">1</span><span class="d">3</span></span> of another loaf. How much bread does he have altogether?</p>
+<div class="ex-step">LCD of 5 and 3 = 15</div>
+<div class="ex-step"><span class="fr"><span class="n">2</span><span class="d">5</span></span> = <span class="fr"><span class="n">6</span><span class="d">15</span></span> (× 3) and <span class="fr"><span class="n">1</span><span class="d">3</span></span> = <span class="fr"><span class="n">5</span><span class="d">15</span></span> (× 5)</div>
+<div class="ex-step"><span class="fr"><span class="n">6</span><span class="d">15</span></span> + <span class="fr"><span class="n">5</span><span class="d">15</span></span> = <b><span class="fr"><span class="n">11</span><span class="d">15</span></span></b> of a loaf</div>
+<p><b>More examples:</b> <span class="fr"><span class="n">3</span><span class="d">5</span></span> + <span class="fr"><span class="n">1</span><span class="d">4</span></span> = <span class="fr"><span class="n">12</span><span class="d">20</span></span> + <span class="fr"><span class="n">5</span><span class="d">20</span></span> = <b><span class="fr"><span class="n">17</span><span class="d">20</span></span></b> · <span class="fr"><span class="n">3</span><span class="d">8</span></span> + <span class="fr"><span class="n">1</span><span class="d">4</span></span> = <span class="fr"><span class="n">3</span><span class="d">8</span></span> + <span class="fr"><span class="n">2</span><span class="d">8</span></span> = <b><span class="fr"><span class="n">5</span><span class="d">8</span></span></b> · <span class="fr"><span class="n">2</span><span class="d">3</span></span> + <span class="fr"><span class="n">4</span><span class="d">9</span></span> = <span class="fr"><span class="n">6</span><span class="d">9</span></span> + <span class="fr"><span class="n">4</span><span class="d">9</span></span> = <span class="fr"><span class="n">10</span><span class="d">9</span></span> = <b><span class="mx">1</span><span class="fr"><span class="n">1</span><span class="d">9</span></span></b></p>
+
+<h2>Subtracting — Example from Class</h2>
+<p><b>Using Every Bit Wisely:</b> Garry has <span class="fr"><span class="n">3</span><span class="d">4</span></span> of a block of butter. His recipe needs <span class="fr"><span class="n">2</span><span class="d">3</span></span> of a block. How much will be left?</p>
+<div class="ex-step">LCD of 4 and 3 = 12</div>
+<div class="ex-step"><span class="fr"><span class="n">3</span><span class="d">4</span></span> = <span class="fr"><span class="n">9</span><span class="d">12</span></span> and <span class="fr"><span class="n">2</span><span class="d">3</span></span> = <span class="fr"><span class="n">8</span><span class="d">12</span></span></div>
+<div class="ex-step"><span class="fr"><span class="n">9</span><span class="d">12</span></span> − <span class="fr"><span class="n">8</span><span class="d">12</span></span> = <b><span class="fr"><span class="n">1</span><span class="d">12</span></span></b> of a block</div>
+<p><b>More examples:</b> <span class="fr"><span class="n">2</span><span class="d">3</span></span> − <span class="fr"><span class="n">1</span><span class="d">6</span></span> = <span class="fr"><span class="n">4</span><span class="d">6</span></span> − <span class="fr"><span class="n">1</span><span class="d">6</span></span> = <span class="fr"><span class="n">3</span><span class="d">6</span></span> = <b><span class="fr"><span class="n">1</span><span class="d">2</span></span></b> · <span class="fr"><span class="n">7</span><span class="d">8</span></span> − <span class="fr"><span class="n">1</span><span class="d">2</span></span> = <span class="fr"><span class="n">7</span><span class="d">8</span></span> − <span class="fr"><span class="n">4</span><span class="d">8</span></span> = <b><span class="fr"><span class="n">3</span><span class="d">8</span></span></b> · <span class="fr"><span class="n">5</span><span class="d">7</span></span> − <span class="fr"><span class="n">1</span><span class="d">2</span></span> = <span class="fr"><span class="n">10</span><span class="d">14</span></span> − <span class="fr"><span class="n">7</span><span class="d">14</span></span> = <b><span class="fr"><span class="n">3</span><span class="d">14</span></span></b></p>
+
+<div class="box y"><b>⭐ Shortcut</b>
+If one denominator is a multiple of the other (like 6 and 3, or 8 and 4), the bigger denominator is already the common denominator. Just rename the other fraction.</div>
+<div class="box r"><b>⚠ Common mistake</b>
+Adding straight across: <span class="fr"><span class="n">1</span><span class="d">2</span></span> + <span class="fr"><span class="n">1</span><span class="d">3</span></span> is <b>NOT</b> <span class="fr"><span class="n">2</span><span class="d">5</span></span>. Rename first: <span class="fr"><span class="n">3</span><span class="d">6</span></span> + <span class="fr"><span class="n">2</span><span class="d">6</span></span> = <span class="fr"><span class="n">5</span><span class="d">6</span></span>.</div>
+<div class="box"><b>Let's Reflect!</b> A Lasallian is a leader who uses God's blessings wisely. We should not waste these gifts, but share them with others.</div>
+
+    <button class="btn" onclick="startQuiz()">I'm ready — Start Quiz ▶</button>
+    <button class="btn alt" onclick="window.print()">🖨 Print Reviewer</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="top"><span id="count"></span><span id="pts"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="type" id="qtype"></div>
+    <h2 id="qtext"></h2>
+    <div id="qfig"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button class="btn" id="submitBtn" onclick="submitAns()" disabled>Submit</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">Next ▶</button>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="card hide">
+    <h1 style="text-align:center">All done!</h1>
+    <div class="score" id="final"></div>
+    <div class="msg" id="finalMsg"></div>
+    <div id="review"></div>
+    <button class="btn" onclick="startQuiz()">Try Again ↻</button>
+    <button class="btn rv" onclick="showReviewer()">📘 Read the Reviewer</button>
+    <button class="btn alt" onclick="goHome()">Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+ {
+  "t": "Adding",
+  "type": "mc",
+  "q": "Add: <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>",
+  "ex": "LCD = 15. <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">15</span></span> + <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">15</span></span> = <span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">15</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">15</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">8</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">15</span></span>",
+   "<span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">15</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Adding",
+  "type": "mc",
+  "q": "Add: <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span>",
+  "ex": "LCD = 12. <span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">12</span></span> + <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">12</span></span> = <span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">12</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">12</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">7</span></span>",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">12</span></span>",
+   "<span class=\"fr\"><span class=\"n\">10</span><span class=\"d\">12</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Adding",
+  "type": "mc",
+  "q": "Add: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">7</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+  "ex": "LCD = 14. <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">14</span></span> + <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">14</span></span> = <span class=\"fr\"><span class=\"n\">13</span><span class=\"d\">14</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">13</span><span class=\"d\">14</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">14</span></span>",
+   "<span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">14</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Adding",
+  "type": "mc",
+  "q": "Add: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">8</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span>",
+  "ex": "8 is a multiple of 4. <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span> = <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">8</span></span>. <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">8</span></span> + <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">8</span></span> = <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">12</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">8</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Adding",
+  "type": "mc",
+  "q": "Add and simplify: <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span> + <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span>",
+  "ex": "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">9</span></span>. <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">9</span></span> + <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span> = <span class=\"fr\"><span class=\"n\">10</span><span class=\"d\">9</span></span> = <span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">9</span></span>.",
+  "choices": [
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">9</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">12</span></span>",
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>",
+   "<span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">9</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Adding",
+  "type": "mc",
+  "q": "Add: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span>",
+  "ex": "LCD = 20. <span class=\"fr\"><span class=\"n\">12</span><span class=\"d\">20</span></span> + <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">20</span></span> = <span class=\"fr\"><span class=\"n\">17</span><span class=\"d\">20</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">17</span><span class=\"d\">20</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">9</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">20</span></span>",
+   "<span class=\"fr\"><span class=\"n\">13</span><span class=\"d\">20</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Adding",
+  "type": "mc",
+  "q": "Add and simplify: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> + <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>",
+  "ex": "LCD = 20. <span class=\"fr\"><span class=\"n\">15</span><span class=\"d\">20</span></span> + <span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">20</span></span> = <span class=\"fr\"><span class=\"n\">23</span><span class=\"d\">20</span></span> = <span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">20</span></span>.",
+  "choices": [
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">20</span></span>",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">9</span></span>",
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">20</span></span>",
+   "<span class=\"fr\"><span class=\"n\">23</span><span class=\"d\">9</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Subtracting",
+  "type": "mc",
+  "q": "Subtract: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> − <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>",
+  "ex": "LCD = 12. <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">12</span></span> − <span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">12</span></span> = <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">12</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">12</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">1</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">7</span></span>",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">12</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Subtracting",
+  "type": "mc",
+  "q": "Subtract and simplify: <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span> − <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">6</span></span>",
+  "ex": "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">6</span></span>. <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">6</span></span> − <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">6</span></span> = <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">6</span></span> = <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">6</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Subtracting",
+  "type": "mc",
+  "q": "Subtract: <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">8</span></span> − <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+  "ex": "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span> = <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">8</span></span>. <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">8</span></span> − <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">8</span></span> = <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">8</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">8</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">6</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">8</span></span>",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">8</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Subtracting",
+  "type": "mc",
+  "q": "Subtract: <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">7</span></span> − <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+  "ex": "LCD = 14. <span class=\"fr\"><span class=\"n\">10</span><span class=\"d\">14</span></span> − <span class=\"fr\"><span class=\"n\">7</span><span class=\"d\">14</span></span> = <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">14</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">14</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span>",
+   "<span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">14</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">7</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Subtracting",
+  "type": "mc",
+  "q": "Subtract: <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">5</span></span> − <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>",
+  "ex": "LCD = 10. <span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">10</span></span> − <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">10</span></span> = <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">10</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">10</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">3</span></span>",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">5</span></span>",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Common Denominator",
+  "type": "num",
+  "q": "What is the least common denominator (LCD) of <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span> and <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">6</span></span>?",
+  "ex": "LCM of 4 and 6 = 12.",
+  "a": 12
+ },
+ {
+  "t": "Steps",
+  "type": "mc",
+  "q": "What is the <b>first step</b> in adding or subtracting dissimilar fractions?",
+  "ex": "First rename the fractions as equivalent fractions with a common denominator.",
+  "choices": [
+   "Rename them as equivalent fractions with a common denominator.",
+   "Add the numerators and the denominators.",
+   "Reduce each fraction to lowest terms.",
+   "Change them to mixed numbers."
+  ],
+  "a": 0
+ },
+ {
+  "t": "Steps",
+  "type": "tf",
+  "q": "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span>",
+  "ex": "False. Rename first: <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">6</span></span> + <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">6</span></span> = <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span>.",
+  "a": false
+ },
+ {
+  "t": "Renaming",
+  "type": "mc",
+  "q": "Which shows <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span> renamed with a common denominator?",
+  "ex": "LCD = 20. <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">5</span></span> = <span class=\"fr\"><span class=\"n\">12</span><span class=\"d\">20</span></span> and <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span> = <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">20</span></span>.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">12</span><span class=\"d\">20</span></span> + <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">20</span></span>",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">20</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">20</span></span>",
+   "<span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">10</span></span> + <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">10</span></span>",
+   "<span class=\"fr\"><span class=\"n\">15</span><span class=\"d\">20</span></span> + <span class=\"fr\"><span class=\"n\">4</span><span class=\"d\">20</span></span>"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Word Problem",
+  "type": "mc",
+  "q": "Garry found <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">5</span></span> of a loaf of bread and <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span> of another loaf. How much bread does he have altogether?",
+  "ex": "LCD = 15. <span class=\"fr\"><span class=\"n\">6</span><span class=\"d\">15</span></span> + <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">15</span></span> = <span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">15</span></span> of a loaf.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">11</span><span class=\"d\">15</span></span> of a loaf",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">8</span></span> of a loaf",
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">15</span></span> of a loaf",
+   "<span class=\"mx\">1</span><span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">15</span></span> loaves"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Word Problem",
+  "type": "mc",
+  "q": "Garry has <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> of a block of butter. His recipe needs <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">3</span></span> of a block. How much butter will be left?",
+  "ex": "LCD = 12. <span class=\"fr\"><span class=\"n\">9</span><span class=\"d\">12</span></span> − <span class=\"fr\"><span class=\"n\">8</span><span class=\"d\">12</span></span> = <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">12</span></span> of a block.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">12</span></span> of a block",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">1</span></span> block",
+   "<span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">12</span></span> of a block",
+   "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">7</span></span> of a block"
+  ],
+  "a": 0
+ },
+ {
+  "t": "Subtracting",
+  "type": "txt",
+  "q": "Subtract and simplify: <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> − <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span>",
+  "ex": "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">3</span></span> = <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">6</span></span>. <span class=\"fr\"><span class=\"n\">5</span><span class=\"d\">6</span></span> − <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">6</span></span> = <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">6</span></span> = <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>.",
+  "a": [
+   "1/2"
+  ],
+  "show": "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span>"
+ },
+ {
+  "t": "Word Problem",
+  "type": "mc",
+  "q": "Mia spent <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span> hour reading and <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span> hour drawing. How much time did she spend in all?",
+  "ex": "<span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">2</span></span> = <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">4</span></span>. <span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">4</span></span> + <span class=\"fr\"><span class=\"n\">1</span><span class=\"d\">4</span></span> = <span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> hour.",
+  "choices": [
+   "<span class=\"fr\"><span class=\"n\">3</span><span class=\"d\">4</span></span> hour",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">6</span></span> hour",
+   "<span class=\"fr\"><span class=\"n\">2</span><span class=\"d\">4</span></span> hour",
+   "1 hour"
+  ],
+  "a": 0
+ }
+];
+
+let order=[], idx=0, score=0, wrong=[], selected=null, current=null;
+const $=id=>document.getElementById(id);
+const LET=['A','B','C','D'];
+const CARDS=['start','reviewer','quiz','end'];
+function only(id){CARDS.forEach(c=>$(c).classList.toggle('hide',c!==id));window.scrollTo(0,0);}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function norm(s){return String(s).trim().replace(/-/g,' ').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ');}
+
+function startQuiz(){
+  order=shuffle(QUESTIONS).map(q=>{
+    if(q.type==='mc'){
+      const keep=q.choices.every(c=>/^(&lt;|&gt;|=)$/.test(c));
+      const base=q.choices.map((t,i)=>({t,ok:i===q.a}));
+      return {...q,opts:keep?base:shuffle(base)};
+    }
+    if(q.type==='tf'){
+      return {...q,opts:[{t:'True',ok:q.a===true},{t:'False',ok:q.a===false}]};
+    }
+    return {...q};
+  });
+  idx=0;score=0;wrong=[];
+  only('quiz');
+  showQ();
+}
+
+function showQ(){
+  current=order[idx];selected=null;
+  $('count').textContent=`Question ${idx+1} of ${order.length}`;
+  $('pts').textContent=`Score: ${score}`;
+  $('prog').style.width=(idx/order.length*100)+'%';
+  $('qtype').innerHTML=(current.t?current.t+' · ':'')+(current.type==='mc'?'Choose the correct answer':current.type==='tf'?'True or False':'Type your answer');
+  $('qtext').innerHTML=current.q;$('qfig').innerHTML=current.svg||'';
+  $('fb').innerHTML='';
+  $('submitBtn').classList.remove('hide');$('submitBtn').disabled=true;
+  $('nextBtn').classList.add('hide');
+  const box=$('opts');box.innerHTML='';
+  if(current.type==='num'||current.type==='txt'){
+    const inp=document.createElement('input');
+    inp.className='num';inp.id='numIn';inp.autocomplete='off';
+    if(current.type==='num'){inp.type='number';inp.inputMode='numeric';inp.placeholder='Type the number here';}
+    else{inp.type='text';inp.inputMode='text';inp.placeholder='Example: 3/4 or 2 1/3';}
+    inp.oninput=()=>{$('submitBtn').disabled=inp.value.trim()==='';};
+    inp.onkeydown=e=>{if(e.key==='Enter'&&!$('submitBtn').disabled&&!$('submitBtn').classList.contains('hide'))submitAns();};
+    box.appendChild(inp);
+    if(current.type==='txt'){const h=document.createElement('div');h.className='hint';h.innerHTML='Type a fraction with a slash, like <b>3/4</b>. For a mixed number, put a space: <b>2 1/3</b>. Give the answer in simplest form.';box.appendChild(h);}
+    setTimeout(()=>inp.focus(),50);
+  } else {
+    current.opts.forEach((o,i)=>{
+      const b=document.createElement('button');
+      b.className='opt';b.innerHTML=`<span class="l">${LET[i]}</span><span>${o.t}</span>`;
+      b.onclick=()=>{selected=i;[...box.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');$('submitBtn').disabled=false;};
+      box.appendChild(b);
+    });
+  }
+}
+
+function submitAns(){
+  let ok,yourText,rightText;
+  const box=$('opts');
+  if(current.type==='num'){
+    const inp=$('numIn');const v=Number(inp.value.replace(/,/g,''));
+    ok=v===current.a;yourText=inp.value;rightText=String(current.a);
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else if(current.type==='txt'){
+    const inp=$('numIn');const v=norm(inp.value);
+    ok=current.a.map(norm).includes(v);yourText=inp.value;rightText=current.show;
+    inp.disabled=true;inp.classList.add(ok?'ok':'no');
+  } else {
+    const btns=[...box.children];
+    ok=current.opts[selected].ok;
+    yourText=`${LET[selected]}. ${current.opts[selected].t}`;
+    const ri=current.opts.findIndex(o=>o.ok);rightText=`${LET[ri]}. ${current.opts[ri].t}`;
+    btns.forEach((b,i)=>{b.disabled=true;b.classList.remove('sel');if(current.opts[i].ok)b.classList.add('ok');else if(i===selected)b.classList.add('no');});
+  }
+  if(ok)score++;else wrong.push({svg:current.svg,q:current.q,you:yourText,ans:rightText,ex:current.ex});
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✔ Correct! Great job!':'✘ Not quite. The correct answer is: '+rightText}</b><span>${current.ex}</span></div>`;
+  $('pts').textContent=`Score: ${score}`;
+  $('submitBtn').classList.add('hide');
+  $('nextBtn').classList.remove('hide');
+  $('nextBtn').textContent=idx===order.length-1?'See Results ▶':'Next ▶';
+  $('nextBtn').focus();
+}
+
+function nextQ(){idx++;if(idx<order.length)showQ();else endQuiz();}
+
+function endQuiz(){
+  only('end');
+  const n=order.length,pct=Math.round(score/n*100);
+  $('final').textContent=`${score} / ${n}`;
+  $('finalMsg').textContent=pct===100?'Perfect score! Excellent work!':pct>=80?`${pct}% — Great job! Keep it up!`:pct>=60?`${pct}% — Good work! Review the ones you missed.`:`${pct}% — You can do it! Read the reviewer and try again.`;
+  const r=$('review');
+  if(!wrong.length){r.innerHTML='<p class="msg">You got everything right! 🎉</p>';return;}
+  r.innerHTML='<h2>Questions you got wrong</h2>'+wrong.map((w,i)=>`<div class="rev"><div class="q">${i+1}. ${w.q}</div>${w.svg||''}<div class="you">Your answer: ${w.you}</div><div class="ans">Correct answer: ${w.ans}</div><div class="ex">${w.ex}</div></div>`).join('');
+}
+
+function showReviewer(){only('reviewer');}
+function goHome(){only('start');}
+</script>
+</body>
+</html>
