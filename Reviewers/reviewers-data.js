@@ -623,6 +623,23 @@ const REVIEWER_DATA = [
             ]
           }
         ]
+      },
+      {
+        "id": "christian-living",
+        "name": "Christian Living",
+        "icon": "✝️",
+        "topics": [
+          {
+            "name": "Lessons 1-3: Gospels, Jesus' Ministry, De La Salle & Lasallian History",
+            "reviewers": [
+              {
+                "title": "Christian Living 4 - Lessons 1-3 (Four Gospels; Jesus' Mission and Ministry; St. John Baptist De La Salle; Lasallian Family in the Philippines)",
+                "file": "2nd Trimester/Christian Living/Christian Living 4 - Lessons 1-3 - Reviewer.pdf",
+                "grade": "Grade 4"
+              }
+            ]
+          }
+        ]
       }
     ]
   }
