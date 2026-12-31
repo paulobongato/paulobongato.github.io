@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Seth &amp; Claire Story: Ten Floors Down</title>
-<meta name="claude:search" content="A 3D horror escape game. Siblings Seth and Claire sneak down ten floors of a dark hospital in first or third person, with a map of each floor, sharing one flashlight, solving puzzles and hiding from a tall shadow. Keyboard and mouse or touch, with a pass code for each floor. Part of the Seth and Claire story games.">
+<meta name="claude:search" content="A 3D horror escape game. Siblings Seth and Claire sneak down ten floors of a dark hospital, sharing one flashlight, solving puzzles and hiding from a tall shadow. Keyboard and mouse or touch, with a pass code for each floor. Part of the Seth and Claire story games.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -104,11 +104,25 @@ h2{font:400 26px/1.1 var(--chart);margin:0 0 12px}
 #end p{color:#4a3520;white-space:pre-line}
 #end .go{background:#4a2c12;color:#f8ead0}
 #end .go.alt{background:transparent;color:#4a2c12;border-color:#4a2c12}
+#film{position:absolute;inset:0;pointer-events:none}
+#film[hidden]{display:none}
+#film::before,#film::after{content:"";position:absolute;left:0;right:0;height:9vh;background:#000}
+#film::before{top:0}#film::after{bottom:0}
+#filmCap{position:absolute;left:50%;bottom:calc(9vh + 72px);transform:translateX(-50%);margin:0;width:max-content;max-width:86vw;text-align:center;font:400 clamp(18px,2.6vw,28px)/1.3 var(--chart);color:var(--paper);text-shadow:0 2px 10px #000;opacity:0;transition:opacity .6s}
+#filmCap.show{opacity:1}
+#filmTitle{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;transition:opacity 1.2s}
+#filmTitle.show{opacity:1}
+#filmTitle .eyes{margin:0 0 26px}
+#filmTitle small{font:600 clamp(14px,2vw,20px)/1 var(--sign);letter-spacing:.16em;color:var(--iodine)}
+#filmTitle b{font:400 clamp(38px,8vw,84px)/1 var(--chart);color:var(--paper)}
+#filmSkip{position:absolute;right:18px;bottom:calc(9vh + 18px);pointer-events:auto;font:600 17px var(--sign);color:var(--paper);background:var(--panel);border:1px solid var(--dim);border-radius:4px;padding:8px 16px;cursor:pointer}
+#filmSkip:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="vig"></div><div id="flash" hidden></div>
+<div id="vig"></div>
+<div id="film" hidden><div id="filmTitle"><div class="eyes"><i></i><i></i></div><small>A SETH &amp; CLAIRE STORY</small><b>Ten Floors Down</b></div><p id="filmCap"></p><button id="filmSkip">Skip intro</button></div><div id="flash" hidden></div>
 <div id="hud" hidden>
   <div id="obj"><b id="objF"></b><span id="objT"></span></div>
   <div id="keys"><kbd>W A S D</kbd>move &nbsp; <kbd>drag</kbd>look<br><kbd>Space</kbd>swap &nbsp; <kbd>E</kbd>use<br><kbd>F</kbd>pass flashlight<br><kbd>T</kbd>flashlight on or off<br><kbd>G</kbd>follow or wait<br><kbd>V</kbd>first or third person<br><kbd>M</kbd>map on or off<br><kbd>R</kbd>restart floor<br><kbd>Esc</kbd>menu</div>
@@ -146,7 +160,7 @@ h2{font:400 26px/1.1 var(--chart);margin:0 0 12px}
   <div class="opt">View<div class="row" style="margin-top:8px"><button class="go alt view" id="view1"></button></div><span id="viewT1"></span></div>
   <label class="opt">Brightness<input type="range" id="bri1" min="0" max="100" step="5"><span id="briT1"></span></label>
   <label class="opt">Pass code for a lower floor<input type="text" id="code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><span id="codeT">Clearing a floor gives you the pass code for the next one.</span></label>
-  <div class="row"><button class="go" id="start">Start on floor 10</button><button class="go alt" id="codeGo">Start from the pass code</button></div>
+  <div class="row"><button class="go" id="start">Start on floor 10</button><button class="go alt" id="codeGo">Start from the pass code</button><button class="go alt" id="introB">Watch the intro</button></div>
 </div></div>
 <div class="screen" id="note" hidden><div class="card"><h2 id="noteT"></h2><p id="noteB"></p><button class="go" id="noteX">Put it down</button></div></div>
 <div class="screen" id="pause" hidden><div class="card">
@@ -423,7 +437,7 @@ const FLOORS=[{
   signs:[{x:18,y:6,text:'STAIRS ▼',color:'#39d98a',h:2.66,n:1},{x:10,y:4,text:'3',color:'#4c5652',h:1.9,big:1}],
   stalker:{path:[[2,2],[2,5],[19,5],[1,5]],wake:1e9,wakeOn:['a','b']},
   notes:{
-    r:{title:'A newspaper clipping, 1987', text:'MERCY HILL DIMS THE LIGHTS\n\nTo save on power, the hospital will switch off corridor lighting on all upper floors between midnight and five. “The patients are asleep,” an administrator said. “Nobody needs the lights.”\n\nSomeone has written underneath in pencil:\n\nThat was the first night the children saw the tall man.'},
+    r:{title:'A newspaper clipping, 1987', text:'MAKATI MEDICAL DIMS THE LIGHTS\n\nTo save on power, the hospital will switch off corridor lighting on all upper floors between midnight and five. “The patients are asleep,” an administrator said. “Nobody needs the lights.”\n\nSomeone has written underneath in pencil:\n\nThat was the first night the children saw the tall man.'},
     a:{title:'Incident file, night staff', text:'Thirty-one reports in thirty years, and every one says the same thing.\n\nIt comes when the lights go out. It is not looking for people. It goes to whatever is shining: a lamp, a torch, a phone screen. It wants the light, and it does not like to be seen.\n\nNobody has ever been hurt after sunrise. By morning it is simply gone.\n\nMaintenance note: stairwell keypad, the second and third numbers are {2} and {3}.'},
     b:{title:'Night watchman’s logbook', text:'Last entry.\n\nI have stopped trying to chase it off. I leave a lamp burning at the far end of each floor, and it stands by the lamp all night and bothers no one.\n\nTonight the power failed and every lamp went out at once. God help anyone still upstairs with a light in their hand.\n\nKeypad, last number: {4}. Don’t forget it this time.'},
     p:{phone:true, title:'Dad on the phone', text:'“It’s Dad. Three floors, that’s all. I can almost see you.\n\nThe door to the next stairs has a keypad. The guard only remembers how the code starts: the first number is {1}. He says the rest is written down in the records, some in the archive and some in the file room.\n\nThe archive door has been stuck for years, but you know what to do about that by now. And Seth, you may have to move something heavy.\n\nMom called me from a phone on the second floor. She’s safe, and she’s nearly down. Go and find those numbers.”'}},
@@ -1196,6 +1210,7 @@ function update(dt,time){
 
 /* ---------- input ---------- */
 addEventListener('keydown',e=>{
+  if(mode==='intro'){if(['Space','Enter','NumpadEnter','Escape'].includes(e.code)){e.preventDefault();endIntro();}return;}
   if(mode==='play'&&(e.code==='Tab'||e.code==='Space'||e.code.startsWith('Arrow')))e.preventDefault();
   if(mode==='note'){if(['KeyE','Escape','Enter','Space'].includes(e.code))closeNote();return;}
   if(mode==='keypad'){if(e.code==='Enter'||e.code==='NumpadEnter')tryKeypad();else if(e.code==='Escape')closeKeypad();return;}
@@ -1275,7 +1290,9 @@ function tryCode(){
   if(i<0){$('codeT').textContent=c?'That pass code doesn’t match any floor.':'Type the pass code you were given for a floor.';return;}
   $('code').value='';$('codeT').textContent='Clearing a floor gives you the pass code for the next one.';begin(i);
 }
-$('start').onclick=()=>begin(0);$('again').onclick=()=>begin(FLOORS[cur+1]?cur+1:cur);
+$('start').onclick=e=>{e.currentTarget.blur();let seen=false;try{seen=localStorage.getItem('tfd-intro')==='seen';}catch(_){}seen?begin(0):playIntro(()=>begin(0));};
+$('introB').onclick=e=>{e.currentTarget.blur();playIntro(()=>{$('title').hidden=false;buildFloor(0);mode='title';});};
+$('filmSkip').onclick=e=>{e.currentTarget.blur();endIntro();};$('again').onclick=()=>begin(FLOORS[cur+1]?cur+1:cur);
 $('retry').onclick=()=>begin(cur);$('caughtMenu').onclick=toMenu;
 $('keyOk').onclick=tryKeypad;$('keyX').onclick=closeKeypad;$('endAgain').onclick=()=>begin(0);$('endMenu').onclick=toMenu;
 $('codeGo').onclick=tryCode;$('code').onkeydown=e=>{if(e.key==='Enter')tryCode();};
@@ -1318,6 +1335,268 @@ function drawMap(time){
     if(d<9||st.state==='chase'||(F.stalker.hunter)){g.globalAlpha=.55+.45*Math.sin(time*8);blip(st.x,st.z,st.rot,'#ff2020',false);g.globalAlpha=1;}}
   for(const k of['claire','seth']){const s=S[k];blip(s.x,s.z,k===active?yaw:s.rot,k==='seth'?'#5fa8ff':'#ff8fc0',k===active);}
 }
+/* ---------- the intro film: seven shots built in the game's own engine ---------- */
+let breathSrc=null, breathG=null, film=null, FX=null, introT=0, introDone=null, introFired=0, rainSrc=null, rainG=null;
+const EX=-400; // the outside of the hospital is built well away from the ward
+function buildFilm(){
+  film=new THREE.Group();scene.add(film);
+  const add=(o,par)=>((par||film).add(o),o), basic=c=>new THREE.MeshBasicMaterial({color:c});
+  // shot 1: the hospital outside, at night, in the rain
+  const ext=add(new THREE.Group());
+  const ground=add(new THREE.Mesh(new THREE.PlaneGeometry(300,300),lam(0x10151a)),ext);ground.rotation.x=-Math.PI/2;ground.position.set(EX,0,40);
+  const bld=add(box(40,28,16,lam(0x1a2430)),ext);bld.position.set(EX,14,0);
+  for(let r=0;r<6;r++)for(let c=0;c<9;c++){
+    const lit=r===5&&c!==4, w=add(new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.6),basic(lit?0xe8b45a:0x26333f)),ext);
+    w.position.set(EX-17+c*4.25,4+r*4,8.03);
+  }
+  const door=add(new THREE.Mesh(new THREE.PlaneGeometry(6,3.6),basic(0x6a5a3a)),ext);door.position.set(EX,1.8,8.04);
+  const signTex=canvasTex(1024,128,(g,w,h)=>{g.fillStyle='#0b120d';g.fillRect(0,0,w,h);g.fillStyle='#39d98a';g.font='bold 78px Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('MAKATI MEDICAL CENTER',w/2,h/2+4);});
+  const sign=add(new THREE.Mesh(new THREE.PlaneGeometry(30,3.75),new THREE.MeshBasicMaterial({map:signTex})),ext);sign.position.set(EX,30,8.1);
+  const signBack=add(box(31,4.4,.4,lam(0x22301f)),ext);signBack.position.set(EX,30,7.8);
+  const porch=add(new THREE.PointLight(0xe8b45a,1.2,30,2),ext);porch.position.set(EX,4,13);
+  const rainN=900, rp=new Float32Array(rainN*6);
+  for(let i=0;i<rainN;i++){const x=EX+(Math.random()-.5)*80,y=Math.random()*46,z=-4+Math.random()*90;rp.set([x,y,z,x-.15,y-1.1,z],i*6);}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));
+  const rain=add(new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0x8899bb,transparent:true,opacity:.35})),ext);
+  // shots 2 to 6: Claire's room on ward 10, and the corridor beyond its door
+  const room=add(new THREE.Group());
+  const fl=add(new THREE.Mesh(new THREE.PlaneGeometry(32,6),lam(0x6d7873)),room);fl.rotation.x=-Math.PI/2;fl.position.set(15,0,2.5);
+  const ce=add(new THREE.Mesh(new THREE.PlaneGeometry(32,6),lam(0x3e4440)),room);ce.rotation.x=Math.PI/2;ce.position.set(15,3,2.5);
+  const wall=(w,d,x,z)=>{const b=add(box(w,3,d,wallMat),room);b.position.set(x,1.5,z);return b;};
+  wall(6.2,.1,3,-.05);wall(.1,5,-.05,2.5);wall(.1,2,6.05,1);wall(.1,1.8,6.05,4.1);                      // the room
+  const lint=add(box(.1,.7,1.2,wallMat),room);lint.position.set(6.05,2.65,2.6);
+  wall(24,.1,18,1.95);wall(24,.1,18,3.25);wall(.1,1.4,30,2.6);                                           // the corridor
+  const dr=add(new THREE.Group(),room), slab=box(1.2,2.3,.06,M.door);slab.position.set(0,1.15,.6);slab.rotation.y=Math.PI/2;dr.add(slab);dr.position.set(6.02,0,2);
+  const bed=add(new THREE.Group(),room);bed.position.set(2.2,0,1.6);
+  {const f=box(1.1,.32,2.1,M.frame);f.position.y=.45;const m=box(1.02,.16,2,M.sheet);m.position.y=.66;const hb=box(1.1,.7,.08,M.frame);hb.position.set(0,.8,-1.04);const bl=box(1.04,.06,1.1,lam(0x6f9fc8));bl.position.set(0,.76,.42);bed.add(f,m,hb,bl);}
+  const chair=add(new THREE.Group(),room);chair.position.set(3.75,0,1.5);
+  {const seat=box(.6,.08,.6,lam(0x3a2f28));seat.position.y=.42;const back=box(.08,.7,.6,lam(0x3a2f28));back.position.set(.3,.8,0);chair.add(seat,back);for(const a of[-.25,.25])for(const b of[-.25,.25]){const l=box(.05,.42,.05,lam(0x3a2f28));l.position.set(a,.21,b);chair.add(l);}}
+  const monTex=canvasTex(128,64,(g,w,h)=>{g.fillStyle='#050807';g.fillRect(0,0,w,h);g.strokeStyle='#39d98a';g.lineWidth=4;g.beginPath();g.moveTo(0,36);g.lineTo(40,36);g.lineTo(50,12);g.lineTo(62,54);g.lineTo(72,36);g.lineTo(128,36);g.stroke();});
+  const mon=add(new THREE.Group(),room);mon.position.set(1.05,0,.35);
+  const screen=new THREE.Mesh(new THREE.PlaneGeometry(.62,.32),new THREE.MeshBasicMaterial({map:monTex}));screen.position.set(0,1.62,.13);
+  {const pole=box(.06,1.4,.06,M.metal);pole.position.y=.7;const body=box(.7,.42,.22,M.dark);body.position.y=1.62;mon.add(pole,body,screen);}
+  const monGlow=add(new THREE.PointLight(0x39d98a,.35,3,2),room);monGlow.position.set(1.05,1.6,.8);
+  const nightLamp=add(new THREE.PointLight(0xffd9a0,.55,7,2),room);nightLamp.position.set(.6,2.4,4.2);
+  const moon=add(new THREE.PointLight(0x6f86b8,0,9,1.5),room);moon.position.set(.4,2.2,3.6);
+  const roomFx=add(new THREE.Mesh(new THREE.BoxGeometry(1.2,.06,.4),basic(0xfff4dc)),room);roomFx.position.set(3,2.97,2.2);
+  const roomLight=add(new THREE.PointLight(0xfff0d8,1.25,11,1.4),room);roomLight.position.set(3,2.7,2.2);
+  const lamps=[];
+  for(let i=0;i<8;i++){const x=8+i*3, fx=add(new THREE.Mesh(new THREE.BoxGeometry(1,.06,.3),basic(0xf4f0dc)),room);fx.position.set(x,2.97,2.6);
+    let L=null;if(i%2){L=add(new THREE.PointLight(0xd8ecff,.8,8,1.8),room);L.position.set(x,2.6,2.6);}lamps.push({fx,L});}
+  const kid=(o,x,z)=>{const k=makeKid(o);room.add(k.mesh);k.mesh.position.set(x,0,z);return k;};
+  const seth=kid({h:1.36,top:0x2f6fb5,legs:0x39414d,shoe:0xd8d8d2,trim:0x1d4b82,hair:0x17100c},3.75,1.5);
+  const claire=kid({h:1.2,top:0xf07fb0,legs:0x4f6f9e,shoe:0xf2f2ee,trim:0xffe3ef,hair:0x17100c,girl:true},2.2,2.4);
+  const mom=kid({h:1.62,top:0x7a4fa0,legs:0x2c2f3a,shoe:0x3a2a22,trim:0xd9c7ff,hair:0x17100c,girl:true,adult:true},2.95,1.3);
+  const filmTorch=torch.clone(); // the same red flashlight as in the game
+  const table=add(new THREE.Group(),room);table.position.set(3.75,0,.45);
+  {const top=box(.6,.05,.45,lam(0x3a2f28));top.position.y=.6;table.add(top);for(const a of[-.25,.25])for(const b of[-.18,.18]){const l=box(.04,.6,.04,lam(0x3a2f28));l.position.set(a,.3,b);table.add(l);}}
+  const phoneBase=add(box(.22,.07,.16,lam(0xd6d8cf)),room);phoneBase.position.set(3.75,.66,.45);
+  const phoneLed=add(new THREE.Mesh(new THREE.BoxGeometry(.03,.02,.03),basic(0x331010)),room);phoneLed.position.set(3.83,.7,.5);
+  const handset=new THREE.Mesh(new THREE.BoxGeometry(.06,.05,.24),lam(0xd6d8cf)); // the handset sits on the base until Seth picks it up
+  const eyes=add(new THREE.Group(),room);eyes.position.set(21,2.15,2.6);
+  {const red=new THREE.MeshBasicMaterial({color:0xff1408,fog:false});for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),red);e.scale.set(.5,.75,2);e.position.set(-.3,0,s*.15);eyes.add(e);}
+   const g=new THREE.PointLight(0xff1a08,.35,1.6,2);g.position.set(-.8,0,0);eyes.add(g);}
+  // the tall shadow, drawn as a pure black silhouette so it only shows against light
+  const shade=add(new THREE.Group(),room);
+  {const k=basic(0x000000), put=(geo,x,y,z,par)=>{const m=new THREE.Mesh(geo,k);m.position.set(x,y,z);(par||shade).add(m);return m;};
+   put(new THREE.CylinderGeometry(.13,.34,1.7,9),0,.95,0);
+   put(new THREE.SphereGeometry(.3,10,8),0,1.8,0).scale.set(.8,.4,1.45);
+   put(new THREE.SphereGeometry(.16,10,8),0,2.08,0).scale.set(1,1.35,.85);
+   for(const s of[-1,1]){const h=put(new THREE.ConeGeometry(.035,.22,6),0,2.32,s*.09);h.rotation.x=s*.35;
+     const sp=put(new THREE.ConeGeometry(.07,.32,6),0,1.95,s*.36);sp.rotation.x=s*.5;}
+   shade.userData.arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(0,1.8,s*.42);put(new THREE.CylinderGeometry(.045,.025,1.45,6),0,-.72,0,a);
+     for(let i=-1;i<=1;i++){const c=put(new THREE.ConeGeometry(.02,.32,5),0,-1.55,i*.045,a);c.rotation.x=Math.PI+i*.25;}shade.add(a);return a;});}
+  const flashLight=add(new THREE.PointLight(0xd8ecff,0,8,1.6),room);
+  const flashFx=add(new THREE.Mesh(new THREE.BoxGeometry(1,.06,.3),basic(0xf4f0dc)),room);
+  // the grin: a crooked row of pale teeth under the eyes
+  const grin=new THREE.Group();eyes.add(grin);
+  {const tooth=new THREE.MeshBasicMaterial({color:0xe8e0c8,fog:false}), gum=new THREE.MeshBasicMaterial({color:0x5a0300,fog:false});
+   for(let i=0;i<=14;i++){const zz=-.32+i*(.64/14), yy=-.3+.15*Math.pow(zz/.32,2);
+     const g=new THREE.Mesh(new THREE.BoxGeometry(.01,.11,.05),gum);g.position.set(-.29,yy,zz);grin.add(g);
+     const t=new THREE.Mesh(new THREE.BoxGeometry(.012,.075,.034),tooth);t.position.set(-.31,yy+(i%2?.018:-.018),zz);grin.add(t);}}
+  FX={shade,flashLight,flashFx,roomFx,roomLight,grin,handset,phoneBase,phoneLed,moon,ext,rain,rp,room,dr,seth,claire,mom,filmTorch,eyes,lamps,nightLamp,monGlow,screen};
+}
+function playIntro(done){
+  try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.cancel();}}catch(_){}
+  initAudio();if(AC&&AC.state==='suspended')AC.resume();
+  if(!film)buildFilm();
+  introDone=done;introT=0;introFired=0;mode='intro';
+  for(const id of['title','hud','win','caught','pause','end','keypad'])$(id).hidden=true;
+  $('film').hidden=false;$('filmCap').className='';$('filmTitle').className='';
+  film.visible=true;if(level)level.visible=false;
+  for(const k of[S.seth,S.claire])k.mesh.visible=false;ring.visible=false;stMesh.visible=false;fpTorch.visible=false;selfLight.intensity=0;spot.visible=false;
+  const f=FX;f.mom.mesh.visible=true;f.grin.visible=false;f.shade.visible=false;f.flashLight.intensity=0;f.flashFx.visible=false;f.hb=0;f.eyes.rotation.set(0,0,0);f.grin.scale.set(1,1,1);if(f.handset.parent)f.handset.parent.remove(f.handset);
+f.eyes.visible=false;f.screen.material.color.setHex(0xffffff);f.nightLamp.intensity=.55;f.monGlow.intensity=.35;
+  for(const l of f.lamps){l.fx.material.color.setHex(0xf4f0dc);if(l.L)l.L.intensity=.8;}
+  if(f.filmTorch.parent)f.filmTorch.parent.remove(f.filmTorch);
+  camera.fov=50;camera.updateProjectionMatrix();
+  if(AC){ // rain, playing the whole time, loud outside and soft through the window
+    rainSrc=AC.createBufferSource();rainSrc.buffer=nbuf;rainSrc.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.5;
+    rainG=AC.createGain();rainG.gain.value=.22;rainSrc.connect(bp).connect(rainG).connect(out);rainSrc.start();
+  }
+}
+function endIntro(){
+  if(mode!=='intro')return;
+  try{localStorage.setItem('tfd-intro','seen');}catch(_){}
+  if(rainSrc){try{rainSrc.stop();}catch(_){}rainSrc=null;}
+  if(breathSrc){try{breathSrc.stop();}catch(_){}breathSrc=null;}
+  try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(_){}
+  film.visible=false;if(level)level.visible=true;$('film').hidden=true;
+  camera.fov=62;camera.updateProjectionMatrix();spot.visible=true;
+  mode='title';const d=introDone;introDone=null;setBright(bright);if(d)d();
+}
+const ease=k=>k<0?0:k>1?1:k*k*(3-2*k), mix=(a,b,k)=>a+(b-a)*ease(k);
+const camAt=(px,py,pz,lx,ly,lz)=>{camera.position.set(px,py,pz);camera.lookAt(lx,ly,lz);};
+// one-off sounds and captions, each at its moment
+const BEATS=[
+  [.8,()=>{caption('Makati Medical Center. 3:07 in the morning.');say('Makati Medical Center. Three oh seven in the morning.','narrator');}],
+  [2.6,()=>{noise(1.8,120,.5,{echo:1});tone(60,32,1.6,.25);FX.flash=.5;}],
+  [5,()=>noise(2.6,500,.07,{type:'bandpass',att:1.1})],
+  [7.4,()=>caption('')],
+  [16.5,()=>{caption('Mom: “I will just get the medicine. Be back in five minutes. Get some sleep, you two. Or you will make me angry.”');say('I will just get the medicine. Be back in five minutes. Get some sleep, you two. Or you will make me angry.','mom');}],
+  [23.4,()=>caption('')],
+  [23.7,()=>{noise(.12,900,.18);tone(400,250,.06,.08,'square');}],
+  // the phone: so loud that Seth falls off his chair
+  [24.6,()=>noise(.5,2600,.2,{type:'highpass'})],
+  [24.95,()=>{noise(.45,260,.45,{echo:1});tone(75,38,.35,.45);noise(.3,900,.15);}],
+  [26.8,()=>{tone(500,300,.06,.1,'square');noise(.08,1200,.1);}],
+  [27.2,()=>{caption('Dad: “I’m still on the ground floor waiting on the elevator. I’ll be there in a while.”');say('I’m still on the ground floor, waiting on the elevator. I’ll be there in a while.','dad');}],
+  [32.6,()=>{caption('Seth: “Okay, bro daps.”');say('Okay, bro daps.','seth');}],
+  [34.3,()=>caption('')],
+  [34.6,()=>{tone(450,250,.08,.1,'square');noise(.1,800,.12);}],
+  // after the call
+  [35.4,()=>{caption('Claire: “What did Dad say?”');say('What did Dad say?','claire');}],
+  [37.4,()=>{caption('Seth: “He will be going up in a bit. Wait, what’s happening....?”');say('He will be going up in a bit. Wait, what’s happening?','seth');}],
+  [41.8,()=>{caption('');tone(200,40,1.2,.15,'sawtooth');noise(.5,300,.15);tone(1000,1000,1.4,.04);}],
+  // in the dark, it comes closer each time a light flickers
+  [43.5,()=>startBreath()],
+  [48.8,()=>{say('Seeeeeth...','shadow');noise(1.8,2600,.07,{type:'bandpass',q:2,att:.6,echo:1});}],
+  [53.1,()=>{tone(80,40,.5,.25);noise(.4,200,.3);}],
+  [53.5,()=>stopBreath()],
+  [53.7,()=>tone(55,48,2.5,.18,'sawtooth',{att:1})],
+  // the flashlight
+  [56,()=>tone(900,700,.06,.1,'square')],
+  [57.5,()=>{caption('Claire: “Kuya Seth? Where’s Mom?”');say('Koo-yah Seth? Where’s Mom?','claire');}],
+  [60.1,()=>{caption('Seth: “I don’t know. Stay close to me.”');say('I don’t know. Stay close to me.','seth');}],
+  [63.2,()=>caption('')],
+  [65.3,()=>{tone(70,30,2,.4);noise(1.5,200,.4,{echo:1});$('filmTitle').className='show';}],
+  [68.5,()=>noise(.3,2200,.05,{type:'bandpass'})]
+];
+// the characters' lines are spoken with the device's own voices, so they work offline too
+const VOICE={narrator:{pitch:1.3,rate:.95,want:'narrator'},mom:{pitch:1.05,rate:.95,want:'woman'},claire:{pitch:1.6,rate:1.05,want:'girl'},seth:{pitch:2,rate:1.4,want:'chipmunk'},dad:{pitch:.9,rate:.95,want:'man'},shadow:{pitch:0,rate:.5,want:'whisper'}};
+// voices are tried in order; Seth is a chipmunk: any voice at the highest pitch, sped up
+const KID_BOY=['junior'], MEN=['eddy','reed','rocko','daniel','alex','aaron','arthur','fred','gordon','oliver','rishi','tom','lee','google uk english male','microsoft guy','microsoft david','microsoft mark','microsoft ryan','microsoft brian','microsoft andrew','microsoft christopher','microsoft eric','microsoft roger','microsoft steffan','male'];
+const WOMEN=['samantha','ava','allison','susan','victoria','karen','moira','tessa','fiona','serena','kate','martha','nicky','catherine','flo','sandy','shelley','google us english','google uk english female','microsoft zira','microsoft hazel','microsoft susan','microsoft aria','microsoft jenny','microsoft sonia','microsoft libby','microsoft michelle','female'];
+const KID_GIRL=[], NARRATOR=['karen','tessa','moira','fiona','flo','shelley','kate','serena','google uk english female','microsoft hazel','microsoft libby','microsoft sonia','microsoft aria']; // a different girl's voice from Mom's, where there is one
+function findVoice(all,names,avoid){
+  for(const n of names){const re=new RegExp('\\b'+n+'\\b','i');const v=all.find(x=>re.test(x.name)&&!(avoid&&avoid.test(x.name)));if(v)return v;}
+  return null;
+}
+function say(text,who){
+  try{
+    if(!('speechSynthesis' in window))return;
+    const v=VOICE[who], u=new SpeechSynthesisUtterance(text), all=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)), notWoman=/female|woman/i;
+    let voice=null,pitch=v.pitch;
+    if(v.want==='whisper')voice=findVoice(all,['whisper','bad news','grandpa','junior'].slice(0,3))||findVoice(all,MEN,notWoman);
+    else if(v.want==='chipmunk')voice=findVoice(all,KID_BOY)||findVoice(all,MEN,notWoman)||all[0]||null;
+    else if(v.want==='man')voice=findVoice(all,MEN,notWoman);
+    else voice=findVoice(all,v.want==='narrator'?NARRATOR.concat(WOMEN):v.want==='girl'?KID_GIRL.concat(WOMEN):WOMEN);
+    if(voice)u.voice=voice;u.pitch=pitch;u.rate=v.rate;u.volume=1;speechSynthesis.speak(u);
+  }catch(_){}
+}
+function startBreath(){
+  if(!AC||breathSrc)return;breathSrc=AC.createBufferSource();breathSrc.buffer=nbuf;breathSrc.loop=true;
+  const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=520;bp.Q.value=1.1;breathG=AC.createGain();breathG.gain.value=0;
+  breathSrc.connect(bp).connect(breathG).connect(out);breathG.connect(wet);breathSrc.start();
+}
+function stopBreath(){if(breathSrc){try{breathSrc.stop();}catch(_){}breathSrc=null;breathG=null;}}
+function later2(s,fn){setTimeout(()=>{if(mode==='intro')fn();},s*1000);}
+function caption(t){const c=$('filmCap');if(t){c.textContent=t;c.className='show';}else c.className='';}
+function runIntro(dt){
+  const t0=introT;introT+=dt;const t=introT, f=FX;
+  while(introFired<BEATS.length&&BEATS[introFired][0]<=t){BEATS[introFired][1]();introFired++;}
+  const tick=(every,from,to,fn)=>{if(t>=from&&t<to&&Math.floor((t-from)/every)!==Math.floor((t0-from)/every))fn();}; // repeating sounds
+  tick(1,8,41.8,()=>tone(1000,1000,.12,.05));                                                      // the heart monitor
+  tick(.48,20,23.5,()=>noise(.07,700,.08));                                                         // Mom's footsteps
+  tick(2.2,24.6,26.8,()=>{tone(1320,1320,.34,.3,'square');later2(.4,()=>tone(1320,1320,.34,.3,'square'));}); // the bedside phone, very loud
+  tick(2.6,60.5,65,()=>tone(1320,1320,.3,.03,'square',{echo:1}));                                  // a phone ringing far below
+  const outside=t<8, dark=t>=41.8, mon=t>=43.5&&t<55;
+  f.ext.visible=outside;f.room.visible=t>=8&&t<65.3;
+  scene.background.setHex(outside?0x0a1020:0x030506);scene.fog.color.setHex(outside?0x0a1020:0x030506);scene.fog.density=outside?.011:.03;
+  f.flash=Math.max(0,(f.flash||0)-dt*1.4);hemi.color.setHex(0x46587a);
+  if(rainG)rainG.gain.value=outside?.22:t<65?.035:0;
+  if(outside){ // shot 1: push in through the rain toward the lit top floor
+    hemi.intensity=.25+f.flash*3;
+    const k=t/8;camAt(mix(EX+6,EX+2,k),mix(6,22,k),mix(80,30,k),EX,24,8);
+    const p=f.rp;for(let i=0;i<p.length;i+=6){p[i+1]-=30*dt;p[i+4]-=30*dt;if(p[i+4]<0){p[i+1]+=46;p[i+4]+=46;}}f.rain.geometry.attributes.position.needsUpdate=true;
+    return;
+  }
+  // the lights: on, stuttering at the phone and before the power dies, then out
+  const ringing=t>24.6&&t<26.8, stut=t>=39.8&&t<41.8, flk=i=>Math.sin(t*47+i*3.1)*Math.sin(t*13+i)>-.15;
+  const roomOn=!dark&&(!stut||flk(9));
+  f.roomLight.intensity=roomOn?1.25:0;f.roomFx.material.color.setHex(roomOn?0xfff4dc:0x0b0b0a);
+  hemi.intensity=roomOn?.32:.035;f.nightLamp.intensity=roomOn?.55:0;f.monGlow.intensity=roomOn?.35:0;f.screen.material.color.setHex(roomOn?0xffffff:0x111111);
+  f.lamps.forEach((l,i)=>{const on=!dark&&(!(stut||ringing)||flk(i));if(on)l.fx.material.color.setHex(0xf4f0dc);else l.fx.material.color.setHex(0x0b0b0a);if(l.L)l.L.intensity=on?.8:0;});
+  f.moon.intensity=t>=55?.55:0;
+  f.phoneLed.material.color.setHex(ringing&&Math.sin(t*20)>0?0xff3020:0x331010);
+  // Claire: asleep, turns at the ring, sits up after the call
+  const c=f.claire, sitUp=ease((t-35)/1.2);
+  c.mesh.rotation.x=-Math.PI/2*(1-sitUp);c.mesh.position.set(2.2,mix(.76,.34,(t-35)/1.2),mix(2.5,2.05,(t-35)/1.2));
+  for(const l of c.parts.legs)l.rotation.x=-Math.PI/2*sitUp;
+  c.parts.head.rotation.y=t>24.8&&t<28?.55:0;
+  // Seth: dozing, knocked off his chair by the ring, up to answer, then standing
+  const sm=f.seth.mesh, P=f.seth.parts;sm.rotation.x=0;sm.rotation.z=0;P.arms[0].rotation.z=-.13;P.arms[1].rotation.z=.13;
+  if(t<24.7){sm.position.set(3.75,0,1.5);sm.rotation.y=-Math.PI/2;for(const l of P.legs)l.rotation.x=-Math.PI/2;P.head.rotation.x=.45+Math.sin(t*1.3)*.05;for(const a of P.arms)a.rotation.x=.9;}
+  else if(t<25.9){const k=ease((t-24.7)/.55);sm.position.set(3.75,.15*k,mix(1.5,1.65,(t-24.7)/.55));sm.rotation.y=-Math.PI/2;sm.rotation.z=-1.45*k;
+    for(const l of P.legs)l.rotation.x=mix(-Math.PI/2,-.35,(t-24.7)/.55);P.head.rotation.x=-.2;
+    const fl=t<25.25?1:.3*Math.sin(t*14);P.arms[0].rotation.x=-1.8*fl;P.arms[1].rotation.x=-1.2*fl;}
+  else if(t<26.5){const k=(t-25.9)/.6;sm.position.set(mix(3.75,3.15,k),mix(.15,0,k),mix(1.65,1.05,k));sm.rotation.y=mix(-Math.PI/2,0,k);sm.rotation.z=mix(-1.45,0,k);
+    for(const l of P.legs)l.rotation.x=mix(-.35,0,k);P.head.rotation.x=0;for(const a of P.arms)a.rotation.x=mix(-.6,0,k);}
+  else if(t<55){sm.position.set(3.15,0,1.05);sm.rotation.y=t<34.6?0:mix(0,-Math.PI/2,(t-34.6)/.5);           // faces us on the phone, then turns to Claire
+   for(const l of P.legs)l.rotation.x=0;for(const a of P.arms)a.rotation.x=0;
+    P.head.rotation.x=t>39.4&&t<43.5?-.35:0;}                                                          // he looks up at the stuttering light
+  else{sm.position.set(4.1,0,2.4);sm.rotation.y=Math.PI/2;for(const l of P.legs)l.rotation.x=0;P.head.rotation.x=0;P.arms[1].rotation.x=0;
+    const arm=P.arms[0];arm.rotation.x=-1.33;if(f.filmTorch.parent!==arm)arm.add(f.filmTorch);}
+  const onPhone=t>=26.8&&t<34.6;
+  if(onPhone){const arm=P.arms[1];arm.rotation.x=-2.75;arm.rotation.z=-.45;if(f.handset.parent!==arm){arm.add(f.handset);f.handset.position.set(-.02,-.4,.06);f.handset.rotation.set(1.35,0,0);}}
+  else if(f.handset.parent!==f.room){f.room.add(f.handset);f.handset.position.set(3.75,.72,.45);f.handset.rotation.set(0,Math.PI/2,0);}
+  // Mom: by the bed, then out of the door
+  const m=f.mom.mesh;
+  if(t<20){m.position.set(2.95,0,1.3);m.rotation.y=-Math.PI/2;for(const l of f.mom.parts.legs)l.rotation.x=0;f.mom.parts.head.rotation.x=t>16.5?.35:0;m.visible=true;}
+  else{const k=Math.min(1,(t-20)/3.6), a=Math.min(1,k/.3), b=Math.max(0,(k-.3)/.7);
+    const x=k<.3?2.95+(3-2.95)*a:3+(8.5-3)*b, z=k<.3?1.3+(3.1-1.3)*a:3.1+(2.6-3.1)*Math.min(1,b*1.6);
+    m.position.set(x,0,z);m.rotation.y=k<.3?0:Math.PI/2;
+    const sw=Math.sin(t*9)*.6;f.mom.parts.legs[0].rotation.x=sw;f.mom.parts.legs[1].rotation.x=-sw;f.mom.parts.head.rotation.x=0;m.visible=x<8;}
+  f.dr.rotation.y=-1.5;
+  // the shadow, seen only in flickers, nearer each time
+  f.eyes.visible=false;f.grin.visible=false;f.shade.visible=false;f.flashLight.intensity=0;f.flashFx.visible=false;
+  if(mon){
+    const q=t-43.5, FL=[[1.5,.6,26],[3.5,.5,20],[6,.5,14],[8,.45,9.5],[9.6,.35,7.3]];
+    for(const [at,len,x] of FL)if(q>=at&&q<at+len){
+      const on=x<8?true:x<12?Math.sin(q*40)>-.8:Math.sin(q*55)>-.35; // the near flickers hold, so it is seen clearly
+      f.shade.visible=true;f.shade.position.set(x,0,2.6);f.shade.rotation.y=Math.PI;
+      f.flashFx.visible=true;f.flashFx.position.set(x+1.1,2.97,2.6);f.flashFx.material.color.setHex(on?0xf4f0dc:0x15150f);
+      f.flashLight.position.set(x+1.1,2.6,2.6);f.flashLight.intensity=on?2.2:0;
+      for(const a of f.shade.userData.arms)a.rotation.z=Math.sin(t*1.7)*.06;
+      if(Math.floor((q-at)*16)!==Math.floor((q-dt-at)*16)&&q-dt>=at)noise(.05,3200,.05,{type:'highpass'});
+    }
+    if(breathG)breathG.gain.value=(q<10?.03+.22*ease(q/9.6):0)*(.55+.45*Math.sin(q*2.3));      // breathing swells as it comes
+    const every=1.05-.65*Math.min(1,q/9.6);                                                         // the heartbeat races
+    if(q<10.2&&(f.hb=(f.hb||0)+dt)>=every){f.hb=0;const v=.12+.3*Math.min(1,q/9.6);tone(64,38,.16,v);noise(.07,170,v*.6);later2(.15,()=>{tone(54,34,.18,v*.8);noise(.07,140,v*.45);});}
+  }
+  // the flashlight
+  spot.visible=t>=56&&t<65.3;
+  if(spot.visible){f.filmTorch.getWorldPosition(spot.position);const sw=Math.sin((t-56)*.7);spot.target.position.set(14,1.1,2.6+sw*.9);}
+  // the camera, shot by shot
+  if(t<18){const k=(t-8)/10;camAt(mix(1,4.9,k),mix(1.7,1.5,k),mix(4.5,4.2,k),mix(2.2,3.9,k),.8,1.6);}
+  else if(t<24){const k=(t-18)/6;camAt(mix(1.2,1.6,k),1.5,4.4,mix(3.4,6.2,k),1.2,mix(1.8,2.5,k));}
+  else if(t<26.6){camAt(1.3,1.95,4.9,3.5,.55,1.9);}                                                        // wide and high, to see him tumble off the chair
+  else if(t<35){const k=(t-26.6)/8.4;camAt(mix(2.55,2.7,k),1.35,mix(3,2.8,k),3.2,1.12,1);}                 // close on Seth at the phone
+  else if(t<43.5){const k=(t-35)/8.5;camAt(mix(4.6,4.4,k),1.5,mix(3.9,3.7,k),2.6,.95,1.5);}           // Claire and Seth side by side
+  else if(t<55){const k=(t-43.5)/11.5;camAt(mix(3.4,3.7,k),1.25,2.9,21,2.05,2.6);}                         // staring down the dark corridor
+  else{const k=(t-55)/10.3;camAt(mix(.8,1.1,k),mix(1.6,1.55,k),mix(4.3,4.1,k),7,1.1,1.6);}
+  if(t>=73.3)endIntro();
+}
 /* ---------- main loop ---------- */
 function resize(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
@@ -1334,6 +1613,7 @@ function frame(ms){
     poseShadow(time,true,k);
     if(jumpT<=0){mode='caught';$('flash').hidden=true;$('caught').hidden=false;}
   }
+  else if(mode==='intro')runIntro(dt);
   else if(mode==='title'){yaw+=dt*.08;update(0.0001,time);mode='title';}
   renderer.render(scene,camera);
 }
